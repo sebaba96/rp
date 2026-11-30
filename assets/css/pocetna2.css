@@ -4,9 +4,9 @@
  * on that page while index.php keeps the current look.
  */
 
-/* Top-left corner: company sign first, then the vertical bar, then the name. */
-.page-home .brand-mark {
-    display: block;
+/* Top-left corner: company sign no taller than the two-line name beside it. */
+.page-home .brand-logo {
+    height: 1.8rem;
 }
 
 /* Service cards run edge to edge across the screen, still three per row. */
