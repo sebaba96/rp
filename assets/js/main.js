@@ -3,54 +3,6 @@ initNavContrast();
 initServiceTabs();
 initContactEmail();
 initScrollFocus();
-initCardScrollFlip();
-
-/**
- * On touch screens, flips the service card that sits at the top third of the screen,
- * the same flip a mouse hover gives on a desktop.
- */
-function initCardScrollFlip() {
-    const cards = [...document.querySelectorAll('.flip-card')];
-    const hoverScreen = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-    if (cards.length === 0) {
-        return;
-    }
-
-    let queued = false;
-
-    /**
-     * Flips only the card that crosses the focus line, one third down the screen.
-     */
-    function update() {
-        queued = false;
-
-        if (hoverScreen.matches) {
-            cards.forEach((card) => card.classList.remove('is-flipped'));
-            return;
-        }
-
-        const focusLine = window.innerHeight / 3;
-        cards.forEach((card) => {
-            const box = card.getBoundingClientRect();
-            card.classList.toggle('is-flipped', box.top <= focusLine && box.bottom > focusLine);
-        });
-    }
-
-    /**
-     * Runs the update at most once per frame while scrolling.
-     */
-    function queue() {
-        if (!queued) {
-            queued = true;
-            requestAnimationFrame(update);
-        }
-    }
-
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    update();
-}
 
 /**
  * Brings page blocks into focus as they enter the viewport.
