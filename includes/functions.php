@@ -467,6 +467,7 @@ function render_nav(): void
     ?>
 <header class="site-nav">
     <a class="brand" href="index.php">
+        <img class="brand-logo" src="assets/images/logo-znak.png" width="188" height="192" alt="">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">
             <strong>Rijekaprojekt</strong>
