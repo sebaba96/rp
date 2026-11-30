@@ -5,6 +5,8 @@ if (ModelViewer) {
 
 // How many degrees the camera looks down onto the model (0 = straight on).
 const CAMERA_TILT_DEG = 15;
+// Same, but on phones (screens up to 760 px wide).
+const CAMERA_TILT_PHONE_DEG = 30;
 
 // Slow spin of the model on its own axis, and how long it waits after the visitor moves it.
 const SPIN_DEG_PER_SECOND = 6;
@@ -188,7 +190,8 @@ function frameModel(viewer) {
     function orbitFor(distance) {
         const dx = phone ? 0 : distance * 0.15 + radius * 0.55;
         // Camera sits a little above the model, so we look slightly down onto the boiler room.
-        const dy = Math.hypot(dx, distance) * Math.tan((CAMERA_TILT_DEG * Math.PI) / 180);
+        const tiltDeg = phone ? CAMERA_TILT_PHONE_DEG : CAMERA_TILT_DEG;
+        const dy = Math.hypot(dx, distance) * Math.tan((tiltDeg * Math.PI) / 180);
         const orbitRadius = Math.hypot(dx, dy, distance);
         return {
             orbitRadius,
