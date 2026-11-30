@@ -61,7 +61,7 @@ render_header(
         <li>
             <span style="color: #d00000;">2018.</span>
             <h2>BIM projektiranje</h2>
-            <p>Uvođenjem Autodesk Revita prelazimo na BIM projektiranje i modernizaciju cijelog procesa, prateći suvremene trendove u struci.</p>
+            <p>Uvođenjem Autodesk Revita prelazimo na BIM projektiranje i modernizaciju cijelog procesa, čime klijentima pružamo precizniju i pregledniju dokumentaciju.</p>
         </li>
         <li>
             <span>Danas</span>
