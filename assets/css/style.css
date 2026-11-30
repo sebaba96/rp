@@ -1172,16 +1172,8 @@ html.reveal-ready .reveal.is-inview {
 
     .logo-item[data-copy="2"] { display: none; }
 
-    /* Loading strips stand still and the whole layer fades out instead of sliding. */
-    .scramble-band { animation: none; }
-
-    .hero-scramble { transition: opacity 0.6s ease; }
-
-    .hero-scramble.is-revealing { opacity: 0; }
-
-    .hero-scramble.is-revealing .scramble-strip { transform: none; }
-
-    .hero-scramble.is-revealing .scramble-glitch { animation: none; }
+    /* The loading strips (.hero-scramble) keep their motion here on purpose: the owner wants
+       the loading animation shown to every visitor. */
 
     /* No turning motion: the photo fades in softly over the title instead. */
     .flip-inner,
