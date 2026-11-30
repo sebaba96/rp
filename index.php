@@ -64,6 +64,32 @@ render_header(
         </ul>
     </section>
 
+    <section class="work" aria-labelledby="work-title">
+        <div class="work-head">
+            <div>
+                <p class="eyebrow">Djelatnosti</p>
+                <h2 id="work-title">Osnovna područja rada</h2>
+            </div>
+            <a class="text-link" href="djelatnosti.php">Otvorite djelatnosti</a>
+        </div>
+        <div class="card-grid">
+            <?php foreach ($services as $index => $service): ?>
+                <?php $slug = slug_id((string) $service['slug']); ?>
+                <a class="flip-card" href="djelatnosti.php#<?= e($slug) ?>">
+                    <span class="flip-inner">
+                        <span class="flip-face flip-front">
+                            <span class="card-title"><?= e((string) $service['title']) ?></span>
+                        </span>
+                        <span class="flip-face flip-back" aria-hidden="true">
+                            <img src="<?= e((string) $service['image']) ?>" alt="">
+                            <span class="card-caption"><?= e((string) $service['title']) ?></span>
+                        </span>
+                    </span>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    </section>
+
     <section class="years" aria-label="70 godina uspješnog rada i tradicije">
         <svg class="years-gauge" viewBox="0 0 320 200" role="img" aria-hidden="true" focusable="false">
             <path class="years-arc" d="M 24 176 A 136 136 0 0 1 296 176" pathLength="100"></path>
@@ -94,32 +120,6 @@ render_header(
             <span class="years-label">godina</span>
             <span>uspješnog rada<br>i tradicije</span>
         </p>
-    </section>
-
-    <section class="work" aria-labelledby="work-title">
-        <div class="work-head">
-            <div>
-                <p class="eyebrow">Djelatnosti</p>
-                <h2 id="work-title">Osnovna područja rada</h2>
-            </div>
-            <a class="text-link" href="djelatnosti.php">Otvorite djelatnosti</a>
-        </div>
-        <div class="card-grid">
-            <?php foreach ($services as $index => $service): ?>
-                <?php $slug = slug_id((string) $service['slug']); ?>
-                <a class="flip-card" href="djelatnosti.php#<?= e($slug) ?>">
-                    <span class="flip-inner">
-                        <span class="flip-face flip-front">
-                            <span class="card-title"><?= e((string) $service['title']) ?></span>
-                        </span>
-                        <span class="flip-face flip-back" aria-hidden="true">
-                            <img src="<?= e((string) $service['image']) ?>" alt="">
-                            <span class="card-caption"><?= e((string) $service['title']) ?></span>
-                        </span>
-                    </span>
-                </a>
-            <?php endforeach; ?>
-        </div>
     </section>
 
     <?php if ($logos !== []): ?>
