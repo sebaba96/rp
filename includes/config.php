@@ -56,15 +56,15 @@ return [
             'sections' => [
                 [
                     'title' => 'Projektiranje toplinske zaštite',
-                    'text' => 'Projektiramo toplinsku zaštitu zgrada kako bi se smanjili gubici energije, troškove grijanja i hlađenja te osigurali stabilnu unutarnju temperaturu tijekom cijele godine.',
+                    'text' => 'Projektiramo toplinsku zaštitu zgrada kako bi se smanjili gubici energije, troškovi grijanja i hlađenja te osigurala stabilna unutarnja temperatura tijekom cijele godine.',
                 ],
                 [
-                    'title' => 'Projektiranje zvučne zaštite',
-                    'text' => 'Projektiramo rješenja koja smanjuju prodor buke izvana i između prostorija, čime se povećava privatnost i osigurava mirniji i ugodniji boravak.',
+                    'title' => 'Projektiranje zaštite od buke i prostorne akustike',
+                    'text' => 'Projektiramo rješenja koja smanjuju prodor buke izvana i između prostorija, čime se povećava privatnost i osigurava mirniji i ugodniji boravak. Prostornom akustikom osiguravamo dobru razumljivost govora i ugodan zvuk u prostorijama.',
                 ],
                 [
-                    'title' => 'Kombinirano projektiranje toplinske i zvučne zaštite',
-                    'text' => 'Kombiniranim pristupom toplinskoj i zvučnoj zaštiti osiguravamo energetsku učinkovitost, akustičku udobnost i usklađenost sa zakonskim propisima.',
+                    'title' => 'Kombinirano projektiranje toplinske zaštite, zaštite od buke i prostorne akustike',
+                    'text' => 'Kombiniranim pristupom toplinskoj zaštiti, zaštiti od buke i prostornoj akustici osiguravamo energetsku učinkovitost, akustičku udobnost i usklađenost sa zakonskim propisima.',
                 ],
             ],
         ],
