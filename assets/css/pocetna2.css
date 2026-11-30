@@ -32,9 +32,28 @@
     }
 }
 
-/* One per row on phones: no right line at all. */
+/* Phones too keep two cards per row, a little shorter and with smaller titles. */
 @media (max-width: 760px) {
-    .page-home .card-grid .flip-card:nth-child(n) {
-        border-right: 0;
+    .page-home .card-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .page-home .flip-card {
+        height: 11.5rem;
+    }
+
+    .page-home .flip-front {
+        padding: 1rem 0.9rem 1.1rem;
+    }
+
+    .page-home .card-title {
+        font-size: 1.02rem;
+        letter-spacing: 0.03em;
+        max-width: none;
+    }
+
+    .page-home .card-caption {
+        padding: 0.55rem 0.7rem;
+        font-size: 0.78rem;
     }
 }
