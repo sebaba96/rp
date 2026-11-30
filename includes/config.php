@@ -10,7 +10,7 @@ return [
     'name' => 'Rijekaprojekt Energetika',
     'legal_name' => 'RIJEKAPROJEKT - ENERGETIKA d.o.o.',
     'legal_note' => 'za projektiranje, nadzor i izvođenje',
-    'address' => 'Moše Alabaharija 10a',
+    'address' => 'Moše Albaharija 10a',
     'city' => '51000 Rijeka',
     'map_lat' => 45.331599,
     'map_lon' => 14.436386,

@@ -18,13 +18,12 @@ $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox='
     . rawurlencode($mapBbox)
     . '&layer=mapnik&marker='
     . rawurlencode($mapLat . ',' . $mapLon);
-$mapLink = 'https://www.openstreetmap.org/?mlat=' . rawurlencode($mapLat)
-    . '&mlon=' . rawurlencode($mapLon)
-    . '#map=17/' . $mapLat . '/' . $mapLon;
+$mapLink = 'https://www.google.com/maps/search/?api=1&query='
+    . rawurlencode('Ulica Moše Albaharija 10a, 51000 Rijeka');
 
 render_header(
     'Kontakt',
-    'RIJEKAPROJEKT - ENERGETIKA d.o.o., Moše Alabaharija 10a, 51000 Rijeka. Telefon 051 344 262.',
+    'RIJEKAPROJEKT - ENERGETIKA d.o.o., Moše Albaharija 10a, 51000 Rijeka. Telefon 051 344 262.',
     'contact'
 );
 ?>
@@ -105,7 +104,7 @@ render_header(
             </dl>
             <iframe
                 class="office-map"
-                title="Karta ureda, Moše Alabaharija 10a, Rijeka"
+                title="Karta ureda, Moše Albaharija 10a, Rijeka"
                 src="<?= e($mapEmbed) ?>"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
