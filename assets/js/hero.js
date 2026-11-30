@@ -15,6 +15,9 @@ const SPIN_PAUSE_MS = 10000;
 // How much larger the model starts on a phone held upright (1.3 = 30% larger).
 const PHONE_PORTRAIT_ZOOM = 1.3;
 
+// On phones the model starts already turned this many degrees, in the same direction it spins.
+const PHONE_START_TURN_DEG = 45;
+
 const viewer = document.querySelector('#hero-model');
 
 if (viewer) {
@@ -97,6 +100,13 @@ function startSpin(viewer) {
 
     if (!model?.rotation || typeof scene.queueRender !== 'function') {
         return;
+    }
+
+    // Phones (same 760 px breakpoint as the CSS) start a bit further into the turn.
+    if (viewer.clientWidth <= 760) {
+        angle = -PHONE_START_TURN_DEG;
+        model.rotation.y = (angle * Math.PI) / 180;
+        scene.queueRender();
     }
 
     viewer.addEventListener('camera-change', (event) => {
