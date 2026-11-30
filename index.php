@@ -30,6 +30,7 @@ render_header(
             environment-image="neutral"
             field-of-view="32deg"
         ></model-viewer>
+        <div class="hero-scramble" id="hero-scramble" aria-hidden="true"></div>
         <div class="hero-scrim" aria-hidden="true"></div>
         <div class="hero-copy">
             <div class="hero-copy-inner">
@@ -42,8 +43,7 @@ render_header(
         </div>
         <div class="hero-scroll" aria-hidden="true"></div>
         <div class="hero-loader" id="hero-loader">
-            <p id="hero-loader-label">Učitavanje kotlovnice</p>
-            <div class="hero-loader-track" aria-hidden="true"><span id="hero-loader-bar"></span></div>
+            <p id="hero-loader-label" role="status">Učitavanje 3D modela kotlovnice</p>
         </div>
     </section>
 

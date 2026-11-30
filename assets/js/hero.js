@@ -24,6 +24,10 @@ const PHONE_START_TURN_DEG = 45;
 // visible pipes, so a value above 1 is what puts the visible model near the top bar.
 const PHONE_MODEL_TOP = 1.15;
 
+// Colours of the loading strips: mostly the page's pale greys, now and then a site accent.
+const SCRAMBLE_SHADES = ['#ffffff', '#f4f7f9', '#eef3f6', '#e4ebf0', '#d9e2e9', '#cbd7df'];
+const SCRAMBLE_ACCENTS = ['#2f4a5e', '#4e6a80', '#f0a04a'];
+
 const viewer = document.querySelector('#hero-model');
 
 if (viewer) {
@@ -36,30 +40,17 @@ if (viewer) {
 function initHero(viewer) {
     const loaderBox = document.querySelector('#hero-loader');
     const loaderLabel = document.querySelector('#hero-loader-label');
-    const loaderBar = document.querySelector('#hero-loader-bar');
-
-    /**
-     * Writes the download percentage into the hero loading line.
-     */
-    function showProgress(percent) {
-        if (loaderLabel) {
-            loaderLabel.textContent = 'Učitavanje kotlovnice · ' + percent + '%';
-        }
-        if (loaderBar) {
-            loaderBar.style.width = percent + '%';
-        }
-    }
-
-    viewer.addEventListener('progress', (event) => {
-        showProgress(Math.round((event.detail?.totalProgress ?? 0) * 100));
-    });
+    const scramble = buildScramble(document.querySelector('#hero-scramble'));
 
     viewer.addEventListener('load', () => {
         frameModel(viewer);
-        showProgress(100);
-        loaderBox?.classList.add('is-done');
         prepareMaterials(viewer);
         startSpin(viewer);
+        loaderBox?.classList.add('is-done');
+        if (loaderLabel) {
+            loaderLabel.textContent = '3D model kotlovnice je učitan.';
+        }
+        revealScramble(scramble);
     });
 
     // Re-frame when the window changes shape, so the boiler room keeps fitting the screen.
@@ -74,13 +65,81 @@ function initHero(viewer) {
     });
 
     viewer.addEventListener('error', () => {
+        loaderBox?.classList.add('is-error');
         if (loaderLabel) {
             loaderLabel.textContent = 'Model kotlovnice nije moguće prikazati.';
         }
-        if (loaderBar) {
-            loaderBar.style.width = '0';
-        }
+        revealScramble(scramble);
     });
+}
+
+/**
+ * Fills the hero with vertical strips of uneven width that keep jumping up and down
+ * while the boiler model downloads. Returns the strip layer, or null when there is none.
+ */
+function buildScramble(layer) {
+    if (!layer) {
+        return null;
+    }
+
+    const pick = (list) => list[Math.floor(Math.random() * list.length)];
+    const count = window.innerWidth <= 760 ? 11 : 22;
+    const accentEvery = 7;
+
+    for (let i = 0; i < count; i += 1) {
+        const strip = document.createElement('span');
+        strip.className = 'scramble-strip';
+        strip.style.flexGrow = String(0.25 + Math.random() * 1.75);
+
+        const accent = i % accentEvery === 3 ? pick(SCRAMBLE_ACCENTS) : null;
+        const top = accent || pick(SCRAMBLE_SHADES);
+        const middle = pick(SCRAMBLE_SHADES);
+        const bottom = pick(SCRAMBLE_SHADES);
+        const cutA = Math.round(20 + Math.random() * 25);
+        const cutB = Math.round(55 + Math.random() * 25);
+
+        const band = document.createElement('span');
+        band.className = 'scramble-band';
+        band.style.background = `linear-gradient(180deg, ${top} 0 ${cutA}%, ${middle} ${cutA}% ${cutB}%, ${bottom} ${cutB}% 100%)`;
+        band.style.setProperty('--a', `${Math.round(-18 + Math.random() * 36)}%`);
+        band.style.setProperty('--b', `${Math.round(-18 + Math.random() * 36)}%`);
+        band.style.setProperty('--c', `${Math.round(-18 + Math.random() * 36)}%`);
+        band.style.animationDuration = `${(1.6 + Math.random() * 1.8).toFixed(2)}s`;
+        band.style.animationDelay = `${(-Math.random() * 3).toFixed(2)}s`;
+
+        strip.style.setProperty('--out', Math.random() < 0.5 ? '-102%' : '102%');
+        strip.style.setProperty('--delay', `${Math.round(Math.random() * 650)}ms`);
+        strip.appendChild(band);
+        layer.appendChild(strip);
+    }
+
+    for (let i = 0; i < 4; i += 1) {
+        const line = document.createElement('span');
+        line.className = 'scramble-glitch';
+        line.style.top = `${Math.round(10 + Math.random() * 80)}%`;
+        line.style.left = `${Math.round(Math.random() * 55)}%`;
+        line.style.width = `${Math.round(15 + Math.random() * 35)}%`;
+        line.style.setProperty('--delay', `${Math.round(Math.random() * 500)}ms`);
+        layer.appendChild(line);
+    }
+
+    return layer;
+}
+
+/**
+ * Slides the strips away up or down, each at its own moment, and removes the layer after.
+ */
+function revealScramble(layer) {
+    if (!layer || layer.classList.contains('is-revealing')) {
+        return;
+    }
+
+    // Let the framed model paint one frame first, so the strips open onto the finished view.
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => layer.classList.add('is-revealing'));
+    });
+
+    setTimeout(() => layer.remove(), 1900);
 }
 
 /**

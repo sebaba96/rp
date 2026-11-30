@@ -217,6 +217,7 @@ body::before {
 
 .hero-scrim {
     position: absolute;
+    z-index: 1;
     inset: 0;
     pointer-events: none;
     background:
@@ -277,38 +278,88 @@ body::before {
     color: var(--ink);
 }
 
+/*
+ * Loading screen: vertical strips of uneven width jump up and down over the model while it
+ * downloads, then slide away up or down one by one to reveal it.
+ */
+.hero-scramble {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--mist);
+}
+
+.scramble-strip {
+    position: relative;
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    transition: transform 0.7s cubic-bezier(0.7, 0, 0.2, 1) var(--delay, 0ms);
+}
+
+.scramble-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -25%;
+    height: 150%;
+    animation: scramble-jump 2.4s steps(1, end) infinite;
+}
+
+@keyframes scramble-jump {
+    0% { transform: translateY(0); }
+    25% { transform: translateY(var(--a)); }
+    50% { transform: translateY(var(--b)); }
+    75% { transform: translateY(var(--c)); }
+}
+
+.hero-scramble.is-revealing .scramble-strip {
+    transform: translateY(var(--out, -102%));
+}
+
+.scramble-glitch {
+    position: absolute;
+    height: 2px;
+    background: var(--blue-deep);
+    opacity: 0;
+}
+
+.hero-scramble.is-revealing .scramble-glitch {
+    animation: scramble-flash 0.5s steps(2, end) var(--delay, 0ms) 2;
+}
+
+@keyframes scramble-flash {
+    0% { opacity: 0.55; transform: translateX(0); }
+    100% { opacity: 0; transform: translateX(12%); }
+}
+
+/* Text only for screen readers while loading; shown on screen if the model fails. */
 .hero-loader {
     position: absolute;
     z-index: 3;
     left: 6vw;
     bottom: 1.6rem;
-    width: min(22rem, 80vw);
-    transition: opacity 0.6s ease;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
 }
 
-.hero-loader.is-done {
-    opacity: 0;
-    pointer-events: none;
+.hero-loader.is-error {
+    width: min(22rem, 80vw);
+    height: auto;
+    clip: auto;
 }
 
 .hero-loader p {
-    margin: 0 0 0.45rem;
+    margin: 0;
     font-size: 0.75rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--blue);
-}
-
-.hero-loader-track {
-    height: 2px;
-    background: var(--line);
-}
-
-.hero-loader-track span {
-    display: block;
-    height: 100%;
-    width: 0;
-    background: var(--blue-deep);
 }
 
 .clients {
@@ -1120,6 +1171,17 @@ html.reveal-ready .reveal.is-inview {
     .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
 
     .logo-item[data-copy="2"] { display: none; }
+
+    /* Loading strips stand still and the whole layer fades out instead of sliding. */
+    .scramble-band { animation: none; }
+
+    .hero-scramble { transition: opacity 0.6s ease; }
+
+    .hero-scramble.is-revealing { opacity: 0; }
+
+    .hero-scramble.is-revealing .scramble-strip { transform: none; }
+
+    .hero-scramble.is-revealing .scramble-glitch { animation: none; }
 
     /* No turning motion: the photo fades in softly over the title instead. */
     .flip-inner,
