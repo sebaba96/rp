@@ -40,7 +40,7 @@ return [
             'title' => 'Strojarski projekt',
             'image' => 'assets/images/services/strojarski-projekt.jpg',
             'image_alt' => 'Kotlovnica s bojlerima, bakrenim cijevima, crpkama i razvodnim ormarom',
-            'lead' => 'Pružamo cjelovite usluge projektiranja i stručnog nadzora u području instalacija grijanja, hlađenja, ventilacije i klimatizacije osiguravajući pouzdana, učinkovita i kvalitetno projektirana rješenja za svaki objekt.',
+            'lead' => 'Pružamo cjelovite usluge projektiranja i stručnog nadzora u području instalacija grijanja, hlađenja, ventilacije i klimatizacije, osiguravajući pouzdana, učinkovita i kvalitetno projektirana rješenja za svaki objekt.',
             'paragraphs' => [
                 'Bavimo se projektiranjem strojarskih instalacija, s naglaskom na izradu glavnih i izvedbenih projekata usklađenih s važećim tehničkim propisima, standardima i normama struke.',
                 'Naši projekti osiguravaju optimalnu funkcionalnost, energetsku učinkovitost i pouzdanost sustava, uz precizno planiranje i tehničku kvalitetu svakog rješenja.',
@@ -100,7 +100,7 @@ return [
             'title' => 'Dimnjaci',
             'image' => 'assets/images/services/dimnjaci.jpg',
             'image_alt' => 'Nehrđajući dimnjaci na krovu zidane kotlovnice',
-            'lead' => 'Izračun uzgona dimnjaka omogućuje pravilno dimenzioniranje i planiranje dimnjaka kako bi se osigurao učinkoviti izlaz dimnih plinova, čime se jamči optimalan rad i sprječava povrat dima u prostorije. Osim projektiranja novih, važna je i provjera postojećih dimnjaka radi sigurnosti, ispravnog rada sustava grijanja i zaštite zdravlja korisnika.',
+            'lead' => 'Izračun uzgona dimnjaka omogućuje pravilno dimenzioniranje i planiranje dimnjaka kako bi se osigurao učinkovit izlaz dimnih plinova, čime se jamči optimalan rad i sprječava povrat dima u prostorije. Osim projektiranja novih, važna je i provjera postojećih dimnjaka radi sigurnosti, ispravnog rada sustava grijanja i zaštite zdravlja korisnika.',
             'paragraphs' => [],
         ],
     ],
