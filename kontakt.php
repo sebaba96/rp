@@ -31,7 +31,7 @@ render_header(
 <main id="sadrzaj" class="page-main">
     <header class="page-intro">
         <p class="eyebrow">Kontakt</p>
-        <h1>Pišite za projekt, certifikat, ispitivanje ili nadzor.</h1>
+        <h1>Za sve upite i dodatne informacije ispunite obrazac u nastavku.</h1>
     </header>
 
     <div class="contact-layout">
