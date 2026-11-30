@@ -122,7 +122,9 @@ function startSpin(viewer) {
     });
 
     function step(now) {
-        const elapsed = Math.min(now - last, 100);
+        // Phones draw this heavy model at only a few frames per second, so allow long frames
+        // (up to 1 s) to keep the same turning speed; the cap only stops a jump after a pause.
+        const elapsed = Math.min(now - last, 1000);
         last = now;
 
         if (now >= pausedUntil && !document.hidden) {
