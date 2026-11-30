@@ -459,17 +459,11 @@ body::before {
 }
 
 .flip-front {
+    justify-content: flex-end;
     padding: 1.15rem 1.2rem 1.25rem;
     background:
         linear-gradient(135deg, transparent 0 18px, var(--blue) 18px 19px, transparent 19px),
         var(--white);
-}
-
-.card-index {
-    font-family: var(--display);
-    font-size: 0.78rem;
-    letter-spacing: 0.2em;
-    color: var(--blue);
 }
 
 .card-title {

@@ -78,7 +78,6 @@ render_header(
                 <a class="flip-card" href="djelatnosti.php#<?= e($slug) ?>">
                     <span class="flip-inner">
                         <span class="flip-face flip-front">
-                            <span class="card-index"><?= e(sprintf('%02d', $index + 1)) ?></span>
                             <span class="card-title"><?= e((string) $service['title']) ?></span>
                         </span>
                         <span class="flip-face flip-back" aria-hidden="true">
