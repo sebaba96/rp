@@ -26,7 +26,7 @@ return [
     'hero' => [
         'title_lead' => 'Tradicija i',
         'title_mark' => 'Inovacija',
-        'text' => 'S tradicijom duljom od 70 godina, specijalizirani smo za strojarske projekte, projektiranje toplinske i zvučne zaštite zgrada, energetske certifikate, blower door ispitivanja i nadzor nad izvođenjem strojarskih instalacija. Naša tradicija i iskustvo garantiraju kvalitetu, uštedu energije i zaštitu okoliša.',
+        'text' => 'S tradicijom duljom od 70 godina, specijalizirani smo za strojarske projekte, projektiranje toplinske zaštite zgrada, zaštite od buke i prostorne akustike, energetske certifikate, blower door ispitivanja i nadzor nad izvođenjem strojarskih instalacija. Naša tradicija i iskustvo garantiraju kvalitetu, uštedu energije i zaštitu okoliša.',
     ],
     'nav' => [
         ['page' => 'home', 'href' => 'index.php', 'label' => 'Početna'],
