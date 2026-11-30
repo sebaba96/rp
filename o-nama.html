@@ -1,16 +1,46 @@
-<?php
-
-declare(strict_types=1);
-
-require __DIR__ . '/includes/bootstrap.php';
-
-render_header(
-    'O nama',
-    'Ured za strojarske projekte, fiziku zgrade i energetsko certificiranje u Rijeci, s tradicijom duljom od 70 godina.',
-    'about'
-);
-?>
-<main id="sadrzaj" class="page-main">
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>O nama · Rijekaprojekt Energetika</title>
+    <meta name="description" content="Ured za strojarske projekte, fiziku zgrade i energetsko certificiranje u Rijeci, s tradicijom duljom od 70 godina.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Jura:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css?v=1796038041">
+    </head>
+<body class="page-about">
+<a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
+<header class="site-nav">
+    <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+            <strong>Rijekaprojekt</strong>
+            <small>Energetika</small>
+        </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="glavni-izbornik">
+        <span class="nav-toggle-lines" aria-hidden="true"></span>
+        <span class="visually-hidden">Izbornik</span>
+    </button>
+    <nav id="glavni-izbornik" class="nav-links" aria-label="Glavni izbornik">
+                    <a
+                href="index.html"
+                            >Početna</a>
+                    <a
+                href="o-nama.html"
+                aria-current="page"            >O nama</a>
+                    <a
+                href="djelatnosti.html"
+                            >Djelatnosti</a>
+                    <a
+                href="kontakt.html"
+                            >Kontakt</a>
+            </nav>
+</header>
+        <main id="sadrzaj" class="page-main">
     <header class="page-intro">
         <p class="eyebrow">O nama</p>
         <h1>Inženjerski ured za projektiranje strojarskih instalacija, fiziku zgrade i energetsku učinkovitost</h1>
@@ -76,7 +106,39 @@ render_header(
             Projektiramo i nadziremo instalacije grijanja, hlađenja, ventilacije, klimatizacije, plina te medicinskih i tehničkih plinova, kao i kotlovnice i industrijska postrojenja.
             Uz projekt izrađujemo proračun toplinske zaštite ovojnice, a po završetku gradnje provodimo ispitivanje zrakopropusnosti (blower door test) i izdajemo energetski certifikat.
         </p>
-        <a class="button" href="djelatnosti.php">Pogledajte djelatnosti</a>
+        <a class="button" href="djelatnosti.html">Pogledajte djelatnosti</a>
     </section>
 </main>
-<?php render_footer(); ?>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <p class="footer-name">RIJEKAPROJEKT - ENERGETIKA d.o.o.</p>
+            <p class="footer-note">za projektiranje, nadzor i izvođenje</p>
+            <p class="footer-address">
+                Moše Alabaharija 10a, 51000 Rijeka<br>
+                <a href="tel:+38551344262">051 344 262</a>
+                · <a href="mailto:info@rijekaprojekt-energetika.hr">info@rijekaprojekt-energetika.hr</a>
+            </p>
+            <p class="footer-contact"><a href="kontakt.html#kontakt-obrazac">Pošaljite poruku</a></p>
+        </div>
+        <dl class="legal">
+            <div>
+                <dt>MBS</dt>
+                <dd>040051010</dd>
+            </div>
+            <div>
+                <dt>OIB</dt>
+                <dd>96541170357</dd>
+            </div>
+            <div>
+                <dt>IBAN</dt>
+                <dd>HR2324020061100393901</dd>
+            </div>
+        </dl>
+    </div>
+    <p class="footer-copy">© 2026 RIJEKAPROJEKT - ENERGETIKA d.o.o.</p>
+</footer>
+<script src="assets/js/main.js?v=1796023938"></script>
+</body>
+</html>
+    
