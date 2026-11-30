@@ -6,6 +6,10 @@ if (ModelViewer) {
 // How many degrees the camera looks down onto the model (0 = straight on).
 const CAMERA_TILT_DEG = 20;
 
+// Slow spin of the model on its own axis, and how long it waits after the visitor moves it.
+const SPIN_DEG_PER_SECOND = 6;
+const SPIN_PAUSE_MS = 10000;
+
 const viewer = document.querySelector('#hero-model');
 
 if (viewer) {
@@ -41,6 +45,7 @@ function initHero(viewer) {
         showProgress(100);
         loaderBox?.classList.add('is-done');
         prepareMaterials(viewer);
+        startSpin(viewer);
     });
 
     // Re-frame when the window changes shape, so the boiler room keeps fitting the screen.
@@ -62,6 +67,54 @@ function initHero(viewer) {
             loaderBar.style.width = '0';
         }
     });
+}
+
+/**
+ * Turns the boiler room slowly around its own vertical axis. When the visitor rotates or
+ * zooms with the mouse, the spin stops and picks up again after SPIN_PAUSE_MS, keeping
+ * whatever zoom and angle the visitor left.
+ */
+function startSpin(viewer) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    let angle = 0;
+    let pausedUntil = 0;
+    let last = performance.now();
+
+    // Turn the loaded model directly (much lighter than updating the `orientation` attribute
+    // every frame), and ask model-viewer to redraw, since it only redraws on camera moves.
+    const sceneSymbol = Object.getOwnPropertySymbols(viewer)
+        .find((symbol) => String(symbol) === 'Symbol(scene)');
+    const scene = sceneSymbol ? viewer[sceneSymbol] : null;
+    const model = scene?.target?.children?.[0];
+
+    if (!model?.rotation || typeof scene.queueRender !== 'function') {
+        return;
+    }
+
+    viewer.addEventListener('camera-change', (event) => {
+        if (event.detail?.source === 'user-interaction') {
+            pausedUntil = performance.now() + SPIN_PAUSE_MS;
+        }
+    });
+
+    function step(now) {
+        const elapsed = Math.min(now - last, 100);
+        last = now;
+
+        if (now >= pausedUntil && !document.hidden) {
+            // Negative angle: clockwise when seen from above.
+            angle = (angle - (SPIN_DEG_PER_SECOND * elapsed) / 1000) % 360;
+            model.rotation.y = (angle * Math.PI) / 180;
+            scene.queueRender();
+        }
+
+        requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
 }
 
 /**
