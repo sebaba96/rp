@@ -58,8 +58,8 @@ render_header(
     <section class="about-close">
         <h2>Što radimo u praksi</h2>
         <p>
-            Grijanje, hlađenje, ventilacija, klimatizacija, plin, medicinski i tehnički plinovi, kotlovnice i industrijska postrojenja.
-            Uz crtež ide proračun ovojnice i, kad je zgrada gotova, dokument koji kaže koliko energije troši.
+            Projektiramo i nadziremo instalacije grijanja, hlađenja, ventilacije, klimatizacije, plina te medicinskih i tehničkih plinova, kao i kotlovnice i industrijska postrojenja.
+            Uz projekt izrađujemo proračun toplinske zaštite ovojnice, a po završetku gradnje provodimo ispitivanje zrakopropusnosti (blower door test) i izdajemo energetski certifikat.
         </p>
         <a class="button" href="djelatnosti.php">Pogledajte djelatnosti</a>
     </section>
