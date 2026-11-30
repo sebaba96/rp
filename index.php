@@ -91,66 +91,48 @@ render_header(
     </section>
 
     <section class="years" aria-label="70 godina uspješnog rada i tradicije">
-        <svg class="years-badge" viewBox="0 0 560 360" role="img" aria-labelledby="years-title" focusable="false">
+        <svg class="years-badge" viewBox="60 40 560 525" role="img" aria-labelledby="years-title" focusable="false">
             <title id="years-title">70 godina uspješnog rada i tradicije</title>
             <defs>
-                <!-- Blurs the photo and recolours it in shades of the site's orange. -->
+                <!-- Softly blurs the photo and recolours it in shades of the site's light blue. -->
                 <filter id="years-tint" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-                    <feGaussianBlur stdDeviation="2.2"></feGaussianBlur>
+                    <feGaussianBlur stdDeviation="1.4"></feGaussianBlur>
                     <feColorMatrix type="saturate" values="0"></feColorMatrix>
                     <feComponentTransfer>
-                        <feFuncR type="table" tableValues="0.86 0.996 1"></feFuncR>
-                        <feFuncG type="table" tableValues="0.6 0.761 0.95"></feFuncG>
-                        <feFuncB type="table" tableValues="0.3 0.455 0.86"></feFuncB>
+                        <feFuncR type="table" tableValues="0.3 0.6 0.95"></feFuncR>
+                        <feFuncG type="table" tableValues="0.44 0.725 0.97"></feFuncG>
+                        <feFuncB type="table" tableValues="0.5 0.769 0.98"></feFuncB>
                     </feComponentTransfer>
                 </filter>
-                <!-- The figures 7 and 0; the white stroke rounds their corners. -->
+                <!-- The figures 7 and 0, drawn 6 units inside their edge; the white stroke
+                     brings them back out to full size with softly rounded corners. -->
                 <mask id="years-digits">
-                    <g fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round">
-                        <polygon points="48,28 208,28 208,76 146,326 92,326 150,84 48,84"></polygon>
-                        <path d="M 232 196 V 116 A 84 84 0 0 1 400 116 V 196 H 346 V 122 A 30 30 0 0 0 286 122 V 196 Z"></path>
+                    <g fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round">
+                        <polygon points="160,162 320,162 320,214 248,448 188,448 259,212 204,212 204,236 160,236"></polygon>
+                        <path d="M 345 308 V 241 A 81 81 0 0 1 507 241 V 308 H 449 V 234 A 22 22 0 0 0 405 234 V 308 Z"></path>
                     </g>
                 </mask>
             </defs>
 
             <g class="years-map" aria-hidden="true">
                 <?php
-                // Dotted outline of Croatia behind the figures (a simplified shape).
-                $croatia = [
-                    [40, 168], [70, 128], [118, 112], [150, 74], [205, 52], [262, 66], [330, 80], [420, 88],
-                    [520, 104], [514, 142], [424, 146], [332, 138], [266, 146], [238, 184], [270, 228],
-                    [340, 276], [414, 314], [402, 334], [326, 306], [244, 260], [182, 214], [150, 188],
-                    [118, 194], [94, 220], [68, 204], [56, 184],
-                ];
-                $inside = static function (float $x, float $y) use ($croatia): bool {
-                    $hit = false;
-                    for ($i = 0, $j = count($croatia) - 1; $i < count($croatia); $j = $i++) {
-                        [$xi, $yi] = $croatia[$i];
-                        [$xj, $yj] = $croatia[$j];
-                        if ((($yi > $y) !== ($yj > $y)) && ($x < ($xj - $xi) * ($y - $yi) / ($yj - $yi) + $xi)) {
-                            $hit = !$hit;
-                        }
-                    }
-                    return $hit;
-                };
-                for ($y = 10; $y < 356; $y += 11):
-                    for ($x = 10; $x < 556; $x += 11):
-                        if ($inside($x, $y)):
-                ?><circle cx="<?= $x ?>" cy="<?= $y ?>" r="3.3"></circle><?php
-                        endif;
-                    endfor;
-                endfor;
+                // Dotted map of Croatia, one row of the dot grid per entry.
+                foreach (require __DIR__ . '/includes/karta-tocke.php' as $row => $columns):
+                    foreach (explode(' ', $columns) as $column):
+                ?><circle cx="<?= round(71 + (int) $column * 10.85, 1) ?>" cy="<?= round(51 + (int) $row * 10.9, 1) ?>" r="4"></circle><?php
+                    endforeach;
+                endforeach;
                 ?>
             </g>
 
             <g mask="url(#years-digits)" aria-hidden="true">
-                <rect class="years-fill" x="30" y="10" width="390" height="330"></rect>
-                <image href="assets/images/services/strojarski-projekt.jpg" x="30" y="10" width="390" height="330" preserveAspectRatio="xMidYMid slice" filter="url(#years-tint)"></image>
+                <rect class="years-fill" x="150" y="150" width="370" height="310"></rect>
+                <image href="assets/images/services/nadzor.jpg" x="150" y="150" width="370" height="310" preserveAspectRatio="xMidYMid slice" filter="url(#years-tint)"></image>
             </g>
 
-            <text class="years-label" x="236" y="240">godina</text>
-            <text class="years-text" x="236" y="282">uspješnog rada</text>
-            <text class="years-text" x="236" y="322">i tradicije</text>
+            <text class="years-label" x="343" y="359">godina</text>
+            <text class="years-text" x="343" y="403">uspješnog rada</text>
+            <text class="years-text" x="343" y="447">i tradicije</text>
         </svg>
     </section>
 
