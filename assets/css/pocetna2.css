@@ -4,12 +4,6 @@
  * on that page while index.php keeps the current look.
  */
 
-/* Top-left corner: company sign 60 % of the way from the name's height (1.8rem)
-   to the size on the main home page (2.5rem). */
-.page-home .brand-logo {
-    height: 2.22rem;
-}
-
 /* Service cards run edge to edge across the screen, still three per row. */
 .page-home .card-grid {
     margin-left: -6vw;
