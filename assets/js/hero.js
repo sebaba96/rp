@@ -3,6 +3,9 @@ if (ModelViewer) {
     ModelViewer.minimumRenderScale = 1;
 }
 
+// How many degrees the camera looks down onto the model (0 = straight on).
+const CAMERA_TILT_DEG = 20;
+
 const viewer = document.querySelector('#hero-model');
 
 if (viewer) {
@@ -105,7 +108,8 @@ function frameModel(viewer) {
      */
     function orbitFor(distance) {
         const dx = distance * 0.15 + radius * 0.55;
-        const dy = -radius * 0.01;
+        // Camera sits a little above the model, so we look slightly down onto the boiler room.
+        const dy = Math.hypot(dx, distance) * Math.tan((CAMERA_TILT_DEG * Math.PI) / 180);
         const orbitRadius = Math.hypot(dx, dy, distance);
         return {
             orbitRadius,
