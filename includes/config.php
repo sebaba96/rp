@@ -83,7 +83,6 @@ return [
             'lead' => 'Blower door test je precizna dijagnostička metoda kojom mjerimo zrakopropusnost zgrada. Omogućuje otkrivanje svih mjesta kroz koja zrak može neplanirano ulaziti ili izlaziti iz prostora — spojeva zidova, vrata i prozora, prodora instalacija i pukotina.',
             'paragraphs' => [
                 'Ispitivanjem se provjerava kvaliteta brtvljenja zgrade, a zadovoljavanjem propisanih standarda utječe se na povećanje energetske učinkovitosti, smanjenje troškova grijanja i hlađenja te poboljšanje udobnosti unutarnjeg prostora.',
-                'Ugradnja prozora, vrata i ostakljenih stijena mora biti izvedena prema RAL principima kako bi se osigurala visoka razina brtvljenja spojeva između krila i okvira te okvira i građevinskog otvora. Time se postiže minimalna razina zrakopropusnosti i dugoročno sprječava pojava površinske kondenzacije uzrokovane toplinskim mostom kao i pojava građevinskih šteta zbog unutarnje kondenzacije.',
             ],
         ],
         [
