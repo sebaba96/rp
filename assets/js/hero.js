@@ -147,20 +147,43 @@ function frameModel(viewer) {
     }
 
     const baseDistance = (radius / Math.sin((32 * Math.PI) / 360)) * 0.92;
-    const target = {
-        x: center.x - radius * 0.55,
-        y: center.y + radius * 0.16,
-        z: center.z,
-    };
     const aspect = viewer.clientWidth / Math.max(1, viewer.clientHeight);
     // model-viewer caps the requested 32deg, so measure with the angle it really uses.
     const fovDeg = Math.min(32, viewer.getFieldOfView?.() || 30);
+    const tanHalfFov = Math.tan((fovDeg * Math.PI) / 360);
+
+    // Phones (same breakpoint as the CSS) stack the headline at the bottom of the hero,
+    // so there the model is centred in the empty space above the text.
+    const phone = viewer.clientWidth <= 760;
+    const screenArea = phone
+        ? { left: -0.92, right: 0.92, bottom: 0.12, top: 0.9 }
+        : { left: -0.94, right: 0.94, bottom: -0.9, top: 0.9 };
 
     /**
-     * Camera orbit for a given distance: the boiler sits right of the headline.
+     * Point the camera looks at. On desktop it sits left of the model so the boiler room
+     * lands right of the headline; on phones it sits below the model so the model rises
+     * into the upper part of the screen.
+     */
+    function targetFor(distance) {
+        if (phone) {
+            return {
+                x: center.x,
+                y: center.y - distance * tanHalfFov * 0.5,
+                z: center.z,
+            };
+        }
+        return {
+            x: center.x - radius * 0.55,
+            y: center.y + radius * 0.16,
+            z: center.z,
+        };
+    }
+
+    /**
+     * Camera orbit for a given distance.
      */
     function orbitFor(distance) {
-        const dx = distance * 0.15 + radius * 0.55;
+        const dx = phone ? 0 : distance * 0.15 + radius * 0.55;
         // Camera sits a little above the model, so we look slightly down onto the boiler room.
         const dy = Math.hypot(dx, distance) * Math.tan((CAMERA_TILT_DEG * Math.PI) / 180);
         const orbitRadius = Math.hypot(dx, dy, distance);
@@ -171,16 +194,20 @@ function frameModel(viewer) {
         };
     }
 
-    // On wide or narrow screens the default distance can push the model past the right edge,
-    // so step back until the whole boiler room fits on screen.
-    // Phones use their own layout (text below the model), so they keep the original framing.
+    // The default distance can push the model out of its area (past the right edge on wide
+    // screens, behind the text on phones), so step back until the whole boiler room fits.
     let distance = baseDistance;
-    if (box && viewer.clientWidth > 760) {
-        for (let i = 0; i < 40 && !fitsOnScreen(box, target, orbitFor(distance), aspect, fovDeg); i += 1) {
+    if (box) {
+        for (
+            let i = 0;
+            i < 60 && !fitsOnScreen(box, targetFor(distance), orbitFor(distance), aspect, fovDeg, screenArea);
+            i += 1
+        ) {
             distance *= 1.05;
         }
     }
 
+    const target = targetFor(distance);
     const { orbitRadius, theta, phi } = orbitFor(distance);
 
     viewer.minCameraOrbit = `auto auto ${distance * 0.45}m`;
@@ -195,7 +222,7 @@ function frameModel(viewer) {
 /**
  * Projects the model box through the camera and checks it stays inside the screen.
  */
-function fitsOnScreen(box, target, orbit, aspect, fovDeg) {
+function fitsOnScreen(box, target, orbit, aspect, fovDeg, area) {
     const halfFov = (fovDeg * Math.PI) / 360;
     const tanV = Math.tan(halfFov);
     const tanH = tanV * aspect;
@@ -224,7 +251,7 @@ function fitsOnScreen(box, target, orbit, aspect, fovDeg) {
                 }
                 const ndcX = dot(p, right) / (depth * tanH);
                 const ndcY = dot(p, up) / (depth * tanV);
-                if (ndcX > 0.94 || ndcX < -0.94 || ndcY > 0.9 || ndcY < -0.9) {
+                if (ndcX > area.right || ndcX < area.left || ndcY > area.top || ndcY < area.bottom) {
                     return false;
                 }
             }
