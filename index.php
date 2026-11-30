@@ -50,15 +50,15 @@ render_header(
     <section class="facts" aria-label="U brojkama">
         <ul>
             <li>
-                <span class="facts-value">31</span>
-                <span class="facts-name">Stručnjak</span>
+                <span class="facts-value">10</span>
+                <span class="facts-name">Stručnjaka</span>
             </li>
             <li>
-                <span class="facts-value">122</span>
-                <span class="facts-name">Projekta</span>
+                <span class="facts-value">400+</span>
+                <span class="facts-name">Projekata</span>
             </li>
             <li>
-                <span class="facts-value">40+</span>
+                <span class="facts-value">100+</span>
                 <span class="facts-name">Klijenata</span>
             </li>
         </ul>
