@@ -22,7 +22,7 @@ render_header(
             <p>Naše ključne djelatnosti obuhvaćaju:</p>
             <ul>
                 <li>izradu strojarskih projekata,</li>
-                <li>projektiranje toplinske i zvučne zaštite zgrada,</li>
+                <li>projektiranje toplinske zaštite zgrada, zaštite od buke i prostorne akustike,</li>
                 <li>stručni nadzor izvođenja strojarskih instalacija,</li>
                 <li>izradu energetskih certifikata,</li>
                 <li>blower door - ispitivanje zrakopropusnosti.</li>
