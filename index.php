@@ -91,37 +91,67 @@ render_header(
     </section>
 
     <section class="years" aria-label="70 godina uspješnog rada i tradicije">
-        <div class="years-card">
-        <svg class="years-gauge" viewBox="0 0 320 200" role="img" aria-hidden="true" focusable="false">
-            <path class="years-arc" d="M 24 176 A 136 136 0 0 1 296 176" pathLength="100"></path>
-            <g class="years-ticks">
-                <?php for ($i = 0; $i <= 20; $i++): ?>
-                    <?php
-                    $angle = M_PI - $i * M_PI / 20;
-                    $long = $i % 5 === 0;
-                    $outer = 124;
-                    $inner = $long ? 104 : 114;
-                    ?>
-                    <line
-                        x1="<?= round(160 + $outer * cos($angle), 2) ?>" y1="<?= round(176 - $outer * sin($angle), 2) ?>"
-                        x2="<?= round(160 + $inner * cos($angle), 2) ?>" y2="<?= round(176 - $inner * sin($angle), 2) ?>"
-                        class="<?= $long ? 'is-long' : '' ?>"
-                    ></line>
-                <?php endfor; ?>
+        <svg class="years-badge" viewBox="0 0 560 360" role="img" aria-labelledby="years-title" focusable="false">
+            <title id="years-title">70 godina uspješnog rada i tradicije</title>
+            <defs>
+                <!-- Blurs the photo and recolours it in shades of the site's orange. -->
+                <filter id="years-tint" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+                    <feGaussianBlur stdDeviation="2.2"></feGaussianBlur>
+                    <feColorMatrix type="saturate" values="0"></feColorMatrix>
+                    <feComponentTransfer>
+                        <feFuncR type="table" tableValues="0.86 0.996 1"></feFuncR>
+                        <feFuncG type="table" tableValues="0.6 0.761 0.95"></feFuncG>
+                        <feFuncB type="table" tableValues="0.3 0.455 0.86"></feFuncB>
+                    </feComponentTransfer>
+                </filter>
+                <!-- The figures 7 and 0; the white stroke rounds their corners. -->
+                <mask id="years-digits">
+                    <g fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round">
+                        <polygon points="48,28 208,28 208,76 146,326 92,326 150,84 48,84"></polygon>
+                        <path d="M 232 196 V 116 A 84 84 0 0 1 400 116 V 196 H 346 V 122 A 30 30 0 0 0 286 122 V 196 Z"></path>
+                    </g>
+                </mask>
+            </defs>
+
+            <g class="years-map" aria-hidden="true">
+                <?php
+                // Dotted outline of Croatia behind the figures (a simplified shape).
+                $croatia = [
+                    [40, 168], [70, 128], [118, 112], [150, 74], [205, 52], [262, 66], [330, 80], [420, 88],
+                    [520, 104], [514, 142], [424, 146], [332, 138], [266, 146], [238, 184], [270, 228],
+                    [340, 276], [414, 314], [402, 334], [326, 306], [244, 260], [182, 214], [150, 188],
+                    [118, 194], [94, 220], [68, 204], [56, 184],
+                ];
+                $inside = static function (float $x, float $y) use ($croatia): bool {
+                    $hit = false;
+                    for ($i = 0, $j = count($croatia) - 1; $i < count($croatia); $j = $i++) {
+                        [$xi, $yi] = $croatia[$i];
+                        [$xj, $yj] = $croatia[$j];
+                        if ((($yi > $y) !== ($yj > $y)) && ($x < ($xj - $xi) * ($y - $yi) / ($yj - $yi) + $xi)) {
+                            $hit = !$hit;
+                        }
+                    }
+                    return $hit;
+                };
+                for ($y = 10; $y < 356; $y += 11):
+                    for ($x = 10; $x < 556; $x += 11):
+                        if ($inside($x, $y)):
+                ?><circle cx="<?= $x ?>" cy="<?= $y ?>" r="3.3"></circle><?php
+                        endif;
+                    endfor;
+                endfor;
+                ?>
             </g>
-            <?php
-            // Pointer on the dial, near the top of the scale: tip inside the ring, base outside it.
-            $markerAngle = deg2rad(27);
-            $point = static fn (float $r, float $a): string => round(160 + $r * cos($a), 2) . ',' . round(176 - $r * sin($a), 2);
-            ?>
-            <polygon class="years-marker" points="<?= $point(128, $markerAngle) ?> <?= $point(150, $markerAngle + 0.06) ?> <?= $point(150, $markerAngle - 0.06) ?>"></polygon>
-            <text class="years-number" x="160" y="172" text-anchor="middle">70</text>
+
+            <g mask="url(#years-digits)" aria-hidden="true">
+                <rect class="years-fill" x="30" y="10" width="390" height="330"></rect>
+                <image href="assets/images/services/strojarski-projekt.jpg" x="30" y="10" width="390" height="330" preserveAspectRatio="xMidYMid slice" filter="url(#years-tint)"></image>
+            </g>
+
+            <text class="years-label" x="236" y="240">godina</text>
+            <text class="years-text" x="236" y="282">uspješnog rada</text>
+            <text class="years-text" x="236" y="322">i tradicije</text>
         </svg>
-        <p class="years-copy">
-            <span class="years-label">godina</span>
-            <span>uspješnog rada<br>i tradicije</span>
-        </p>
-        </div>
     </section>
 
     <?php if ($logos !== []): ?>
