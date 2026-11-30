@@ -306,11 +306,12 @@ body::before {
     right: 0;
     top: -25%;
     height: 150%;
-    animation: scramble-jump 2.4s steps(1, end) infinite;
+    animation: scramble-drift 2.4s ease-in-out infinite;
 }
 
-@keyframes scramble-jump {
-    0% { transform: translateY(0); }
+/* Each strip glides smoothly between its own three heights and back. */
+@keyframes scramble-drift {
+    0%, 100% { transform: translateY(0); }
     25% { transform: translateY(var(--a)); }
     50% { transform: translateY(var(--b)); }
     75% { transform: translateY(var(--c)); }
