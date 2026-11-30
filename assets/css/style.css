@@ -365,9 +365,9 @@ body::before {
 }
 
 .logo-item img {
-    height: 3.6rem;
+    height: calc(3.6rem * var(--logo-scale, 1));
     width: auto;
-    max-width: 14rem;
+    max-width: calc(14rem * var(--logo-scale, 1));
     object-fit: contain;
 }
 

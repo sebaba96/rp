@@ -124,6 +124,25 @@ function client_logo_src(string $filename): string
 }
 
 /**
+ * Shrinks the logos whose bold, filled shapes stand out next to the others.
+ * 1 keeps the normal size; 0.7 shows the logo at 70 %.
+ */
+function client_logo_scale(string $filename): float
+{
+    $scales = [
+        'HEPdd_RGB.png' => 0.7,
+        'rpk design.png' => 0.7,
+        'De conte.png' => 0.75,
+        'GP Krk.png' => 0.75,
+        'Plodine.svg' => 0.75,
+        'petrol.png' => 0.8,
+        'rožić arhitekti.png' => 0.85,
+    ];
+
+    return $scales[$filename] ?? 1.0;
+}
+
+/**
  * Lists every image in "1_logo klijenata", in filename order.
  * Drop a png, jpg, webp, or svg into that folder and it joins the strip.
  */
@@ -154,6 +173,7 @@ function get_client_logos(): array
         $logos[] = [
             'src' => client_logo_src($file),
             'alt' => client_logo_label($path, $file),
+            'scale' => client_logo_scale($file),
         ];
     }
 

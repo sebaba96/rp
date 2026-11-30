@@ -99,7 +99,7 @@ render_header(
             <div class="marquee-track" style="animation-duration: <?= (int) $marqueeSeconds ?>s">
                 <?php foreach ($logos as $logo): ?>
                     <div class="logo-item" <?= (int) $logo['copy'] === 2 ? 'aria-hidden="true"' : '' ?> data-copy="<?= (int) $logo['copy'] ?>">
-                        <img src="<?= e($logo['src']) ?>" alt="<?= (int) $logo['copy'] === 1 ? e($logo['alt']) : '' ?>">
+                        <img src="<?= e($logo['src']) ?>"<?= (float) $logo['scale'] !== 1.0 ? ' style="--logo-scale: ' . e((string) $logo['scale']) . '"' : '' ?> alt="<?= (int) $logo['copy'] === 1 ? e($logo['alt']) : '' ?>">
                     </div>
                 <?php endforeach; ?>
             </div>
