@@ -59,6 +59,11 @@ render_header(
             <p>Djelatnost proširujemo na energetske preglede i certificiranje zgrada s jednostavnim i složenim tehničkim sustavom.</p>
         </li>
         <li>
+            <span style="color: #d00000;">2018.</span>
+            <h2>BIM projektiranje</h2>
+            <p>Uvođenjem Autodesk Revita prelazimo na BIM projektiranje i modernizaciju cijelog procesa, prateći suvremene trendove u struci.</p>
+        </li>
+        <li>
             <span>Danas</span>
             <h2>Od projekta do certifikata</h2>
             <p>Uz projektiranje i nadzor radimo fiziku zgrade, energetske certifikate, blower door ispitivanja i projektiranje dimovodnih instalacija.</p>

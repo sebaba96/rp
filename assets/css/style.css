@@ -611,6 +611,11 @@ body::before {
     text-transform: uppercase;
 }
 
+/* Zadnja kartica ("Danas") zauzima cijeli red kad ih je neparan broj */
+.timeline li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
 .timeline h2 {
     margin: 0 0 0.55rem;
     font-size: 1.2rem;
