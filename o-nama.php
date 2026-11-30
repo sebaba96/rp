@@ -36,17 +36,17 @@ render_header(
         <li>
             <span>1947.</span>
             <h2>Centralni biro za projektiranje</h2>
-            <p>Osnivanje biroa i prvi veliki poslovi obnove brodogradilišta te industrije koja ih prati.</p>
+            <p>Osnovan je Centralni biro za projektiranje (CBP). Prvi veliki poslovi bili su obnova i projektiranje brodogradilišta te prateće industrije.</p>
         </li>
         <li>
             <span>1954.</span>
             <h2>Rijekaprojekt</h2>
-            <p>Biro prerasta u zavod za visokogradnju, niskogradnju, luke i energetska postrojenja.</p>
+            <p>Preoblikovanjem CBP-a nastaje Rijekaprojekt, zavod za projektiranje zgrada, industrijskih objekata, mostova, prometnica, luka i energetskih postrojenja.</p>
         </li>
         <li>
             <span>1991.</span>
-            <h2>Energetika d.o.o.</h2>
-            <p>Registrirano je društvo usmjereno na projektiranje i nadzor strojarskih instalacija.</p>
+            <h2>Rijekaprojekt - Energetika d.o.o.</h2>
+            <p>Registrirano je društvo specijalizirano za projektiranje i nadzor strojarskih instalacija.</p>
         </li>
         <li>
             <span>Danas</span>
