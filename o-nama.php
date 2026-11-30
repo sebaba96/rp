@@ -18,7 +18,7 @@ render_header(
 
     <section class="about-grid">
         <div class="about-copy">
-            <p>S dugogodišnjim iskustvom, Rijekaprojekt-energetika d.o.o. razvila se u pouzdanog partnera u području strojarstva, energetske učinkovitosti i kontrole kvalitete objekata.</p>
+            <p>S dugogodišnjim iskustvom, RIJEKAPROJEKT - ENERGETIKA d.o.o. razvila se u pouzdanog partnera u području strojarstva, energetske učinkovitosti i kontrole kvalitete objekata.</p>
             <p>Naše ključne djelatnosti obuhvaćaju:</p>
             <ul>
                 <li>izradu strojarskih projekata,</li>
