@@ -19,6 +19,11 @@ const PHONE_PORTRAIT_ZOOM = 1.69;
 // On phones the model starts already turned this many degrees, in the same direction it spins.
 const PHONE_START_TURN_DEG = 45;
 
+// On phones the model is lifted until the top of its bounding box reaches this height
+// (0 = middle of the screen, 1 = just under the top bar). The box is roomier than the
+// visible pipes, so a value above 1 is what puts the visible model near the top bar.
+const PHONE_MODEL_TOP = 1.5;
+
 const viewer = document.querySelector('#hero-model');
 
 if (viewer) {
@@ -180,11 +185,11 @@ function frameModel(viewer) {
      * lands right of the headline; on phones it sits below the model so the model rises
      * into the upper part of the screen.
      */
-    function targetFor(distance) {
+    function targetFor(distance, lift = 0.5) {
         if (phone) {
             return {
                 x: center.x,
-                y: center.y - distance * tanHalfFov * 0.62,
+                y: center.y - distance * tanHalfFov * lift,
                 z: center.z,
             };
         }
@@ -230,7 +235,21 @@ function frameModel(viewer) {
         distance /= PHONE_PORTRAIT_ZOOM;
     }
 
-    const target = targetFor(distance);
+    // On phones, lift the model until its top edge reaches PHONE_MODEL_TOP (just under the
+    // top bar), so the empty space above it is used.
+    let lift = 0.5;
+    if (phone && box) {
+        const orbit = orbitFor(distance);
+        for (let i = 0; i < 100; i += 1) {
+            const bounds = screenBounds(box, targetFor(distance, lift), orbit, aspect, fovDeg);
+            if (!bounds || bounds.maxY >= PHONE_MODEL_TOP) {
+                break;
+            }
+            lift += 0.02;
+        }
+    }
+
+    const target = targetFor(distance, lift);
     const { orbitRadius, theta, phi } = orbitFor(distance);
 
     viewer.minCameraOrbit = `auto auto ${distance * 0.45}m`;
@@ -246,6 +265,16 @@ function frameModel(viewer) {
  * Projects the model box through the camera and checks it stays inside the screen.
  */
 function fitsOnScreen(box, target, orbit, aspect, fovDeg, area) {
+    const bounds = screenBounds(box, target, orbit, aspect, fovDeg);
+    return Boolean(bounds)
+        && bounds.maxX <= area.right && bounds.minX >= area.left
+        && bounds.maxY <= area.top && bounds.minY >= area.bottom;
+}
+
+/**
+ * Where the model box lands on screen, in -1..1 units (null if part of it is behind the camera).
+ */
+function screenBounds(box, target, orbit, aspect, fovDeg) {
     const halfFov = (fovDeg * Math.PI) / 360;
     const tanV = Math.tan(halfFov);
     const tanH = tanV * aspect;
@@ -259,6 +288,7 @@ function fitsOnScreen(box, target, orbit, aspect, fovDeg, area) {
     const right = normalize(cross(forward, { x: 0, y: 1, z: 0 }));
     const up = cross(right, forward);
     const half = { x: box.size.x / 2, y: box.size.y / 2, z: box.size.z / 2 };
+    const bounds = { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity };
 
     for (const sx of [-1, 1]) {
         for (const sy of [-1, 1]) {
@@ -270,18 +300,19 @@ function fitsOnScreen(box, target, orbit, aspect, fovDeg, area) {
                 };
                 const depth = dot(p, forward);
                 if (depth <= 0) {
-                    return false;
+                    return null;
                 }
                 const ndcX = dot(p, right) / (depth * tanH);
                 const ndcY = dot(p, up) / (depth * tanV);
-                if (ndcX > area.right || ndcX < area.left || ndcY > area.top || ndcY < area.bottom) {
-                    return false;
-                }
+                bounds.minX = Math.min(bounds.minX, ndcX);
+                bounds.maxX = Math.max(bounds.maxX, ndcX);
+                bounds.minY = Math.min(bounds.minY, ndcY);
+                bounds.maxY = Math.max(bounds.maxY, ndcY);
             }
         }
     }
 
-    return true;
+    return bounds;
 }
 
 function dot(a, b) {
