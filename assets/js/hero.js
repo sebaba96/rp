@@ -40,6 +40,17 @@ function initHero(viewer) {
         prepareMaterials(viewer);
     });
 
+    // Re-frame when the window changes shape, so the boiler room keeps fitting the screen.
+    let resizeTimer = 0;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            if (viewer.loaded) {
+                frameModel(viewer);
+            }
+        }, 200);
+    });
+
     viewer.addEventListener('error', () => {
         if (loaderLabel) {
             loaderLabel.textContent = 'Model kotlovnice nije moguće prikazati.';
@@ -79,20 +90,108 @@ function frameModel(viewer) {
         return;
     }
 
-    const distance = (radius / Math.sin((32 * Math.PI) / 360)) * 0.92;
-    const dx = distance * 0.15 + radius * 0.55;
-    const dy = -radius * 0.01;
-    const orbitRadius = Math.hypot(dx, dy, distance);
-    const theta = (Math.atan2(dx, distance) * 180) / Math.PI;
-    const phi = (Math.acos(dy / orbitRadius) * 180) / Math.PI;
+    const baseDistance = (radius / Math.sin((32 * Math.PI) / 360)) * 0.92;
+    const target = {
+        x: center.x - radius * 0.55,
+        y: center.y + radius * 0.16,
+        z: center.z,
+    };
+    const aspect = viewer.clientWidth / Math.max(1, viewer.clientHeight);
+    // model-viewer caps the requested 32deg, so measure with the angle it really uses.
+    const fovDeg = Math.min(32, viewer.getFieldOfView?.() || 30);
+
+    /**
+     * Camera orbit for a given distance: the boiler sits right of the headline.
+     */
+    function orbitFor(distance) {
+        const dx = distance * 0.15 + radius * 0.55;
+        const dy = -radius * 0.01;
+        const orbitRadius = Math.hypot(dx, dy, distance);
+        return {
+            orbitRadius,
+            theta: Math.atan2(dx, distance),
+            phi: Math.acos(dy / orbitRadius),
+        };
+    }
+
+    // On wide or narrow screens the default distance can push the model past the right edge,
+    // so step back until the whole boiler room fits on screen.
+    // Phones use their own layout (text below the model), so they keep the original framing.
+    let distance = baseDistance;
+    if (box && viewer.clientWidth > 760) {
+        for (let i = 0; i < 40 && !fitsOnScreen(box, target, orbitFor(distance), aspect, fovDeg); i += 1) {
+            distance *= 1.05;
+        }
+    }
+
+    const { orbitRadius, theta, phi } = orbitFor(distance);
 
     viewer.minCameraOrbit = `auto auto ${distance * 0.45}m`;
     viewer.maxCameraOrbit = `auto auto ${distance * 2.8}m`;
-    viewer.cameraTarget = `${center.x - radius * 0.55}m ${center.y + radius * 0.16}m ${center.z}m`;
-    viewer.cameraOrbit = `${theta}deg ${phi}deg ${orbitRadius}m`;
+    viewer.cameraTarget = `${target.x}m ${target.y}m ${target.z}m`;
+    viewer.cameraOrbit = `${(theta * 180) / Math.PI}deg ${(phi * 180) / Math.PI}deg ${orbitRadius}m`;
     viewer.fieldOfView = '32deg';
     viewer.jumpCameraToGoal();
     requestAnimationFrame(() => viewer.jumpCameraToGoal());
+}
+
+/**
+ * Projects the model box through the camera and checks it stays inside the screen.
+ */
+function fitsOnScreen(box, target, orbit, aspect, fovDeg) {
+    const halfFov = (fovDeg * Math.PI) / 360;
+    const tanV = Math.tan(halfFov);
+    const tanH = tanV * aspect;
+    const sinPhi = Math.sin(orbit.phi);
+    const cam = {
+        x: target.x + orbit.orbitRadius * sinPhi * Math.sin(orbit.theta),
+        y: target.y + orbit.orbitRadius * Math.cos(orbit.phi),
+        z: target.z + orbit.orbitRadius * sinPhi * Math.cos(orbit.theta),
+    };
+    const forward = normalize({ x: target.x - cam.x, y: target.y - cam.y, z: target.z - cam.z });
+    const right = normalize(cross(forward, { x: 0, y: 1, z: 0 }));
+    const up = cross(right, forward);
+    const half = { x: box.size.x / 2, y: box.size.y / 2, z: box.size.z / 2 };
+
+    for (const sx of [-1, 1]) {
+        for (const sy of [-1, 1]) {
+            for (const sz of [-1, 1]) {
+                const p = {
+                    x: box.center.x + sx * half.x - cam.x,
+                    y: box.center.y + sy * half.y - cam.y,
+                    z: box.center.z + sz * half.z - cam.z,
+                };
+                const depth = dot(p, forward);
+                if (depth <= 0) {
+                    return false;
+                }
+                const ndcX = dot(p, right) / (depth * tanH);
+                const ndcY = dot(p, up) / (depth * tanV);
+                if (ndcX > 0.94 || ndcX < -0.94 || ndcY > 0.9 || ndcY < -0.9) {
+                    return false;
+                }
+            }
+        }
+    }
+
+    return true;
+}
+
+function dot(a, b) {
+    return a.x * b.x + a.y * b.y + a.z * b.z;
+}
+
+function cross(a, b) {
+    return {
+        x: a.y * b.z - a.z * b.y,
+        y: a.z * b.x - a.x * b.z,
+        z: a.x * b.y - a.y * b.x,
+    };
+}
+
+function normalize(a) {
+    const length = Math.hypot(a.x, a.y, a.z) || 1;
+    return { x: a.x / length, y: a.y / length, z: a.z / length };
 }
 
 /**
