@@ -1,12 +1,14 @@
 :root {
     --white: #ffffff;
-    --mist: #eef3f6;
-    --panel: #e4ebf0;
-    --ink: #243848;
-    --ink-soft: #5a7182;
-    --line: #b7c6d2;
-    --blue: #4e6a80;
-    --blue-deep: #2f4a5e;
+    --mist: #f1f5f6;
+    --panel: #e6edef;
+    /* Text is near-black; the teal blue is the accent for buttons, titles, lines and the footer. */
+    --ink: #1f1f1f;
+    --ink-soft: #5f5f5f;
+    --line: #c4d3d7;
+    --blue: #4a8a99;
+    --blue-deep: #5a9faf;
+    --orange: #febe6b;
     --display: "Jura", "Exo 2", "Segoe UI", sans-serif;
     --sans: "Exo 2", "Segoe UI", sans-serif;
     --nav: 4.6rem;
@@ -252,7 +254,7 @@ body::before {
 
 .hero h1 {
     margin: 0 0 1.1rem;
-    color: var(--blue-deep);
+    color: var(--ink);
     font-size: clamp(2.7rem, 5.6vw, 5.1rem);
     font-weight: 700;
 }
@@ -263,7 +265,7 @@ body::before {
 }
 
 .hero-lead {
-    color: #f0a04a;
+    color: var(--orange);
 }
 
 .hero-mark {
@@ -452,7 +454,7 @@ body::before {
 .work h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
 
 .text-link {
-    color: var(--blue-deep);
+    color: var(--ink);
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -583,7 +585,7 @@ body::before {
     font-size: clamp(2.8rem, 5vw, 4.4rem);
     line-height: 0.9;
     letter-spacing: 0.04em;
-    color: var(--blue-deep);
+    color: var(--ink);
 }
 
 .facts-name {
@@ -592,7 +594,7 @@ body::before {
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--blue);
+    color: var(--ink-soft);
 }
 
 .card-caption {
@@ -602,7 +604,7 @@ body::before {
     bottom: 0;
     padding: 0.75rem 1rem;
     background: rgba(255, 255, 255, 0.92);
-    color: var(--blue-deep);
+    color: var(--ink);
     font-family: var(--display);
     font-size: 1rem;
     letter-spacing: 0.06em;
@@ -622,6 +624,7 @@ body::before {
 
 .page-intro h1 {
     font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+    color: var(--blue-deep);
 }
 
 .about-grid {
@@ -767,7 +770,7 @@ body::before {
 }
 
 .tab[aria-selected="true"] {
-    color: var(--blue-deep);
+    color: var(--ink);
     border-bottom-color: var(--blue-deep);
     background: var(--mist);
 }
@@ -815,7 +818,7 @@ textarea:focus-visible {
 .tab-lead {
     font-size: 1.12rem;
     margin-bottom: 1rem;
-    color: var(--blue-deep);
+    color: var(--ink);
 }
 
 .tab-copy p + p { margin-top: 0.9rem; }
@@ -878,13 +881,13 @@ textarea:focus-visible {
 }
 
 .contact-form input.is-invalid {
-    border-color: var(--blue-deep);
-    box-shadow: inset 3px 0 0 var(--blue-deep);
+    border-color: #b3261e;
+    box-shadow: inset 3px 0 0 #b3261e;
 }
 
 .field-error {
     margin: 0.35rem 0 0;
-    color: var(--blue-deep);
+    color: #b3261e;
     font-size: 0.85rem;
     letter-spacing: 0.02em;
 }
@@ -994,11 +997,11 @@ textarea:focus-visible {
 
 .contact-lines a { text-underline-offset: 0.2em; }
 
+/* Footer in the accent blue with white text, as in the reference design. */
 .site-footer {
-    background: rgba(238, 243, 246, 0.78);
-    color: var(--ink);
+    background: var(--blue-deep);
+    color: var(--white);
     padding: 2.6rem 6vw 1.2rem;
-    border-top: 1px solid var(--line);
 }
 
 .footer-inner {
@@ -1018,12 +1021,12 @@ textarea:focus-visible {
 
 .footer-note,
 .footer-address {
-    color: var(--ink-soft);
+    color: rgba(255, 255, 255, 0.9);
     margin-top: 0.45rem;
 }
 
 .footer-address a,
-.footer-contact a { color: var(--blue-deep); }
+.footer-contact a { color: var(--white); }
 
 .footer-contact {
     margin: 0.85rem 0 0;
@@ -1046,7 +1049,7 @@ textarea:focus-visible {
 }
 
 .legal dt {
-    color: var(--blue);
+    color: rgba(255, 255, 255, 0.85);
     letter-spacing: 0.18em;
     font-size: 0.72rem;
     font-weight: 700;
@@ -1058,7 +1061,7 @@ textarea:focus-visible {
     font-size: clamp(0.95rem, 1.3vw, 1.15rem);
     letter-spacing: 0.04em;
     white-space: nowrap;
-    color: var(--blue-deep);
+    color: var(--white);
 }
 
 .legal > div { min-width: 0; }
@@ -1066,8 +1069,8 @@ textarea:focus-visible {
 .footer-copy {
     margin-top: 1.8rem;
     padding-top: 0.9rem;
-    border-top: 1px solid var(--line);
-    color: var(--ink-soft);
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.9);
     font-size: 0.82rem;
     letter-spacing: 0.06em;
 }
