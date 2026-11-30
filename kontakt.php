@@ -71,7 +71,7 @@ render_header(
                 <label for="poruka">Poruka</label>
                 <textarea id="poruka" name="poruka" required rows="7" maxlength="4000"><?= old('poruka') ?></textarea>
 
-                <button class="button" type="submit">Pošalji poruku</button>
+                <button class="button" type="submit">Pošaljite poruku</button>
             </form>
         </div>
 
@@ -110,7 +110,7 @@ render_header(
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
             ></iframe>
-            <a class="text-link" href="<?= e($mapLink) ?>" rel="noopener noreferrer">Otvori adresu na karti</a>
+            <a class="text-link" href="<?= e($mapLink) ?>" rel="noopener noreferrer">Otvorite adresu na karti</a>
         </aside>
     </div>
 </main>

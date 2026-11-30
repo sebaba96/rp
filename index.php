@@ -70,7 +70,7 @@ render_header(
                 <p class="eyebrow">Djelatnosti</p>
                 <h2 id="work-title">Osnovna područja rada</h2>
             </div>
-            <a class="text-link" href="djelatnosti.php">Otvori djelatnosti</a>
+            <a class="text-link" href="djelatnosti.php">Otvorite djelatnosti</a>
         </div>
         <div class="card-grid">
             <?php foreach ($services as $index => $service): ?>
