@@ -49,6 +49,16 @@ render_header(
             <p>Registrirano je društvo specijalizirano za projektiranje i nadzor strojarskih instalacija.</p>
         </li>
         <li>
+            <span>1999.</span>
+            <h2>Ovlašteni inženjeri</h2>
+            <p>Naši projektanti upisani su u Imenik ovlaštenih inženjera strojarstva Hrvatske komore.</p>
+        </li>
+        <li>
+            <span>2010.</span>
+            <h2>Energetsko certificiranje</h2>
+            <p>Djelatnost proširujemo na energetske preglede i certificiranje zgrada s jednostavnim i složenim tehničkim sustavom.</p>
+        </li>
+        <li>
             <span>Danas</span>
             <h2>Od projekta do certifikata</h2>
             <p>Uz projektiranje i nadzor radimo fiziku zgrade, energetske certifikate, blower door ispitivanja i projektiranje dimovodnih instalacija.</p>
