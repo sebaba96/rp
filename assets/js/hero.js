@@ -153,10 +153,8 @@ function revealScramble(layer) {
  * whatever zoom and angle the visitor left.
  */
 function startSpin(viewer) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        return;
-    }
-
+    // The spin runs even when the device asks for reduced motion: the owner wants the
+    // model turning for every visitor, as with the loading animation.
     let angle = 0;
     let pausedUntil = 0;
     let last = performance.now();
