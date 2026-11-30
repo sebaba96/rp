@@ -50,8 +50,8 @@ render_header(
         </li>
         <li>
             <span>Danas</span>
-            <h2>Toplina, zrak i dokaz</h2>
-            <p>Uz projekt i nadzor radimo fiziku zgrade, energetske certifikate, blower door ispitivanja i dimnjake.</p>
+            <h2>Od projekta do certifikata</h2>
+            <p>Uz projektiranje i nadzor radimo fiziku zgrade, energetske certifikate, blower door ispitivanja i projektiranje dimovodnih instalacija.</p>
         </li>
     </ol>
 
