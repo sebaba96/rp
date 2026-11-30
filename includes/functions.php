@@ -137,10 +137,16 @@ function client_logo_scale(string $filename): float
         'Plodine.svg' => 0.75,
         'petrol.png' => 0.8,
         'rožić arhitekti.png' => 0.85,
+        'INA.webp' => 0.75,
     ];
 
     return $scales[$filename] ?? 1.0;
 }
+
+/**
+ * Logos that should sit in the middle of the strip instead of in filename order.
+ */
+const CLIENT_LOGOS_IN_MIDDLE = ['INA.webp'];
 
 /**
  * Lists every image in "1_logo klijenata", in filename order.
@@ -174,6 +180,7 @@ function get_client_logos(): array
             'src' => client_logo_src($file),
             'alt' => client_logo_label($path, $file),
             'scale' => client_logo_scale($file),
+            'file' => $file,
         ];
     }
 
@@ -181,7 +188,11 @@ function get_client_logos(): array
         return strcmp($a['src'], $b['src']);
     });
 
-    return $logos;
+    $middle = array_values(array_filter($logos, static fn (array $logo): bool => in_array($logo['file'], CLIENT_LOGOS_IN_MIDDLE, true)));
+    $rest = array_values(array_filter($logos, static fn (array $logo): bool => !in_array($logo['file'], CLIENT_LOGOS_IN_MIDDLE, true)));
+    array_splice($rest, intdiv(count($rest), 2), 0, $middle);
+
+    return $rest;
 }
 
 /**
