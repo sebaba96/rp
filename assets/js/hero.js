@@ -12,8 +12,9 @@ const CAMERA_TILT_PHONE_DEG = 30;
 const SPIN_DEG_PER_SECOND = 6;
 const SPIN_PAUSE_MS = 10000;
 
-// How much larger the model starts on a phone held upright (1.3 = 30% larger).
-const PHONE_PORTRAIT_ZOOM = 1.3;
+// How much larger the model starts on a phone held upright (1.3 = 30% larger;
+// 1.69 = 30% and then another 30% on top).
+const PHONE_PORTRAIT_ZOOM = 1.69;
 
 // On phones the model starts already turned this many degrees, in the same direction it spins.
 const PHONE_START_TURN_DEG = 45;
@@ -183,7 +184,7 @@ function frameModel(viewer) {
         if (phone) {
             return {
                 x: center.x,
-                y: center.y - distance * tanHalfFov * 0.5,
+                y: center.y - distance * tanHalfFov * 0.62,
                 z: center.z,
             };
         }
