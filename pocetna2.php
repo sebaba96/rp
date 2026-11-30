@@ -24,7 +24,10 @@ render_header(
     <section class="hero" aria-label="Uvod">
         <model-viewer
             id="hero-model"
-            src="STR_kotlovnica_export/result.gltf"
+            src="STR_kotlovnica_export/result-opt.glb"
+            data-frame-box="-0.0708,-0.0231,1.0194,9.0404,3.4214,6.1387"
+            data-adaptive-quality
+            data-pause-offscreen
             alt="Trodimenzionalni prikaz kotlovnice"
             camera-controls
             interaction-prompt="none"

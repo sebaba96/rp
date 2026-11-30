@@ -1,6 +1,11 @@
 const ModelViewer = customElements.get('model-viewer');
+const heroModel = document.querySelector('#hero-model');
+
+// Pages whose model carries data-adaptive-quality let model-viewer draw a little below
+// full resolution while the model turns, when a device cannot keep up; it is sharp again
+// when still. Other pages always draw at full resolution.
 if (ModelViewer) {
-    ModelViewer.minimumRenderScale = 1;
+    ModelViewer.minimumRenderScale = heroModel?.hasAttribute('data-adaptive-quality') ? 0.75 : 1;
 }
 
 // How many degrees the camera looks down onto the model (0 = straight on).
@@ -180,13 +185,22 @@ function startSpin(viewer) {
         }
     });
 
+    // With data-pause-offscreen the spin stops while the model is scrolled out of view,
+    // so the phone is not redrawing it behind the rest of the page.
+    let onScreen = true;
+    if (viewer.hasAttribute('data-pause-offscreen') && 'IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+            onScreen = entries.some((entry) => entry.isIntersecting);
+        }).observe(viewer);
+    }
+
     function step(now) {
         // Phones draw this heavy model at only a few frames per second, so allow long frames
         // (up to 1 s) to keep the same turning speed; the cap only stops a jump after a pause.
         const elapsed = Math.min(now - last, 1000);
         last = now;
 
-        if (now >= pausedUntil && !document.hidden) {
+        if (now >= pausedUntil && !document.hidden && onScreen) {
             // Negative angle: clockwise when seen from above.
             angle = (angle - (SPIN_DEG_PER_SECOND * elapsed) / 1000) % 360;
             model.rotation.y = (angle * Math.PI) / 180;
@@ -397,6 +411,16 @@ function normalize(a) {
  * Builds a box around the dense part of the export, leaving out stray high and low parts.
  */
 function contentBox(viewer) {
+    // A model whose parts were merged for speed cannot be measured part by part, so its
+    // page passes the box measured on the original model: "cx,cy,cz,sx,sy,sz".
+    const fixed = (viewer.dataset.frameBox || '').split(',').map(Number);
+    if (fixed.length === 6 && fixed.every(Number.isFinite)) {
+        return {
+            center: { x: fixed[0], y: fixed[1], z: fixed[2] },
+            size: { x: fixed[3], y: fixed[4], z: fixed[5] },
+        };
+    }
+
     const sceneSymbol = Object.getOwnPropertySymbols(viewer)
         .find((symbol) => String(symbol) === 'Symbol(scene)');
     const root = sceneSymbol ? viewer[sceneSymbol]?.target?.children?.[0] : null;
