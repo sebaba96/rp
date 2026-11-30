@@ -263,8 +263,8 @@ p { margin: 0; }
 
 .hero-copy p {
     margin: 0;
-    max-width: 38rem;
-    font-size: 1.05rem;
+    max-width: 29rem;
+    font-size: 0.95rem;
     line-height: 1.6;
     color: var(--ink);
 }
