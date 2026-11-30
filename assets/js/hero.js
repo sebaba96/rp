@@ -22,7 +22,7 @@ const PHONE_START_TURN_DEG = 45;
 // On phones the model is lifted until the top of its bounding box reaches this height
 // (0 = middle of the screen, 1 = just under the top bar). The box is roomier than the
 // visible pipes, so a value above 1 is what puts the visible model near the top bar.
-const PHONE_MODEL_TOP = 1.5;
+const PHONE_MODEL_TOP = 1.15;
 
 const viewer = document.querySelector('#hero-model');
 
