@@ -9,10 +9,10 @@ $flash = take_flash('contact');
 $mapLat = sprintf('%.6f', (float) site_config('map_lat'));
 $mapLon = sprintf('%.6f', (float) site_config('map_lon'));
 $mapBbox = implode(',', [
-    sprintf('%.6f', (float) $mapLon - 0.006),
-    sprintf('%.6f', (float) $mapLat - 0.004),
-    sprintf('%.6f', (float) $mapLon + 0.006),
-    sprintf('%.6f', (float) $mapLat + 0.004),
+    sprintf('%.6f', (float) $mapLon - 0.018),
+    sprintf('%.6f', (float) $mapLat - 0.005),
+    sprintf('%.6f', (float) $mapLon + 0.018),
+    sprintf('%.6f', (float) $mapLat + 0.005),
 ]);
 $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox='
     . rawurlencode($mapBbox)
@@ -57,18 +57,18 @@ render_header(
                     <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
                 </div>
 
-                <label for="ime">Ime i prezime</label>
-                <input id="ime" name="ime" type="text" required maxlength="120" value="<?= old('ime') ?>" autocomplete="name">
+                <label for="ime">Ime i prezime / Tvrtka</label>
+                <input id="ime" name="ime" type="text" required maxlength="120" value="<?= old('ime') ?>" autocomplete="name" placeholder="Ime i prezime / Tvrtka">
 
                 <label for="email">E-pošta</label>
-                <input id="email" name="email" type="email" required maxlength="160" value="<?= old('email') ?>" autocomplete="email" inputmode="email" aria-describedby="email-error">
+                <input id="email" name="email" type="email" required maxlength="160" value="<?= old('email') ?>" autocomplete="email" inputmode="email" aria-describedby="email-error" placeholder="E-pošta">
                 <p id="email-error" class="field-error" hidden></p>
 
-                <label for="telefon">Telefon <span>(nije obavezno)</span></label>
-                <input id="telefon" name="telefon" type="tel" maxlength="40" value="<?= old('telefon') ?>" autocomplete="tel">
+                <label for="telefon">Broj telefona (nije obavezno)</label>
+                <input id="telefon" name="telefon" type="tel" maxlength="40" value="<?= old('telefon') ?>" autocomplete="tel" placeholder="Broj telefona (nije obavezno)">
 
-                <label for="poruka">Poruka</label>
-                <textarea id="poruka" name="poruka" required rows="7" maxlength="4000"><?= old('poruka') ?></textarea>
+                <label for="poruka">Vaš upit</label>
+                <textarea id="poruka" name="poruka" required rows="8" maxlength="4000" placeholder="Vaš upit"><?= old('poruka') ?></textarea>
 
                 <button class="button" type="submit">Pošaljite poruku</button>
             </form>
@@ -76,7 +76,7 @@ render_header(
 
         <aside class="contact-aside">
             <p class="contact-name"><?= e((string) site_config('legal_name')) ?></p>
-            <p><?= e((string) site_config('legal_note')) ?></p>
+            <p class="contact-note"><?= e((string) site_config('legal_note')) ?></p>
             <address>
                 <?= e((string) site_config('address')) ?><br>
                 <?= e((string) site_config('city')) ?>
@@ -87,15 +87,22 @@ render_header(
                 <li><a href="mailto:<?= e((string) site_config('email')) ?>"><?= e((string) site_config('email')) ?></a></li>
                 <li><?= e((string) site_config('hours')) ?></li>
             </ul>
-            <iframe
-                class="office-map"
-                title="Karta ureda, Moše Albaharija 10a, Rijeka"
-                src="<?= e($mapEmbed) ?>"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-            <a class="text-link" href="<?= e($mapLink) ?>" rel="noopener noreferrer">Otvorite adresu na karti</a>
         </aside>
     </div>
+
+    <section class="contact-map" aria-label="Karta">
+        <iframe
+            class="office-map"
+            title="Karta ureda, Moše Albaharija 10a, Rijeka"
+            src="<?= e($mapEmbed) ?>"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <div class="map-card">
+            <p class="map-card-name"><?= e((string) site_config('legal_name')) ?></p>
+            <p><?= e((string) site_config('address')) ?>, <?= e((string) site_config('city')) ?></p>
+            <a class="button map-card-link" href="<?= e($mapLink) ?>" target="_blank" rel="noopener noreferrer">Otvorite u Google kartama</a>
+        </div>
+    </section>
 </main>
 <?php render_footer(); ?>

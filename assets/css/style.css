@@ -783,39 +783,46 @@ textarea:focus-visible {
     gap: 0.7rem;
 }
 
-/* The map row takes whatever height is left, so the panel ends level with the form. */
 .contact-aside {
-    align-self: stretch;
-    grid-template-rows: auto auto auto auto 1fr auto;
-    padding: 1.3rem;
-    background: var(--mist);
-    border: 1px solid var(--line);
+    gap: 0.9rem;
+    padding: 0.2rem 0 0.2rem 1.6rem;
+    border-left: 3px solid var(--blue-deep);
 }
 
+.contact-note { color: var(--ink-soft); }
+
+/* Labels stay for screen readers; sighted visitors read the placeholder inside each field. */
 .contact-form label {
-    margin-top: 0.4rem;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--blue);
-}
-
-.contact-form label span {
-    color: var(--ink-soft);
-    letter-spacing: 0.04em;
-    text-transform: none;
-    font-weight: 400;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
 .contact-form input,
 .contact-form textarea {
     width: 100%;
-    border: 1px solid var(--line);
+    border: 1px solid transparent;
     background: var(--white);
     color: var(--ink);
     font: inherit;
-    padding: 0.8rem 0.85rem;
+    padding: 0.95rem 1rem;
+    box-shadow: 0 1px 2px rgba(36, 56, 72, 0.06);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #9aa7b1;
+    opacity: 1;
+}
+
+.contact-form textarea { resize: vertical; }
+
+.contact-form .button {
+    justify-self: start;
+    margin-top: 0.3rem;
 }
 
 .contact-form input.is-invalid {
@@ -867,13 +874,64 @@ textarea:focus-visible {
 
 .contact-aside address { font-style: normal; }
 
+/* Full-width map: pulls out of the page padding to reach both screen edges and the footer. */
+.contact-map {
+    position: relative;
+    margin: 4rem -6vw -4.8rem;
+}
+
 .office-map {
     display: block;
     width: 100%;
-    height: 100%;
-    min-height: 14rem;
-    border: 1px solid var(--line);
+    height: 26rem;
+    border: 0;
+    border-top: 1px solid var(--line);
     background: var(--panel);
+}
+
+.map-card {
+    position: absolute;
+    top: 1.2rem;
+    left: 6vw;
+    display: grid;
+    gap: 0.35rem;
+    max-width: 20rem;
+    padding: 1rem 1.15rem 1.1rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: 0 6px 18px rgba(36, 56, 72, 0.14);
+}
+
+.map-card-name {
+    font-family: var(--display);
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.map-card p:not(.map-card-name) {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+}
+
+.map-card-link {
+    justify-self: start;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 760px) {
+    .contact-map { margin-top: 2.6rem; }
+
+    .office-map { height: 20rem; }
+
+    /* On a phone the card sits under the map instead of covering it. */
+    .map-card {
+        position: static;
+        max-width: none;
+        border-width: 1px 0 0;
+        box-shadow: none;
+        padding: 1.1rem 6vw 1.4rem;
+    }
 }
 
 .contact-lines {
