@@ -4,7 +4,7 @@ if (ModelViewer) {
 }
 
 // How many degrees the camera looks down onto the model (0 = straight on).
-const CAMERA_TILT_DEG = 20;
+const CAMERA_TILT_DEG = 15;
 
 // Slow spin of the model on its own axis, and how long it waits after the visitor moves it.
 const SPIN_DEG_PER_SECOND = 6;
