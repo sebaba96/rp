@@ -26,7 +26,7 @@ const PHONE_MODEL_TOP = 1.15;
 
 // Colours of the loading strips: mostly the page's pale greys, now and then a site accent.
 const SCRAMBLE_SHADES = ['#ffffff', '#f4f7f9', '#eef3f6', '#e4ebf0', '#d9e2e9', '#cbd7df'];
-const SCRAMBLE_ACCENTS = ['#2f4a5e', '#4e6a80', '#f0a04a'];
+const SCRAMBLE_ACCENTS = ['#5a9faf', '#4a8a99', '#febe6b'];
 
 const viewer = document.querySelector('#hero-model');
 
