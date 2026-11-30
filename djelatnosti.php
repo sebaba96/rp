@@ -60,7 +60,7 @@ render_header(
                             <p><?= e((string) $paragraph) ?></p>
                         <?php endforeach; ?>
                     <?php endif; ?>
-                    <a class="button" href="kontakt.php">Zatražite razgovor</a>
+                    <a class="button" href="kontakt.php">Pošaljite upit</a>
                 </div>
             </section>
         <?php endforeach; ?>
