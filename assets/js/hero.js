@@ -10,6 +10,9 @@ const CAMERA_TILT_DEG = 15;
 const SPIN_DEG_PER_SECOND = 6;
 const SPIN_PAUSE_MS = 10000;
 
+// How much larger the model starts on a phone held upright (1.3 = 30% larger).
+const PHONE_PORTRAIT_ZOOM = 1.3;
+
 const viewer = document.querySelector('#hero-model');
 
 if (viewer) {
@@ -205,6 +208,12 @@ function frameModel(viewer) {
         ) {
             distance *= 1.05;
         }
+    }
+
+    // Phones held upright: show the model 30% larger on first load (camera 1.3x closer),
+    // even if the outer edges then run slightly past the screen while it turns.
+    if (phone && viewer.clientHeight > viewer.clientWidth) {
+        distance /= PHONE_PORTRAIT_ZOOM;
     }
 
     const target = targetFor(distance);
