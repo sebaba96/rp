@@ -64,6 +64,38 @@ render_header(
         </ul>
     </section>
 
+    <section class="years" aria-label="70 godina uspješnog rada i tradicije">
+        <svg class="years-gauge" viewBox="0 0 320 200" role="img" aria-hidden="true" focusable="false">
+            <path class="years-arc" d="M 24 176 A 136 136 0 0 1 296 176" pathLength="100"></path>
+            <g class="years-ticks">
+                <?php for ($i = 0; $i <= 20; $i++): ?>
+                    <?php
+                    $angle = M_PI - $i * M_PI / 20;
+                    $long = $i % 5 === 0;
+                    $outer = 124;
+                    $inner = $long ? 104 : 114;
+                    ?>
+                    <line
+                        x1="<?= round(160 + $outer * cos($angle), 2) ?>" y1="<?= round(176 - $outer * sin($angle), 2) ?>"
+                        x2="<?= round(160 + $inner * cos($angle), 2) ?>" y2="<?= round(176 - $inner * sin($angle), 2) ?>"
+                        class="<?= $long ? 'is-long' : '' ?>"
+                    ></line>
+                <?php endfor; ?>
+            </g>
+            <?php
+            // Pointer on the dial, near the top of the scale: tip inside the ring, base outside it.
+            $markerAngle = deg2rad(27);
+            $point = static fn (float $r, float $a): string => round(160 + $r * cos($a), 2) . ',' . round(176 - $r * sin($a), 2);
+            ?>
+            <polygon class="years-marker" points="<?= $point(128, $markerAngle) ?> <?= $point(150, $markerAngle + 0.06) ?> <?= $point(150, $markerAngle - 0.06) ?>"></polygon>
+            <text class="years-number" x="160" y="172" text-anchor="middle">70</text>
+        </svg>
+        <p class="years-copy">
+            <span class="years-label">godina</span>
+            <span>uspješnog rada<br>i tradicije</span>
+        </p>
+    </section>
+
     <section class="work" aria-labelledby="work-title">
         <div class="work-head">
             <div>

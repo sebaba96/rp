@@ -29,7 +29,7 @@ function initScrollFocus() {
     });
 
     document.querySelectorAll(
-        '.page-intro, .work-head, .clients, .about-copy, .about-close, .contact-form-wrap, .contact-aside, .service-tabs, .footer-brand'
+        '.years, .page-intro, .work-head, .clients, .about-copy, .about-close, .contact-form-wrap, .contact-aside, .service-tabs, .footer-brand'
     ).forEach((node) => add(node, '0ms'));
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
