@@ -84,9 +84,9 @@ render_header(
                         <span class="flip-face flip-front">
                             <span class="card-title"><?= e((string) $service['title']) ?></span>
                         </span>
-                        <span class="flip-face flip-back" aria-hidden="true">
+                        <span class="flip-face flip-back" aria-hidden="true" style="--card-photo: url('<?= e((string) $service['image']) ?>')">
                             <img src="<?= e((string) $service['image']) ?>" alt="">
-                            <span class="card-caption"><?= e((string) $service['title']) ?></span>
+                            <span class="card-caption"><span class="card-title"><?= e((string) $service['title']) ?></span></span>
                         </span>
                     </span>
                 </a>

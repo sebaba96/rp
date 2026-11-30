@@ -16,6 +16,48 @@
     padding: 1.4rem 1.8rem 1.6rem;
 }
 
+/*
+ * Back of the card (shown on hover): the title keeps the size and place it had on the
+ * front, now in white, over a strip of the same photo blurred under a blue veil.
+ * The strip's photo is the card photo stretched to the full card height and pinned to
+ * the bottom, so it lines up with the sharp photo above it.
+ */
+.page-home .card-caption {
+    overflow: hidden;
+    padding: 1rem 1.8rem 1.6rem;
+    background: none;
+    color: var(--white);
+    isolation: isolate;
+}
+
+.page-home .card-caption::before,
+.page-home .card-caption::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+}
+
+.page-home .card-caption::before {
+    height: 20rem;
+    background: var(--card-photo) center / cover no-repeat;
+    filter: blur(8px);
+    transform: scale(1.08);
+    transform-origin: bottom center;
+}
+
+.page-home .card-caption::after {
+    top: 0;
+    background: rgba(90, 159, 175, 0.72);
+}
+
+.page-home .card-caption .card-title {
+    display: block;
+    color: var(--white);
+}
+
 /* No line on the outer right edge of each row. */
 .page-home .card-grid .flip-card:nth-child(3n) {
     border-right: 0;
@@ -53,7 +95,10 @@
     }
 
     .page-home .card-caption {
-        padding: 0.55rem 0.7rem;
-        font-size: 0.78rem;
+        padding: 0.8rem 0.9rem 1.1rem;
+    }
+
+    .page-home .card-caption::before {
+        height: 11.5rem;
     }
 }
