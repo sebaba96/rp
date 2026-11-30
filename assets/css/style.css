@@ -995,8 +995,15 @@ textarea:focus-visible {
         text-underline-offset: 0.35em;
     }
 
+    /* The model sits in the top part on phones, so keep that part clear and fade to white
+       only behind the headline and text below it. */
     .hero-scrim {
-        background: linear-gradient(180deg, rgba(238, 243, 246, 0.2) 8%, rgba(255, 255, 255, 0.94) 62%);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.85) 56%, rgba(255, 255, 255, 0.94) 70%);
+    }
+
+    /* A touch more contrast so the light-grey boiler room reads better on small screens. */
+    #hero-model {
+        filter: contrast(1.15) saturate(1.15);
     }
 
     .hero-copy { align-items: flex-end; }
