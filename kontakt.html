@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Jura:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=1796060758">
+    <link rel="stylesheet" href="assets/css/style.css?v=1796061103">
     </head>
 <body class="page-contact">
 <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
@@ -56,18 +56,18 @@
                     <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
                 </div>
 
-                <label for="ime">Ime i prezime</label>
-                <input id="ime" name="ime" type="text" required maxlength="120" value="" autocomplete="name">
+                <label for="ime">Ime i prezime / Tvrtka</label>
+                <input id="ime" name="ime" type="text" required maxlength="120" value="" autocomplete="name" placeholder="Ime i prezime / Tvrtka">
 
                 <label for="email">E-pošta</label>
-                <input id="email" name="email" type="email" required maxlength="160" value="" autocomplete="email" inputmode="email" aria-describedby="email-error">
+                <input id="email" name="email" type="email" required maxlength="160" value="" autocomplete="email" inputmode="email" aria-describedby="email-error" placeholder="E-pošta">
                 <p id="email-error" class="field-error" hidden></p>
 
-                <label for="telefon">Telefon <span>(nije obavezno)</span></label>
-                <input id="telefon" name="telefon" type="tel" maxlength="40" value="" autocomplete="tel">
+                <label for="telefon">Broj telefona (nije obavezno)</label>
+                <input id="telefon" name="telefon" type="tel" maxlength="40" value="" autocomplete="tel" placeholder="Broj telefona (nije obavezno)">
 
-                <label for="poruka">Poruka</label>
-                <textarea id="poruka" name="poruka" required rows="7" maxlength="4000"></textarea>
+                <label for="poruka">Vaš upit</label>
+                <textarea id="poruka" name="poruka" required rows="8" maxlength="4000" placeholder="Vaš upit"></textarea>
 
                 <button class="button" type="submit">Pošaljite poruku</button>
             </form>
@@ -75,7 +75,7 @@
 
         <aside class="contact-aside">
             <p class="contact-name">RIJEKAPROJEKT - ENERGETIKA d.o.o.</p>
-            <p>za projektiranje, nadzor i izvođenje</p>
+            <p class="contact-note">za projektiranje, nadzor i izvođenje</p>
             <address>
                 Moše Albaharija 10a<br>
                 51000 Rijeka            </address>
@@ -85,16 +85,23 @@
                 <li><a href="mailto:info@rijekaprojekt-energetika.hr">info@rijekaprojekt-energetika.hr</a></li>
                 <li>Radnim danom 8–16 h</li>
             </ul>
-            <iframe
-                class="office-map"
-                title="Karta ureda, Moše Albaharija 10a, Rijeka"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=14.430386%2C45.327599%2C14.442386%2C45.335599&amp;layer=mapnik&amp;marker=45.331599%2C14.436386"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-            <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ulica%20Mo%C5%A1e%20Albaharija%2010a%2C%2051000%20Rijeka" rel="noopener noreferrer">Otvorite adresu na karti</a>
         </aside>
     </div>
+
+    <section class="contact-map" aria-label="Karta">
+        <iframe
+            class="office-map"
+            title="Karta ureda, Moše Albaharija 10a, Rijeka"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=14.418386%2C45.326599%2C14.454386%2C45.336599&amp;layer=mapnik&amp;marker=45.331599%2C14.436386"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <div class="map-card">
+            <p class="map-card-name">RIJEKAPROJEKT - ENERGETIKA d.o.o.</p>
+            <p>Moše Albaharija 10a, 51000 Rijeka</p>
+            <a class="button map-card-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ulica%20Mo%C5%A1e%20Albaharija%2010a%2C%2051000%20Rijeka" target="_blank" rel="noopener noreferrer">Otvorite u Google kartama</a>
+        </div>
+    </section>
 </main>
 <footer class="site-footer">
     <div class="footer-inner">
