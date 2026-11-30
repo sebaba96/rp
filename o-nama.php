@@ -25,7 +25,8 @@ render_header(
                 <li>projektiranje toplinske zaštite zgrada, zaštite od buke i prostorne akustike,</li>
                 <li>stručni nadzor izvođenja strojarskih instalacija,</li>
                 <li>izradu energetskih certifikata,</li>
-                <li>blower door – ispitivanje zrakopropusnosti.</li>
+                <li>blower door – ispitivanje zrakopropusnosti,</li>
+                <li>projektiranje dimovodnih instalacija.</li>
             </ul>
             <p>Kombiniramo znanje, iskustvo i suvremene tehnologije kako bismo našim klijentima pružili učinkovita, održiva i usklađena rješenja prema važećim tehničkim i zakonskim standardima. Naš cilj je visoka kvaliteta izvedbe, energetska učinkovitost i dugotrajna vrijednost svakog projekta.</p>
         </div>
