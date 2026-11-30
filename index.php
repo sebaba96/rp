@@ -139,7 +139,7 @@ render_header(
     <?php if ($logos !== []): ?>
     <section class="clients" aria-labelledby="clients-title">
         <div class="clients-label">
-            <h2 id="clients-title">Klijenti</h2>
+            <h2 id="clients-title">Klijenti i suradnici</h2>
         </div>
         <div class="marquee">
             <div class="marquee-track" style="animation-duration: <?= (int) $marqueeSeconds ?>s">
