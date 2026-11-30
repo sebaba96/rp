@@ -43,14 +43,14 @@
 .page-home .card-caption::before {
     height: 20rem;
     background: var(--card-photo) center / cover no-repeat;
-    filter: blur(8px);
+    filter: blur(10px);
     transform: scale(1.08);
     transform-origin: bottom center;
 }
 
 .page-home .card-caption::after {
     top: 0;
-    background: rgba(90, 159, 175, 0.72);
+    background: rgba(90, 159, 175, 0.86);
 }
 
 .page-home .card-caption .card-title {
