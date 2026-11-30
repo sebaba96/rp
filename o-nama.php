@@ -13,7 +13,7 @@ render_header(
 <main id="sadrzaj" class="page-main">
     <header class="page-intro">
         <p class="eyebrow">O nama</p>
-        <h1>Inženjerski ured koji projektira instalacije i mjeri što zgrada stvarno troši.</h1>
+        <h1>Inženjerski ured za projektiranje strojarskih instalacija, fiziku zgrade i energetsku učinkovitost</h1>
     </header>
 
     <section class="about-grid">

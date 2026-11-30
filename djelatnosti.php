@@ -15,7 +15,7 @@ render_header(
 <main id="sadrzaj" class="page-main">
     <header class="page-intro">
         <p class="eyebrow">Djelatnosti</p>
-        <h1>Šest područja, od prve skice do mjerenja na gotovoj zgradi.</h1>
+        <h1>Šest područja, od prve skice do mjerenja na gotovoj zgradi</h1>
     </header>
 
     <div class="service-tabs" data-tabs>
