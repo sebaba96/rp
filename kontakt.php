@@ -85,23 +85,8 @@ render_header(
                 <li><a href="tel:<?= e((string) site_config('phone_href')) ?>"><?= e((string) site_config('phone')) ?></a></li>
                 <li>Faks <?= e((string) site_config('fax')) ?></li>
                 <li><a href="mailto:<?= e((string) site_config('email')) ?>"><?= e((string) site_config('email')) ?></a></li>
-                <li><a href="mailto:<?= e((string) site_config('email_alt')) ?>"><?= e((string) site_config('email_alt')) ?></a></li>
                 <li><?= e((string) site_config('hours')) ?></li>
             </ul>
-            <dl class="legal legal-compact">
-                <div>
-                    <dt>MBS</dt>
-                    <dd><?= e((string) site_config('mbs')) ?></dd>
-                </div>
-                <div>
-                    <dt>OIB</dt>
-                    <dd><?= e((string) site_config('oib')) ?></dd>
-                </div>
-                <div>
-                    <dt>IBAN</dt>
-                    <dd><?= e((string) site_config('iban')) ?></dd>
-                </div>
-            </dl>
             <iframe
                 class="office-map"
                 title="Karta ureda, Moše Albaharija 10a, Rijeka"

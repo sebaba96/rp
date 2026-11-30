@@ -18,7 +18,6 @@ return [
     'phone_href' => '+38551344262',
     'fax' => '051 344 009',
     'email' => 'info@rijekaprojekt-energetika.hr',
-    'email_alt' => 'rijekaprojekt-energetika@ri.t-com.hr',
     'hours' => 'Radnim danom 8–16 h',
     'mbs' => '040051010',
     'oib' => '96541170357',
