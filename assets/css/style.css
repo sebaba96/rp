@@ -838,8 +838,14 @@ textarea:focus-visible {
     letter-spacing: 0.04em;
 }
 
-.tab-lead {
+/* The opening paragraph and the rest of each service text share one size. */
+.tab-lead,
+.tab-copy p,
+.tab-copy li {
     font-size: 1.12rem;
+}
+
+.tab-lead {
     margin-bottom: 1rem;
     color: var(--ink);
 }
