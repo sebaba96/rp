@@ -587,8 +587,8 @@ p { margin: 0; }
 }
 
 /*
- * "70 godina" badge: large figures 7 and 0 filled with a blurred boiler-room photo tinted
- * in the site's orange, over a dotted map of Croatia, with the caption under the 0.
+ * "70 godina" badge: large figures 7 and 0 filled with a softly blurred site photo tinted
+ * in light blue (#99b9c4), over a dotted map of Croatia, with the caption under the 0.
  */
 .years {
     display: flex;
@@ -602,21 +602,21 @@ p { margin: 0; }
     height: auto;
 }
 
-.years-map circle { fill: #ececec; }
+.years-map circle { fill: #efefef; }
 
-.years-fill { fill: var(--orange); }
+.years-fill { fill: #99b9c4; }
 
 .years-label {
-    fill: var(--orange);
+    fill: #99b9c4;
     font-family: var(--sans);
-    font-size: 34px;
+    font-size: 35px;
     font-weight: 700;
 }
 
 .years-text {
     fill: var(--ink);
     font-family: var(--sans);
-    font-size: 31px;
+    font-size: 33px;
     font-weight: 400;
 }
 
