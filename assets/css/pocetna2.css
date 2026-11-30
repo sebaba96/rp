@@ -4,10 +4,46 @@
  * on that page while index.php keeps the current look.
  */
 
-/* Service cards run edge to edge across the screen, still three per row. */
+/*
+ * Content width capped at 1440 px and centred. Backgrounds (hero, stats band, footer,
+ * logo strip) still run the full screen width; only what sits inside them stops growing.
+ * --gutter is the side space: 6 % of the screen, or more once the screen is wider than
+ * 1440 px plus that margin.
+ */
+:root {
+    --gutter: max(6vw, calc((100vw - 1440px) / 2));
+    --nav-gutter: max(4vw, calc((100vw - 1440px) / 2));
+}
+
+.page-home .site-nav {
+    padding-left: var(--nav-gutter);
+    padding-right: var(--nav-gutter);
+}
+
+.page-home .hero-copy,
+.page-home .work,
+.page-home .years,
+.page-home .clients-label,
+.page-home .site-footer {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+}
+
+.page-home .hero-loader {
+    left: var(--gutter);
+}
+
+/* The stats band keeps its full-width background; its three columns line up with the content. */
+.page-home .facts ul {
+    padding-left: calc(var(--gutter) - 6vw);
+    padding-right: calc(var(--gutter) - 6vw);
+}
+
+/* Service cards run edge to edge on screens up to 1920 px, still three per row; on wider
+   screens the row stops at 1920 px and stays centred. */
 .page-home .card-grid {
-    margin-left: -6vw;
-    margin-right: -6vw;
+    margin-left: calc(-1 * min(var(--gutter), var(--gutter) + (1920px - 100vw) / 2));
+    margin-right: calc(-1 * min(var(--gutter), var(--gutter) + (1920px - 100vw) / 2));
     border-left: 0;
 }
 
@@ -86,10 +122,27 @@
     }
 }
 
-/* Phones too keep two cards per row, a little shorter and with smaller titles. */
+/*
+ * Phones: two cards per row as separate tiles, 11 px apart, with an 18 px margin
+ * to the screen edge (the section heading lines up with the same margin).
+ */
 @media (max-width: 760px) {
+    .page-home .work {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
     .page-home .card-grid {
         grid-template-columns: 1fr 1fr;
+        gap: 11px;
+        margin-left: 0;
+        margin-right: 0;
+        border: 0;
+        background: transparent;
+    }
+
+    .page-home .card-grid .flip-card:nth-child(n) {
+        border: 1px solid var(--line);
     }
 
     .page-home .flip-card {
@@ -97,7 +150,7 @@
     }
 
     .page-home .flip-front {
-        padding: 1rem 0.9rem 1.1rem;
+        padding: 1rem 0.75rem 1.1rem;
     }
 
     .page-home .card-title {
@@ -107,7 +160,7 @@
     }
 
     .page-home .card-caption {
-        padding: 0.8rem 0.9rem 1.1rem;
+        padding: 0.8rem 0.75rem 1.1rem;
     }
 
     .page-home .card-caption::before {
@@ -115,13 +168,9 @@
     }
 }
 
-/* Very narrow phones (under 360 px): one card per row, no side lines. */
+/* Very narrow phones (under 360 px): one card per row. */
 @media (max-width: 359px) {
     .page-home .card-grid {
         grid-template-columns: 1fr;
-    }
-
-    .page-home .card-grid .flip-card:nth-child(n) {
-        border-right: 0;
     }
 }
