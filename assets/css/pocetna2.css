@@ -58,6 +58,17 @@
     color: var(--white);
 }
 
+/* Card flip 25 % quicker than on the main home page (all times x 0.75). */
+.page-home .flip-inner {
+    transition-duration: 712ms;
+}
+
+.page-home .flip-back img {
+    transition:
+        transform 1350ms cubic-bezier(0.2, 0.7, 0.2, 1) 225ms,
+        filter 900ms ease 262ms;
+}
+
 /* No line on the outer right edge of each row. */
 .page-home .card-grid .flip-card:nth-child(3n) {
     border-right: 0;
