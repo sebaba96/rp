@@ -108,7 +108,15 @@ p { margin: 0; }
     text-decoration: none;
 }
 
+/* Company sign in the top-left corner; it takes the place of the vertical bar. */
+.brand-logo {
+    display: block;
+    width: auto;
+    height: 2.5rem;
+}
+
 .brand-mark {
+    display: none;
     width: 0.55rem;
     height: 1.7rem;
     background: var(--blue-deep);
