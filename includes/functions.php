@@ -421,8 +421,10 @@ function handle_contact_post(): array
 
 /**
  * Prints the document head, skip link, and the site navigation.
+ * $extraCss names one more stylesheet in assets/css, loaded after the main one; a page
+ * that passes it is a trial copy, so it is also kept out of search engines.
  */
-function render_header(string $title, string $description, string $page, bool $withHero = false): void
+function render_header(string $title, string $description, string $page, bool $withHero = false, string $extraCss = ''): void
 {
     page_key($page);
     $siteName = (string) site_config('name');
@@ -440,6 +442,10 @@ function render_header(string $title, string $description, string $page, bool $w
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Jura:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css?v=<?= e((string) filemtime(dirname(__DIR__) . '/assets/css/style.css')) ?>">
+    <?php if ($extraCss !== ''): ?>
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="assets/css/<?= e($extraCss) ?>?v=<?= e((string) filemtime(dirname(__DIR__) . '/assets/css/' . $extraCss)) ?>">
+    <?php endif; ?>
     <?php if ($withHero): ?>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
     <script type="module" src="assets/js/hero.js?v=<?= e((string) filemtime(dirname(__DIR__) . '/assets/js/hero.js')) ?>"></script>

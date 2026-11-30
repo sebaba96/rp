@@ -18,7 +18,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $projekt = Split-Path -Parent $PSScriptRoot
-$stranice = @('index', 'o-nama', 'djelatnosti', 'kontakt')
+$stranice = @('index', 'pocetna2', 'o-nama', 'djelatnosti', 'kontakt')
 
 $php = (Get-Command php -ErrorAction SilentlyContinue).Source
 if (-not $php) {
