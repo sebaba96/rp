@@ -33,6 +33,53 @@
     left: var(--gutter);
 }
 
+/*
+ * Client logos stand still: all of them are shown at once in rows instead of the moving
+ * strip, so phones only have the 3D model to animate. The second, duplicated set that the
+ * strip needed for its loop is hidden.
+ */
+.page-home .marquee {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+}
+
+.page-home .marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.page-home .logo-item[data-copy="2"] {
+    display: none;
+}
+
+/* On phones the logos sit three to a row, smaller, so the list stays short. */
+@media (max-width: 760px) {
+    .page-home .marquee {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .page-home .marquee-track {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.4rem 0.6rem;
+    }
+
+    .page-home .logo-item {
+        justify-content: center;
+        height: 3.6rem;
+        padding: 0 0.2rem;
+        border-right: 0;
+    }
+
+    .page-home .logo-item img {
+        height: calc(2.3rem * var(--logo-scale, 1));
+        max-width: 100%;
+    }
+}
+
 /* The stats band keeps its full-width background; its three columns line up with the content. */
 .page-home .facts ul {
     padding-left: calc(var(--gutter) - 6vw);
