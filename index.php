@@ -91,6 +91,7 @@ render_header(
     </section>
 
     <section class="years" aria-label="70 godina uspješnog rada i tradicije">
+        <div class="years-card">
         <svg class="years-gauge" viewBox="0 0 320 200" role="img" aria-hidden="true" focusable="false">
             <path class="years-arc" d="M 24 176 A 136 136 0 0 1 296 176" pathLength="100"></path>
             <g class="years-ticks">
@@ -120,6 +121,7 @@ render_header(
             <span class="years-label">godina</span>
             <span>uspješnog rada<br>i tradicije</span>
         </p>
+        </div>
     </section>
 
     <?php if ($logos !== []): ?>
