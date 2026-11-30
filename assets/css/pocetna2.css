@@ -113,3 +113,14 @@
         height: 11.5rem;
     }
 }
+
+/* Very narrow phones (under 360 px): one card per row, no side lines. */
+@media (max-width: 359px) {
+    .page-home .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-home .card-grid .flip-card:nth-child(n) {
+        border-right: 0;
+    }
+}
