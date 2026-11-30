@@ -8,7 +8,7 @@
     --line: #c4d3d7;
     --blue: #4a8a99;
     --blue-deep: #5a9faf;
-    --orange: #febe6b;
+    --orange: #fec274;
     --display: "Jura", "Exo 2", "Segoe UI", sans-serif;
     --sans: "Exo 2", "Segoe UI", sans-serif;
     --nav: 4.6rem;
@@ -595,6 +595,97 @@ body::before {
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--ink-soft);
+}
+
+/*
+ * "70 godina" badge: the number sits in a pressure-gauge dial whose arc draws itself
+ * when the section scrolls into view; a dotted field fills the background.
+ */
+.years {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding: clamp(3rem, 7vw, 5.5rem) 6vw;
+    background:
+        radial-gradient(circle, rgba(90, 159, 175, 0.22) 1.2px, transparent 1.6px) 0 0 / 14px 14px,
+        var(--white);
+    border-bottom: 1px solid var(--line);
+}
+
+.years-gauge {
+    width: min(24rem, 62vw);
+    height: auto;
+    overflow: visible;
+}
+
+.years-arc {
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+}
+
+.years-ticks line {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    opacity: 0.55;
+}
+
+.years-ticks line.is-long {
+    stroke-width: 3;
+    opacity: 0.9;
+}
+
+.years-marker { fill: var(--blue-deep); }
+
+.years-number {
+    fill: var(--orange);
+    font-family: var(--display);
+    font-size: 132px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.years-copy {
+    margin: 0;
+    display: grid;
+    gap: 0.35rem;
+    font-family: var(--display);
+    font-size: clamp(1.35rem, 2.4vw, 2rem);
+    line-height: 1.2;
+    color: var(--ink);
+}
+
+.years-label {
+    color: var(--orange);
+    font-size: 1.35em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+html.reveal-ready .years.reveal .years-arc {
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.3, 0.7, 0.2, 1) 0.2s;
+}
+
+html.reveal-ready .years.reveal .years-marker {
+    opacity: 0;
+    transition: opacity 0.4s ease 1.5s;
+}
+
+html.reveal-ready .years.reveal.is-inview .years-arc { stroke-dashoffset: 0; }
+
+html.reveal-ready .years.reveal.is-inview .years-marker { opacity: 1; }
+
+@media (max-width: 760px) {
+    .years {
+        flex-direction: column;
+        text-align: center;
+    }
 }
 
 .card-caption {
