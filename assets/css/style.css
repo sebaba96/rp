@@ -1247,3 +1247,195 @@ html.reveal-ready .reveal.is-inview {
         transition: none;
     }
 }
+
+/* ==========================================================================
+   Home page (index.php): layout and card details first tried on pocetna2.php
+   ========================================================================== */
+
+/*
+ * Content width capped at 1440 px and centred. Backgrounds (hero, stats band, footer,
+ * logo strip) still run the full screen width; only what sits inside them stops growing.
+ * --gutter is the side space: 6 % of the screen, or more once the screen is wider than
+ * 1440 px plus that margin.
+ */
+:root {
+    --gutter: max(6vw, calc((100vw - 1440px) / 2));
+    --nav-gutter: max(4vw, calc((100vw - 1440px) / 2));
+}
+
+.page-home .site-nav {
+    padding-left: var(--nav-gutter);
+    padding-right: var(--nav-gutter);
+}
+
+.page-home .hero-copy,
+.page-home .work,
+.page-home .years,
+.page-home .clients-label,
+.page-home .site-footer {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+}
+
+.page-home .hero-loader {
+    left: var(--gutter);
+}
+
+/*
+ * Client logos move in one row on every screen. This also
+ * holds when the device asks for reduced motion, where the main style would stop the strip
+ * and stack the logos instead. The second, duplicated set keeps the loop seamless.
+ */
+.page-home .marquee-track,
+.page-home .marquee-track[style] {
+    animation-name: marquee-left-to-right;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    flex-wrap: nowrap;
+    width: max-content;
+}
+
+.page-home .logo-item[data-copy="2"] {
+    display: flex;
+}
+
+/* The stats band keeps its full-width background; its three columns line up with the content. */
+.page-home .facts ul {
+    padding-left: calc(var(--gutter) - 6vw);
+    padding-right: calc(var(--gutter) - 6vw);
+}
+
+/* Service cards run edge to edge on screens up to 1920 px, still three per row; on wider
+   screens the row stops at 1920 px and stays centred. */
+.page-home .card-grid {
+    margin-left: calc(-1 * min(var(--gutter), var(--gutter) + (1920px - 100vw) / 2));
+    margin-right: calc(-1 * min(var(--gutter), var(--gutter) + (1920px - 100vw) / 2));
+    border-left: 0;
+}
+
+/* A little more room inside each card now that the first one touches the screen edge. */
+.page-home .flip-front {
+    padding: 1.4rem 1.8rem 1.6rem;
+}
+
+/*
+ * Back of the card (shown on hover): the title keeps the size and place it had on the
+ * front, now in white, over a strip of the same photo blurred under a blue veil.
+ * The strip's photo is the card photo stretched to the full card height and pinned to
+ * the bottom, so it lines up with the sharp photo above it.
+ */
+.page-home .card-caption {
+    overflow: hidden;
+    padding: 1rem 1.8rem 1.6rem;
+    background: none;
+    color: var(--white);
+    isolation: isolate;
+}
+
+.page-home .card-caption::before,
+.page-home .card-caption::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+}
+
+.page-home .card-caption::before {
+    height: 20rem;
+    background: var(--card-photo) center / cover no-repeat;
+    filter: blur(10px);
+    transform: scale(1.08);
+    transform-origin: bottom center;
+}
+
+.page-home .card-caption::after {
+    top: 0;
+    background: rgba(90, 159, 175, 0.92);
+}
+
+.page-home .card-caption .card-title {
+    display: block;
+    color: var(--white);
+}
+
+/* Home page card flip: 60 % of the general timing (25 % and then another 20 % quicker). */
+.page-home .flip-inner {
+    transition-duration: 570ms;
+}
+
+.page-home .flip-back img {
+    transition:
+        transform 1080ms cubic-bezier(0.2, 0.7, 0.2, 1) 180ms,
+        filter 720ms ease 210ms;
+}
+
+/* No line on the outer right edge of each row. */
+.page-home .card-grid .flip-card:nth-child(3n) {
+    border-right: 0;
+}
+
+/* Two per row on tablets: the right edge falls on every second card instead. */
+@media (max-width: 980px) {
+    .page-home .card-grid .flip-card:nth-child(3n) {
+        border-right: 1px solid var(--line);
+    }
+
+    .page-home .card-grid .flip-card:nth-child(2n) {
+        border-right: 0;
+    }
+}
+
+/*
+ * Phones: two cards per row as separate tiles, 11 px apart, with an 18 px margin
+ * to the screen edge (the section heading lines up with the same margin).
+ */
+@media (max-width: 760px) {
+    .page-home .work {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .page-home .card-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 11px;
+        margin-left: 0;
+        margin-right: 0;
+        border: 0;
+        background: transparent;
+    }
+
+    .page-home .card-grid .flip-card:nth-child(n) {
+        border: 1px solid var(--line);
+    }
+
+    .page-home .flip-card {
+        height: 11.5rem;
+    }
+
+    .page-home .flip-front {
+        padding: 1rem 0.75rem 1.1rem;
+    }
+
+    .page-home .card-title {
+        font-size: 1.02rem;
+        letter-spacing: 0.03em;
+        max-width: none;
+    }
+
+    .page-home .card-caption {
+        padding: 0.8rem 0.75rem 1.1rem;
+    }
+
+    .page-home .card-caption::before {
+        height: 11.5rem;
+    }
+}
+
+/* Very narrow phones (under 360 px): one card per row. */
+@media (max-width: 359px) {
+    .page-home .card-grid {
+        grid-template-columns: 1fr;
+    }
+}

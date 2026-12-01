@@ -20,7 +20,10 @@ render_header(
     <section class="hero" aria-label="Uvod">
         <model-viewer
             id="hero-model"
-            src="STR_kotlovnica_export/result.gltf"
+            src="STR_kotlovnica_export/result-opt.glb"
+            data-frame-box="-0.0708,-0.0231,1.0194,9.0404,3.4214,6.1387"
+            data-adaptive-quality
+            data-pause-offscreen
             alt="Trodimenzionalni prikaz kotlovnice"
             camera-controls
             interaction-prompt="none"
@@ -80,9 +83,9 @@ render_header(
                         <span class="flip-face flip-front">
                             <span class="card-title"><?= e((string) $service['title']) ?></span>
                         </span>
-                        <span class="flip-face flip-back" aria-hidden="true">
+                        <span class="flip-face flip-back" aria-hidden="true" style="--card-photo: url('<?= e((string) $service['image']) ?>')">
                             <img src="<?= e((string) $service['image']) ?>" alt="">
-                            <span class="card-caption"><?= e((string) $service['title']) ?></span>
+                            <span class="card-caption"><span class="card-title"><?= e((string) $service['title']) ?></span></span>
                         </span>
                     </span>
                 </a>
