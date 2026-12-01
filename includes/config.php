@@ -22,14 +22,13 @@ return [
     'mbs' => '040051010',
     'oib' => '96541170357',
     'iban' => 'HR2324020061100393901',
-    // Contact people on the Kontakt page. PRIMJER: placeholder names, numbers and addresses
-    // until the real ones are entered.
+    // Contact people on the Kontakt page.
     'team' => [
-        ['name' => 'Ivan Horvat', 'degree' => 'mag. ing. mech.', 'mobile' => '091 000 0001', 'mobile_href' => '+385910000001', 'email' => 'ivan.horvat@rijekaprojekt-energetika.hr'],
-        ['name' => 'Marko Kovačević', 'degree' => 'mag. ing. mech.', 'mobile' => '091 000 0002', 'mobile_href' => '+385910000002', 'email' => 'marko.kovacevic@rijekaprojekt-energetika.hr'],
-        ['name' => 'Ana Babić', 'degree' => 'mag. ing. mech.', 'mobile' => '091 000 0003', 'mobile_href' => '+385910000003', 'email' => 'ana.babic@rijekaprojekt-energetika.hr'],
-        ['name' => 'Petra Marić', 'degree' => 'mag. ing. mech.', 'mobile' => '091 000 0004', 'mobile_href' => '+385910000004', 'email' => 'petra.maric@rijekaprojekt-energetika.hr'],
-        ['name' => 'Luka Novak', 'degree' => 'mag. ing. mech.', 'mobile' => '091 000 0005', 'mobile_href' => '+385910000005', 'email' => 'luka.novak@rijekaprojekt-energetika.hr'],
+        ['name' => 'Luka Raspor', 'degree' => 'mag. ing. mech.', 'mobile' => '091 563 5588', 'mobile_href' => '+385915635588', 'email' => 'luka@rijekaprojekt-energetika.hr'],
+        ['name' => 'Maik Tolić', 'degree' => 'mag. ing. mech.', 'mobile' => '091 344 2629', 'mobile_href' => '+385913442629', 'email' => 'maik@rijekaprojekt-energetika.hr'],
+        ['name' => 'Matija Pandur', 'degree' => 'mag. ing. mech.', 'mobile' => '099 344 3448', 'mobile_href' => '+385993443448', 'email' => 'matija@rijekaprojekt-energetika.hr'],
+        ['name' => 'Patrik Kozlovič', 'degree' => 'mag. ing. mech.', 'mobile' => '099 344 2640', 'mobile_href' => '+385993442640', 'email' => 'patrik@rijekaprojekt-energetika.hr'],
+        ['name' => 'Olgica Vuković', 'degree' => 'dipl. ing. stroj.', 'mobile' => '091 344 2623', 'mobile_href' => '+385913442623', 'email' => 'olgica@rijekaprojekt-energetika.hr'],
     ],
     'hero' => [
         'title_lead' => 'Tradicija i',
