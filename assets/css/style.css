@@ -704,7 +704,8 @@ p { margin: 0; }
     background: var(--white);
 }
 
-.timeline span {
+/* The year at the top of each card (only the card's own span, not one inside the heading). */
+.timeline li > span {
     display: block;
     margin-bottom: 0.7rem;
     color: var(--blue);
@@ -1185,6 +1186,9 @@ textarea:focus-visible {
 }
 
 .form-privacy a { color: var(--blue); text-underline-offset: 0.2em; }
+
+/* Text inside an uppercase heading that keeps its own letters, e.g. "d.o.o.". */
+.keep-case { text-transform: none; }
 
 /* Privacy statement page. */
 .policy {
