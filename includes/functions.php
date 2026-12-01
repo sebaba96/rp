@@ -564,23 +564,32 @@ function render_nav(): void
 
 /**
  * Prints the contact people from the config. The same markup serves every layout:
- * a list of rows (style.css), cards (kontakt2.css) and tall cards in a strip that scrolls
- * sideways (kontakt3.css, $slider = true, which adds the progress bar with the arrow). The e-mail may break after "@" when space is narrow.
+ * - 'rows': a list of rows (style.css), restyled as cards on kontakt2 (kontakt2.css);
+ * - 'hex': hexagons in a honeycomb, with a small person icon (style.css, Kontakt);
+ * - 'slider': tall cards in a strip that scrolls sideways (kontakt3.css), with a
+ *   progress bar and an arrow.
+ * The e-mail may break after "@" when space is narrow.
  */
-function render_contact_people(bool $slider = false): void
+function render_contact_people(string $layout = 'rows'): void
 {
     $people = (array) site_config('team');
 
     if ($people === []) {
         return;
     }
+
+    $slider = $layout === 'slider';
+    $hex = $layout === 'hex';
     ?>
-    <section class="team<?= $slider ? ' team-slider' : '' ?>" aria-labelledby="kontakt-osobe">
+    <section class="team<?= $slider ? ' team-slider' : '' ?><?= $hex ? ' team-hex' : '' ?>" aria-labelledby="kontakt-osobe">
         <h2 id="kontakt-osobe" class="team-title">Kontakt osobe</h2>
         <ul class="team-list" id="kontakt-osobe-popis">
             <?php foreach ($people as $person): ?>
                 <?php [$user, $domain] = array_pad(explode('@', (string) $person['email'], 2), 2, ''); ?>
                 <li class="team-person">
+                    <?php if ($hex): ?>
+                        <svg class="team-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                    <?php endif; ?>
                     <p class="team-who">
                         <span class="team-name"><?= e((string) $person['name']) ?></span>
                         <span class="team-degree"><?= e((string) $person['degree']) ?></span>
