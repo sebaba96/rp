@@ -99,8 +99,9 @@ render_header(
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
             ></iframe>
-            <!-- Covers the attribution drawn inside the embedded map: links clicked inside
-                 the frame try to open openstreetmap.org in the frame, which the site refuses. -->
+            <!-- Replaces the attribution drawn inside the embedded map (cut off by the frame):
+                 links clicked inside the frame try to open openstreetmap.org in the frame,
+                 which the site refuses. -->
             <p class="map-credit">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></p>
         </div>
         <div class="map-card">
