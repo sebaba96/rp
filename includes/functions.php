@@ -530,7 +530,10 @@ function render_footer(): void
             </div>
         </dl>
     </div>
-    <p class="footer-copy">© <?= e(date('Y')) ?> <?= e($name) ?></p>
+    <div class="footer-bottom">
+        <p class="footer-copy">© <?= e(date('Y')) ?> <?= e($name) ?></p>
+        <a class="footer-policy" href="izjava-o-privatnosti.php"<?= page_key() === 'privacy' ? ' aria-current="page"' : '' ?>>Izjava o privatnosti</a>
+    </div>
 </footer>
 <script src="assets/js/main.js?v=<?= e((string) filemtime(dirname(__DIR__) . '/assets/js/main.js')) ?>"></script>
 </body>
