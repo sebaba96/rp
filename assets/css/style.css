@@ -963,9 +963,14 @@ textarea:focus-visible {
 
 /* The company name is written in capitals in the config already; it is not
    uppercased here, so "d.o.o." stays in small letters. */
+.contact-aside { container-type: inline-size; }
+
+/* One line on every screen: in a narrow column the name shrinks a little instead of
+   breaking (it is about 18.5em wide). */
 .contact-name {
     font-family: var(--display);
-    font-size: 1.35rem;
+    font-size: min(1.35rem, 100cqi / 18.9);
+    white-space: nowrap;
     line-height: 1.15;
     letter-spacing: 0.05em;
 }
@@ -1017,17 +1022,19 @@ textarea:focus-visible {
     left: 6vw;
     display: grid;
     gap: 0.35rem;
-    max-width: 20rem;
+    max-width: 24rem;
     padding: 1rem 1.15rem 1.1rem;
     background: var(--white);
     border: 1px solid var(--line);
     box-shadow: 0 6px 18px rgba(36, 56, 72, 0.14);
 }
 
+/* The card grows just enough to keep the whole name on one line. */
 .map-card-name {
     font-family: var(--display);
     font-size: 1rem;
     letter-spacing: 0.05em;
+    white-space: nowrap;
 }
 
 .map-card p:not(.map-card-name) {
@@ -1044,6 +1051,9 @@ textarea:focus-visible {
     .contact-map { margin-top: 2.6rem; }
 
     .office-map-frame { height: 20rem; }
+
+    /* On a phone the name keeps its full size and may break onto two lines. */
+    .contact-name { font-size: 1.35rem; white-space: normal; }
 
     /* On a phone the card sits under the map instead of covering it. */
     .map-card {
