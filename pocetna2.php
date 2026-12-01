@@ -6,6 +6,8 @@ require __DIR__ . '/includes/bootstrap.php';
 
 // Trial copy of the home page (index.php), for comparing changes side by side.
 // Its own adjustments go in assets/css/pocetna2.css, so index.php stays as it is.
+// It shows result-opt-ploca.glb: the same model with a 20 cm grey concrete slab under it
+// (40 cm wider than the equipment on every side); the frame box includes the slab.
 
 $hero = site_config('hero');
 $logos = marquee_logos(get_client_logos());
@@ -24,8 +26,8 @@ render_header(
     <section class="hero" aria-label="Uvod">
         <model-viewer
             id="hero-model"
-            src="STR_kotlovnica_export/result-opt.glb"
-            data-frame-box="-0.0708,-0.0231,1.0194,9.0404,3.4214,6.1387"
+            src="STR_kotlovnica_export/result-opt-ploca.glb"
+            data-frame-box="-0.07,-0.124,0.97,9.84,3.622,7.04"
             data-adaptive-quality
             data-pause-offscreen
             alt="Trodimenzionalni prikaz kotlovnice"
