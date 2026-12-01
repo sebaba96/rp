@@ -93,7 +93,7 @@ render_header(
         </aside>
     </div>
 
-    <?php render_contact_people('hex'); ?>
+    <?php render_contact_people('slider'); ?>
 
     <section class="contact-map" aria-label="Karta">
         <div class="office-map-frame">

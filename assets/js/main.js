@@ -7,7 +7,7 @@ shuffleClientLogos();
 initTeamSlider();
 
 /**
- * Contact people shown as a strip that scrolls sideways (kontakt3.php): while the cards do
+ * Contact people shown as a strip that scrolls sideways (kontakt.php): while the cards do
  * not all fit, a progress bar shows where the strip is and the arrow moves it on by one
  * card, back to the start after the last one.
  */
