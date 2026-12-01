@@ -961,12 +961,13 @@ textarea:focus-visible {
     padding-left: 1.1rem;
 }
 
+/* The company name is written in capitals in the config already; it is not
+   uppercased here, so "d.o.o." stays in small letters. */
 .contact-name {
     font-family: var(--display);
     font-size: 1.35rem;
     line-height: 1.15;
     letter-spacing: 0.05em;
-    text-transform: uppercase;
 }
 
 .contact-aside address { font-style: normal; }
@@ -1027,7 +1028,6 @@ textarea:focus-visible {
     font-family: var(--display);
     font-size: 1rem;
     letter-spacing: 0.05em;
-    text-transform: uppercase;
 }
 
 .map-card p:not(.map-card-name) {
@@ -1093,7 +1093,6 @@ textarea:focus-visible {
     white-space: nowrap;
     line-height: 1.1;
     letter-spacing: 0.06em;
-    text-transform: uppercase;
 }
 
 .footer-note,
