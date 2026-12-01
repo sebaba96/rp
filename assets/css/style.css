@@ -1169,11 +1169,11 @@ textarea:focus-visible {
 
 /* The strip's lines run edge to edge on screens up to 1920 px, like the service cards on
    the home page; on wider screens it stops at 1920 px and stays centred. Each card is
-   17 % of that width, so the five sit centred with a little room on both sides. */
+   14.45 % of that width, so the five sit centred with room on both sides. */
 .team-slider .team-list {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: 17%;
+    grid-auto-columns: 14.45%;
     grid-template-columns: none;
     justify-content: center;
     margin-left: calc(-1 * min(var(--gutter), var(--gutter) + (1920px - 100vw) / 2));
@@ -1193,8 +1193,8 @@ textarea:focus-visible {
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
-    min-height: 21.6rem;
-    padding: 2rem 1.8rem 2.2rem;
+    min-height: 17.28rem;
+    padding: 1.7rem 1.4rem 1.8rem;
     background: var(--white);
     border-bottom: 0;
     border-right: 1px solid var(--ink);
@@ -1203,10 +1203,10 @@ textarea:focus-visible {
 
 .team-slider .team-person:first-child { border-left: 1px solid var(--ink); }
 
-.team-slider .team-who { margin-bottom: 1rem; }
+.team-slider .team-who { margin-bottom: 0.8rem; }
 
 .team-slider .team-name {
-    font-size: 1.45rem;
+    font-size: 1.25rem;
     font-weight: 700;
     line-height: 1.15;
     letter-spacing: 0.02em;
@@ -1214,7 +1214,9 @@ textarea:focus-visible {
 
 .team-slider .team-degree { margin-top: 0.35rem; }
 
-.team-slider .team-mail { font-size: 0.92rem; }
+.team-slider .team-phone { font-size: 0.92rem; }
+
+.team-slider .team-mail { font-size: 0.82rem; }
 
 /* Progress bar and arrow, shown only while the strip is wider than the screen. */
 .team-nav {
@@ -1258,28 +1260,28 @@ textarea:focus-visible {
 
 .team-next:hover { color: var(--blue); }
 
-/* Below 1500 px five cards no longer fit with the e-mail readable: four show and the
-   rest scroll in. The strip then starts at the left edge (centring an overflowing strip
-   would hide its first card). */
-@media (max-width: 1499px) {
+/* Below 1600 px five cards no longer fit with the e-mail readable: the rest scroll in.
+   The strip then starts at the left edge (centring an overflowing strip would hide its
+   first card). */
+@media (max-width: 1599px) {
     .team-slider .team-list {
-        grid-auto-columns: 25%;
+        grid-auto-columns: 21.25%;
         justify-content: start;
     }
 }
 
 @media (max-width: 980px) {
-    .team-slider .team-list { grid-auto-columns: calc(100% / 2.8); }
+    .team-slider .team-list { grid-auto-columns: 30.36%; }
 
-    .team-slider .team-person { min-height: 19.2rem; padding: 1.7rem 1.5rem 1.9rem; }
+    .team-slider .team-person { min-height: 15.36rem; padding: 1.5rem 1.2rem 1.6rem; }
 }
 
 @media (max-width: 760px) {
-    .team-slider .team-list { grid-auto-columns: 66%; }
+    .team-slider .team-list { grid-auto-columns: 56.1%; }
 
-    .team-slider .team-person { min-height: 16.8rem; padding: 1.5rem 1.3rem 1.7rem; }
+    .team-slider .team-person { min-height: 13.44rem; padding: 1.3rem 1.1rem 1.4rem; }
 
-    .team-slider .team-name { font-size: 1.3rem; }
+    .team-slider .team-name { font-size: 1.15rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
