@@ -308,14 +308,24 @@ function frameModel(viewer) {
         distance /= PHONE_PORTRAIT_ZOOM;
     }
 
-    // On phones, lift the model until its top edge reaches PHONE_MODEL_TOP (just under the
-    // top bar), so the empty space above it is used.
+    // Phones: lift the model until its top edge reaches PHONE_MODEL_TOP, just under the top
+    // bar. Upright tablets are less tall for their width, so that rule leaves a wide empty
+    // gap above the headline; there the model is lifted only to the middle of the free space
+    // between the top bar and the headline instead.
     let lift = 0.5;
     if (phone && box) {
         const orbit = orbitFor(distance);
+        const tallPhone = viewer.clientHeight / Math.max(1, viewer.clientWidth) >= 1.7;
+        const goal = tallPhone ? null : freeSpaceMiddle(viewer);
         for (let i = 0; i < 100; i += 1) {
             const bounds = screenBounds(box, targetFor(distance, lift), orbit, aspect, fovDeg);
-            if (!bounds || bounds.maxY >= PHONE_MODEL_TOP) {
+            if (!bounds) {
+                break;
+            }
+            const reached = goal === null
+                ? bounds.maxY >= PHONE_MODEL_TOP
+                : (bounds.minY + bounds.maxY) / 2 >= goal;
+            if (reached) {
                 break;
             }
             lift += 0.02;
@@ -408,6 +418,23 @@ function normalize(a) {
 /**
  * Builds a box around the dense part of the export, leaving out stray high and low parts.
  */
+/**
+ * Height (in screen units from -1 at the bottom to 1 at the top of the model area) of the
+ * middle of the free space between the top bar and the headline, or null if unknown.
+ */
+function freeSpaceMiddle(viewer) {
+    const area = viewer.getBoundingClientRect();
+    const nav = document.querySelector('.site-nav')?.getBoundingClientRect();
+    const copy = document.querySelector('.hero-copy-inner')?.getBoundingClientRect();
+
+    if (!nav || !copy || area.height <= 0 || copy.top <= nav.bottom) {
+        return null;
+    }
+
+    const middle = (nav.bottom + copy.top) / 2 - area.top;
+    return 1 - (2 * middle) / area.height;
+}
+
 function contentBox(viewer) {
     // A model whose parts were merged for speed cannot be measured part by part, so its
     // page passes the box measured on the original model: "cx,cy,cz,sx,sy,sz".
