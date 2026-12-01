@@ -8,9 +8,3 @@
 .page-home .logo-item img {
     filter: grayscale(1);
 }
-
-/* The logo strip runs the other way: from right to left. */
-.page-home .marquee-track,
-.page-home .marquee-track[style] {
-    animation-direction: reverse;
-}
