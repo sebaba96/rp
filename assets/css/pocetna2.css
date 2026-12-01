@@ -2,9 +2,6 @@
  * Adjustments for the trial home page (pocetna2.php) only.
  * Loaded after style.css, so any rule here overrides the main site style
  * on that page while index.php keeps the current look.
+ *
+ * Empty for now: pocetna2 looks the same as the home page until the next test.
  */
-
-/* Client and partner logos shown in black, grey and white only. */
-.page-home .logo-item img {
-    filter: grayscale(1);
-}
