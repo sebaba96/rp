@@ -438,16 +438,16 @@ function render_header(string $title, string $description, string $page, bool $w
     <title><?= e($documentTitle) ?></title>
     <meta name="description" content="<?= e($description) ?>">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Jura:wght@500;600;700&display=swap" rel="stylesheet">
+    <?php // Fonts and the 3D viewer are served from this site, so no visitor data goes to Google. ?>
+    <link rel="preload" href="assets/fonts/Exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/fonts.css?v=<?= e((string) filemtime(dirname(__DIR__) . '/assets/css/fonts.css')) ?>">
     <link rel="stylesheet" href="assets/css/style.css?v=<?= e((string) filemtime(dirname(__DIR__) . '/assets/css/style.css')) ?>">
     <?php if ($extraCss !== ''): ?>
     <meta name="robots" content="noindex">
     <link rel="stylesheet" href="assets/css/<?= e($extraCss) ?>?v=<?= e((string) filemtime(dirname(__DIR__) . '/assets/css/' . $extraCss)) ?>">
     <?php endif; ?>
     <?php if ($withHero): ?>
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+    <script type="module" src="assets/js/vendor/model-viewer-4.4.0.min.js"></script>
     <script type="module" src="assets/js/hero.js?v=<?= e((string) filemtime(dirname(__DIR__) . '/assets/js/hero.js')) ?>"></script>
     <?php endif; ?>
 </head>

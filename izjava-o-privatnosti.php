@@ -50,13 +50,12 @@ render_header(
         <p>Stranica ne koristi kolačiće za analitiku, oglašavanje ni praćenje posjetitelja. Pri slanju kontaktnog obrasca koristi se jedan tehnički nužan kolačić sesije koji štiti obrazac od zlouporabe i briše se zatvaranjem preglednika.</p>
 
         <h2>Vanjski sadržaji</h2>
-        <p>Neki dijelovi stranice učitavaju se s poslužitelja trećih strana. Pritom vaš preglednik tim poslužiteljima izravno šalje svoju IP adresu i tehničke podatke, jer bez toga sadržaj ne može biti prikazan.</p>
+        <p>Fontovi, slike i program za 3D prikaz na naslovnoj stranici učitavaju se s istog poslužitelja kao i sama stranica, pa se pri njihovu prikazu podaci ne šalju trećim stranama. Iznimka je karta na stranici Kontakt: pri njezinu učitavanju vaš preglednik poslužitelju karte izravno šalje svoju IP adresu i tehničke podatke, jer bez toga karta ne može biti prikazana.</p>
         <ul>
             <li><strong>Karta na stranici Kontakt</strong> učitava se s poslužitelja zaklade OpenStreetMap Foundation iz Ujedinjene Kraljevine, koja kartu isporučuje putem mreže poslužitelja raspoređenih po svijetu. Za Ujedinjenu Kraljevinu Europska komisija donijela je odluku o primjerenoj razini zaštite podataka. Više o tome: <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">pravila privatnosti OpenStreetMap Foundation</a>.</li>
-            <li><strong>Fontovi (na svim stranicama) i program za 3D prikaz (na naslovnoj stranici)</strong> učitavaju se s poslužitelja tvrtke Google. Pritom podatke može obrađivati i tvrtka Google LLC u Sjedinjenim Američkim Državama, koja je uključena u Okvir EU-a i SAD-a za privatnost podataka (EU-U.S. Data Privacy Framework), za koji je Europska komisija donijela odluku o primjerenoj razini zaštite. Više o tome: <a href="https://policies.google.com/privacy?hl=hr" target="_blank" rel="noopener noreferrer">pravila privatnosti tvrtke Google</a>.</li>
             <li><strong>Gumb „Otvorite u Google kartama”</strong> otvara stranicu Google Maps u novoj kartici. Podaci se Googleu šalju tek kada kliknete na gumb, a za tu stranicu vrijede Googleova pravila privatnosti.</li>
         </ul>
-        <p>Pravna osnova za učitavanje tih sadržaja je naš legitimni interes za ispravan i pregledan prikaz stranice (članak 6. stavak 1. točka (f) GDPR-a).</p>
+        <p>Pravna osnova za prikaz karte je naš legitimni interes da vam pokažemo gdje se nalazi naš ured (članak 6. stavak 1. točka (f) GDPR-a).</p>
 
         <h2>Primatelji podataka</h2>
         <p>Vaše podatke ne prodajemo i ne ustupamo trećim stranama u marketinške svrhe. Podaci mogu biti dostupni pružateljima usluga koji za nas održavaju web stranicu i e-poštu, i to samo u mjeri potrebnoj za pružanje tih usluga, te tijelima javne vlasti kada to propisuje zakon.</p>

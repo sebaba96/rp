@@ -1443,9 +1443,8 @@ html.reveal-ready .reveal.is-inview {
     isolation: isolate;
 }
 
-.page-home .card-caption::before,
+.page-home .card-caption-photo,
 .page-home .card-caption::after {
-    content: "";
     position: absolute;
     left: 0;
     right: 0;
@@ -1453,9 +1452,15 @@ html.reveal-ready .reveal.is-inview {
     z-index: -1;
 }
 
-.page-home .card-caption::before {
+.page-home .card-caption::after { content: ""; }
+
+/* The photo is set inline on the element, so its path is read relative to the page
+   (a url() passed through a custom property is read relative to this stylesheet). */
+.page-home .card-caption-photo {
     height: 20rem;
-    background: var(--card-photo) center / cover no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
     filter: blur(10px);
     transform: scale(1.08);
     transform-origin: bottom center;
@@ -1539,7 +1544,7 @@ html.reveal-ready .reveal.is-inview {
         padding: 0.8rem 0.75rem 1.1rem;
     }
 
-    .page-home .card-caption::before {
+    .page-home .card-caption-photo {
         height: 11.5rem;
     }
 }
