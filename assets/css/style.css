@@ -1051,8 +1051,14 @@ textarea:focus-visible {
         max-width: none;
         border-width: 1px 0 0;
         box-shadow: none;
-        padding: 1.1rem 6vw 1.4rem;
+        /* Only the button stays; the space shrinks by about one line, not by the
+           two lines of text, so it does not look cramped. */
+        padding: 2.4rem 6vw 2.7rem;
     }
+
+    .map-card p { display: none; }
+
+    .map-card-link { margin-top: 0; }
 }
 
 .contact-lines {
