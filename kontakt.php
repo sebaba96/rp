@@ -93,6 +93,8 @@ render_header(
         </aside>
     </div>
 
+    <?php render_contact_people(); ?>
+
     <section class="contact-map" aria-label="Karta">
         <div class="office-map-frame">
             <iframe

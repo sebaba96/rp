@@ -1,0 +1,50 @@
+/*
+ * Adjustments for the trial contact page (kontakt2.php) only.
+ * Loaded after style.css: the contact people are shown as cards instead of rows.
+ */
+
+.team { max-width: none; }
+
+/* Five in a row on wide screens (from 1600 px, where the e-mail domain still fits on one
+   line), three (3 + 2) on smaller desktops and tablets, two on large phones, one on small
+   phones. */
+.team-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+    border-top: 0;
+}
+
+.team-who { grid-row: auto; }
+
+.team-person {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 0.3rem;
+    padding: 1.2rem 1.1rem 1.3rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--blue-deep);
+}
+
+.team-who {
+    padding-bottom: 0.8rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.team-mail { font-size: 0.92rem; }
+
+@media (max-width: 1599px) {
+    .team-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+    .team-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+
+    .team-who { margin-bottom: 0.35rem; }
+}
+
+@media (max-width: 479px) {
+    .team-list { grid-template-columns: 1fr; }
+}

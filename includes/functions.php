@@ -563,6 +563,38 @@ function render_nav(): void
 }
 
 /**
+ * Prints the contact people from the config. The same markup serves both layouts:
+ * a list of rows (style.css) and cards (kontakt2.css). The e-mail may break after "@"
+ * when the space is narrow.
+ */
+function render_contact_people(): void
+{
+    $people = (array) site_config('team');
+
+    if ($people === []) {
+        return;
+    }
+    ?>
+    <section class="team" aria-labelledby="kontakt-osobe">
+        <h2 id="kontakt-osobe" class="team-title">Kontakt osobe</h2>
+        <ul class="team-list">
+            <?php foreach ($people as $person): ?>
+                <?php [$user, $domain] = array_pad(explode('@', (string) $person['email'], 2), 2, ''); ?>
+                <li class="team-person">
+                    <p class="team-who">
+                        <span class="team-name"><?= e((string) $person['name']) ?></span>
+                        <span class="team-degree"><?= e((string) $person['degree']) ?></span>
+                    </p>
+                    <a class="team-phone" href="tel:<?= e((string) $person['mobile_href']) ?>"><?= e((string) $person['mobile']) ?></a>
+                    <a class="team-mail" href="mailto:<?= e((string) $person['email']) ?>"><?= e($user) ?>@<wbr><?= e($domain) ?></a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </section>
+    <?php
+}
+
+/**
  * Prints the registry block and closes the document.
  */
 function render_footer(): void

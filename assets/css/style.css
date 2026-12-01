@@ -1080,6 +1080,86 @@ textarea:focus-visible {
 
 .contact-lines a { text-underline-offset: 0.2em; }
 
+/* Contact people: one row each (name and degree, mobile, e-mail), split by thin lines.
+   On a phone each row stacks into a small block. */
+.team {
+    margin-top: 4rem;
+    max-width: 64rem;
+}
+
+.team-title {
+    margin: 0 0 1.1rem;
+    font-size: 1.5rem;
+    color: var(--blue-deep);
+}
+
+.team-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+}
+
+.team-person {
+    display: grid;
+    grid-template-columns: minmax(13rem, 1fr) 9rem minmax(0, 1.4fr);
+    gap: 0.4rem 2rem;
+    align-items: center;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.team-name {
+    display: block;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+}
+
+.team-degree {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+}
+
+.team-phone,
+.team-mail {
+    justify-self: start;
+    color: var(--ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.team-phone { white-space: nowrap; }
+
+.team-phone:hover,
+.team-mail:hover {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* Tablets: mobile and e-mail stack in the second column, so the e-mail keeps one line. */
+@media (max-width: 980px) {
+    .team-person { grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.4fr); }
+
+    .team-who { grid-row: span 2; }
+}
+
+@media (max-width: 760px) {
+    .team { margin-top: 3rem; }
+
+    .team-who { grid-row: auto; }
+
+    .team-person {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+    }
+
+    .team-who { margin-bottom: 0.35rem; }
+}
+
 /* Footer in the accent blue with white text, as in the reference design. */
 .site-footer {
     background: var(--blue-deep);
