@@ -91,13 +91,18 @@ render_header(
     </div>
 
     <section class="contact-map" aria-label="Karta">
-        <iframe
-            class="office-map"
-            title="Karta ureda, Moše Albaharija 10a, Rijeka"
-            src="<?= e($mapEmbed) ?>"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
+        <div class="office-map-frame">
+            <iframe
+                class="office-map"
+                title="Karta ureda, Moše Albaharija 10a, Rijeka"
+                src="<?= e($mapEmbed) ?>"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <!-- Covers the attribution drawn inside the embedded map: links clicked inside
+                 the frame try to open openstreetmap.org in the frame, which the site refuses. -->
+            <p class="map-credit">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> &middot; <a href="https://supporting.openstreetmap.org/" target="_blank" rel="noopener noreferrer">Make a Donation</a> &middot; <a href="https://wiki.osmfoundation.org/wiki/Terms_of_Use" target="_blank" rel="noopener noreferrer">Website and API terms</a></p>
+        </div>
         <div class="map-card">
             <p class="map-card-name"><?= e((string) site_config('legal_name')) ?></p>
             <p><?= e((string) site_config('address')) ?>, <?= e((string) site_config('city')) ?></p>
