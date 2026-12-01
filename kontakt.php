@@ -70,6 +70,8 @@ render_header(
                 <label for="poruka">Vaš upit</label>
                 <textarea id="poruka" name="poruka" required rows="8" maxlength="4000" placeholder="Vaš upit"><?= old('poruka') ?></textarea>
 
+                <p class="form-privacy">Podatke iz obrasca koristimo samo za odgovor na vaš upit. Više o tome pročitajte u <a href="izjava-o-privatnosti.php">Izjavi o privatnosti</a>.</p>
+
                 <button class="button" type="submit">Pošaljite poruku</button>
             </form>
         </div>

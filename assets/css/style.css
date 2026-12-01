@@ -1167,6 +1167,16 @@ textarea:focus-visible {
 
 .footer-policy:hover { color: var(--white); }
 
+/* Short privacy notice right above the contact form's send button. */
+.form-privacy {
+    margin: 0.2rem 0 0.4rem;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.form-privacy a { color: var(--blue); text-underline-offset: 0.2em; }
+
 /* Privacy statement page. */
 .policy {
     max-width: 46rem;
