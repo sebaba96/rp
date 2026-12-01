@@ -40,25 +40,29 @@ render_header(
 
         <h2>Kontaktni obrazac i upiti e-poštom</h2>
         <p>Kada nam pošaljete upit putem obrasca na stranici Kontakt, e-poštom ili telefonom, obrađujemo podatke koje nam sami date: ime i prezime ili naziv tvrtke, adresu e-pošte, broj telefona (nije obavezan) i sadržaj poruke, uz datum i vrijeme slanja.</p>
-        <p>Te podatke koristimo isključivo kako bismo odgovorili na vaš upit i, ako to zatražite, pripremili ponudu. Pravna osnova je poduzimanje radnji na vaš zahtjev prije sklapanja ugovora (članak 6. stavak 1. točka (b) GDPR-a) te naš legitimni interes da odgovorimo na zaprimljene upite (članak 6. stavak 1. točka (f) GDPR-a).</p>
-        <p>Davanje podataka je dobrovoljno. Ime ili naziv tvrtke, adresa e-pošte i sadržaj upita nužni su kako bismo vam mogli odgovoriti; bez njih obrazac nije moguće poslati, a upit ne možemo obraditi. Broj telefona možete, ali ne morate navesti.</p>
-        <p>Podatke iz upita čuvamo onoliko dugo koliko je potrebno da se upit riješi, a najdulje dvije godine od posljednjeg kontakta. Ako iz upita nastane ugovorni odnos, podaci se čuvaju u rokovima propisanima za poslovnu dokumentaciju.</p>
+        <p>Te podatke koristimo isključivo kako bismo odgovorili na vaš upit i, ako to zatražite, pripremili ponudu.</p>
+        <p>Pravna osnova obrade ovisi o prirodi upita. Kada nam se fizička osoba obraća radi poduzimanja radnji na njezin zahtjev prije sklapanja ugovora, primjerice radi ponude, obrada se temelji na članku 6. stavku 1. točki (b) GDPR-a. U ostalim slučajevima, osobito kada nam se obraćaju zaposlenici ili predstavnici pravnih osoba te kod općih informativnih upita, obrada se temelji na našem legitimnom interesu da zaprimimo poslovne upite i odgovorimo na njih (članak 6. stavak 1. točka (f) GDPR-a).</p>
+        <p>Dostava osobnih podataka nije zakonska obveza. Međutim, za slanje upita putem kontaktnog obrasca potrebno je ispuniti obvezna polja: ime i prezime ili naziv tvrtke, adresu e-pošte i sadržaj upita. Bez tih podataka upit putem obrasca ne možemo zaprimiti ni obraditi. Broj telefona nije obvezan.</p>
+        <p>Upiti poslani putem obrasca pohranjuju se na poslužitelju na kojem se nalazi stranica. Podatke iz upita čuvamo onoliko dugo koliko je potrebno da se upit riješi, a najdulje dvije godine od zaprimanja, nakon čega se automatski brišu. Ako iz upita nastane ugovorni odnos, podaci se čuvaju u rokovima propisanima za poslovnu dokumentaciju.</p>
         <p>Za obradu upita ne koristimo automatizirano donošenje odluka ni izradu profila.</p>
 
         <h2>Posjet web stranici</h2>
-        <p>Pri svakom posjetu poslužitelj na kojem se stranica nalazi automatski bilježi tehničke podatke koje šalje vaš preglednik: IP adresu, datum i vrijeme pristupa, otvorenu stranicu, vrstu preglednika i operacijskog sustava. Ti podaci služe za siguran i ispravan rad stranice te za otkrivanje i sprječavanje zlouporabe, i ne koristimo ih za utvrđivanje vašeg identiteta. Pravna osnova je naš legitimni interes za siguran rad stranice (članak 6. stavak 1. točka (f) GDPR-a). Zapisnici se čuvaju kratko i brišu se automatski, osim ako su potrebni za razjašnjenje sigurnosnog incidenta.</p>
-        <p>Stranica ne koristi kolačiće za analitiku, oglašavanje ni praćenje posjetitelja. Pri slanju kontaktnog obrasca koristi se jedan tehnički nužan kolačić sesije koji štiti obrazac od zlouporabe i briše se zatvaranjem preglednika.</p>
+        <p>Pri svakom posjetu poslužitelj na kojem se stranica nalazi automatski bilježi tehničke podatke koje šalje vaš preglednik: IP adresu, datum i vrijeme pristupa, otvorenu stranicu, vrstu preglednika i operacijskog sustava. Ti podaci služe za siguran i ispravan rad stranice te za otkrivanje i sprječavanje zlouporabe, i ne koristimo ih za utvrđivanje vašeg identiteta. Pravna osnova je naš legitimni interes za siguran rad stranice (članak 6. stavak 1. točka (f) GDPR-a).</p>
+        <?php // PRIJE OBJAVE: upisati stvarni rok čuvanja zapisnika kod odabranog pružatelja usluge smještaja (hostinga). ?>
+        <p>Zapisnici web-poslužitelja automatski se brišu po isteku roka čuvanja koji je postavljen kod pružatelja usluge smještaja stranice. U slučaju sigurnosnog incidenta zapisi potrebni za njegovo razjašnjenje mogu se čuvati dulje, do završetka postupka.</p>
+        <p>Stranica ne koristi kolačiće za analitiku, oglašavanje ni praćenje posjetitelja. Samo na stranici Kontakt postavlja se jedan tehnički nužan sesijski kolačić, koji uz sigurnosni token štiti kontaktni obrazac od zlouporabe i omogućuje prikaz poruke o uspješnom slanju. Riječ je o privremenom kolačiću koji se briše zatvaranjem preglednika. Za takav kolačić nije potrebna vaša privola.</p>
 
         <h2>Vanjski sadržaji</h2>
-        <p>Fontovi, slike i program za 3D prikaz na naslovnoj stranici učitavaju se s istog poslužitelja kao i sama stranica, pa se pri njihovu prikazu podaci ne šalju trećim stranama. Iznimka je karta na stranici Kontakt: pri njezinu učitavanju vaš preglednik poslužitelju karte izravno šalje svoju IP adresu i tehničke podatke, jer bez toga karta ne može biti prikazana.</p>
+        <p>Fontovi, slike, biblioteka za prikaz 3D sadržaja i sam 3D model na naslovnoj stranici učitavaju se s web-poslužitelja na kojem se nalazi i sama stranica. Pri učitavanju tih sadržaja preglednik ne uspostavlja zasebnu vezu s Googleovim poslužiteljima ni s drugim vanjskim pružateljima sadržaja.</p>
         <ul>
-            <li><strong>Karta na stranici Kontakt</strong> učitava se s poslužitelja zaklade OpenStreetMap Foundation iz Ujedinjene Kraljevine, koja kartu isporučuje putem mreže poslužitelja raspoređenih po svijetu. Za Ujedinjenu Kraljevinu Europska komisija donijela je odluku o primjerenoj razini zaštite podataka. Više o tome: <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">pravila privatnosti OpenStreetMap Foundation</a>.</li>
+            <li><strong>Karta na stranici Kontakt</strong> učitava se putem usluge zaklade OpenStreetMap Foundation (OSMF). Prilikom učitavanja karte vaš preglednik izravno komunicira s poslužiteljima koji isporučuju kartografski sadržaj te im pritom šalje IP adresu i tehničke podatke o zahtjevu. OSMF navodi da se osobni podaci koji nisu povezani s pojedinačnim zahtjevima za kartografske pločice pohranjuju u Ujedinjenoj Kraljevini i Nizozemskoj, dok se same kartografske pločice isporučuju putem globalne mreže poslužitelja, pa lokacija poslužitelja koji odgovara na pojedini zahtjev može varirati. Ugrađena karta u vašem pregledniku ne postavlja kolačiće. Više o tome: <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">pravila privatnosti OpenStreetMap Foundation</a>.</li>
             <li><strong>Gumb „Otvorite u Google kartama”</strong> otvara stranicu Google Maps u novoj kartici. Podaci se Googleu šalju tek kada kliknete na gumb, a za tu stranicu vrijede Googleova pravila privatnosti.</li>
         </ul>
         <p>Pravna osnova za prikaz karte je naš legitimni interes da vam pokažemo gdje se nalazi naš ured (članak 6. stavak 1. točka (f) GDPR-a).</p>
 
         <h2>Primatelji podataka</h2>
-        <p>Vaše podatke ne prodajemo i ne ustupamo trećim stranama u marketinške svrhe. Podaci mogu biti dostupni pružateljima usluga koji za nas održavaju web stranicu i e-poštu, i to samo u mjeri potrebnoj za pružanje tih usluga, te tijelima javne vlasti kada to propisuje zakon.</p>
+        <?php // PRIJE OBJAVE: po mogućnosti navesti konkretne pružatelje usluge smještaja (hostinga) i poslovne e-pošte. ?>
+        <p>Vaše podatke ne prodajemo i ne ustupamo trećim stranama u marketinške svrhe. Podaci mogu biti dostupni pružatelju usluge smještaja stranice (hostinga), na čijem se poslužitelju stranica i upiti iz obrasca nalaze, te pružatelju usluge poslovne e-pošte, i to samo u mjeri potrebnoj za pružanje tih usluga i na temelju ugovora o obradi podataka. Podaci mogu biti dostupni i tijelima javne vlasti kada to propisuje zakon.</p>
 
         <h2>Sigurnost podataka</h2>
         <p>Primjenjujemo odgovarajuće tehničke i organizacijske mjere kako bismo osobne podatke zaštitili od neovlaštenog pristupa, gubitka ili zlouporabe. Stranica se prenosi šifriranom vezom (HTTPS), a podacima iz upita pristupaju samo zaposlenici kojima su potrebni za odgovor.</p>
@@ -70,11 +74,11 @@ render_header(
             <li>na ispravak netočnih ili nepotpunih podataka,</li>
             <li>na brisanje podataka („pravo na zaborav”),</li>
             <li>na ograničenje obrade,</li>
-            <li>na prenosivost podataka,</li>
+            <li>na prenosivost podataka, u slučajevima i pod uvjetima propisanima GDPR-om,</li>
             <li>na prigovor obradi koja se temelji na legitimnom interesu.</li>
         </ul>
-        <p>Zahtjev nam možete poslati na <a href="mailto:<?= e($email) ?>"><?= e($email) ?></a>, a odgovorit ćemo najkasnije u roku od mjesec dana; u složenijim slučajevima taj se rok može produljiti za najviše dva mjeseca, o čemu ćemo vas obavijestiti. Ostvarivanje prava je besplatno.</p>
-        <p>Ako smatrate da obrada vaših podataka nije zakonita, imate pravo podnijeti prigovor nadzornom tijelu, Agenciji za zaštitu osobnih podataka (Ulica Metela Ožegovića 16, 10000 Zagreb, <a href="mailto:azop@azop.hr">azop@azop.hr</a>, <a href="https://azop.hr" target="_blank" rel="noopener noreferrer">azop.hr</a>).</p>
+        <p>Zahtjev nam možete poslati na <a href="mailto:<?= e($email) ?>"><?= e($email) ?></a>. Na zahtjev ćemo odgovoriti bez nepotrebnog odgađanja, a najkasnije u roku od mjesec dana od njegova zaprimanja. Taj se rok u složenijim slučajevima može produljiti za dodatna dva mjeseca, o čemu ćemo vas obavijestiti u roku od prvog mjeseca, uz obrazloženje razloga produljenja. Ostvarivanje prava u pravilu je besplatno, osim u iznimnim slučajevima predviđenima GDPR-om.</p>
+        <p>Ako smatrate da obrada vaših podataka nije zakonita, imate pravo podnijeti pritužbu nadzornom tijelu, Agenciji za zaštitu osobnih podataka (Ulica Metela Ožegovića 16, 10000 Zagreb, <a href="mailto:azop@azop.hr">azop@azop.hr</a>, <a href="https://azop.hr" target="_blank" rel="noopener noreferrer">azop.hr</a>).</p>
 
         <h2>Izmjene izjave</h2>
         <p>Ovu izjavu možemo povremeno izmijeniti, primjerice kada se promijene usluge na stranici ili propisi. Važeća inačica uvijek je objavljena na ovoj stranici, s datumom od kojega vrijedi.</p>

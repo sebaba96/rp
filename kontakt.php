@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/includes/bootstrap.php';
 
+start_contact_session();
 $errors = handle_contact_post();
 $flash = take_flash('contact');
 $mapLat = sprintf('%.6f', (float) site_config('map_lat'));

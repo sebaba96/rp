@@ -355,7 +355,78 @@ function save_contact_message(array $message): bool
         return false;
     }
 
-    return file_put_contents($directory . '/poruke.jsonl', $line . PHP_EOL, FILE_APPEND | LOCK_EX) !== false;
+    return rewrite_contact_messages($directory . '/poruke.jsonl', $line);
+}
+
+/**
+ * Deletes stored contact messages older than the retention period, so they go away
+ * even when no new message arrives. Runs on every visit to the contact page.
+ */
+function purge_contact_messages(): void
+{
+    $file = dirname(__DIR__) . '/data/poruke.jsonl';
+
+    if (is_file($file)) {
+        rewrite_contact_messages($file, null);
+    }
+}
+
+/**
+ * Rewrites the message file without expired messages, adding $newLine when given.
+ */
+function rewrite_contact_messages(string $file, ?string $newLine): bool
+{
+    $handle = fopen($file, 'c+');
+
+    if ($handle === false) {
+        return false;
+    }
+
+    try {
+        if (!flock($handle, LOCK_EX)) {
+            return false;
+        }
+
+        // Keeps only messages younger than the retention period promised in the
+        // privacy statement, then adds the new one.
+        $kept = array_values(array_filter(
+            explode("\n", (string) stream_get_contents($handle)),
+            static fn (string $stored): bool => !contact_message_expired($stored)
+        ));
+
+        if ($newLine !== null) {
+            $kept[] = $newLine;
+        }
+
+        return ftruncate($handle, 0)
+            && rewind($handle)
+            && fwrite($handle, $kept === [] ? '' : implode("\n", $kept) . "\n") !== false
+            && fflush($handle);
+    } finally {
+        flock($handle, LOCK_UN);
+        fclose($handle);
+    }
+}
+
+/**
+ * How long contact messages are kept, as stated in the privacy statement.
+ */
+const CONTACT_MESSAGE_RETENTION = '-2 years';
+
+/**
+ * Tells whether one stored line is empty or a message older than the retention period.
+ * A line whose date cannot be read is kept, so nothing is lost by mistake.
+ */
+function contact_message_expired(string $stored): bool
+{
+    if (trim($stored) === '') {
+        return true;
+    }
+
+    $record = json_decode($stored, true);
+    $sent = is_array($record) ? strtotime((string) ($record['vrijeme'] ?? '')) : false;
+
+    return $sent !== false && $sent < strtotime(CONTACT_MESSAGE_RETENTION);
 }
 
 /**
@@ -380,6 +451,7 @@ function contact_record(array $input): array
 function handle_contact_post(): array
 {
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+        purge_contact_messages();
         clear_old();
 
         return [];
