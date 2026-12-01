@@ -1165,6 +1165,10 @@ textarea:focus-visible {
     .card-grid,
     .timeline { grid-template-columns: 1fr 1fr; }
 
+    /* With the footer in one column (tablets), the name would grow to full size and
+       tower over the line below it; keep it near the desktop size. */
+    .footer-name { font-size: min(1.3rem, 100cqi / 19.7); }
+
     .tab-panel img { height: 18rem; }
 }
 
