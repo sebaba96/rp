@@ -1161,143 +1161,131 @@ textarea:focus-visible {
 }
 
 /*
- * Contact people on Kontakt: hexagons in a honeycomb. Each hexagon is a light grey tile
- * with half-transparent black text; on hover it turns darker grey with white text.
- * The honeycomb is a grid of
- * half-hexagon-wide columns: every hexagon spans two of them, so the next row can sit
- * half a hexagon to the side and a quarter of a hexagon higher.
- *   desktop: 3 + 2, tablet: 2 + 1 + 2, phone: one column in a zigzag.
+ * Contact people on Kontakt: tall cards in one strip, split by thin dark lines, with the
+ * name and contact details at the top. When the cards do not all fit, the strip scrolls
+ * sideways and a progress bar with an arrow appears under it (assets/js/main.js).
  */
-.team-hex {
-    --hw: 16rem;
-    --hh: calc(var(--hw) * 1.1547);
-    --g: 0.75rem;
-    --hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-    max-width: none;
-}
+.team-slider { max-width: none; }
 
-.team-hex .team-list {
+/* The strip's lines run edge to edge on screens up to 1920 px, like the service cards on
+   the home page; on wider screens it stops at 1920 px and stays centred. Each card is
+   17 % of that width, so the five sit centred with a little room on both sides. */
+.team-slider .team-list {
     display: grid;
-    grid-template-columns: repeat(6, calc((var(--hw) + var(--g)) / 2));
-    grid-auto-rows: calc(var(--hh) * 0.75 + var(--g) * 0.866);
-    padding-bottom: calc(var(--hh) * 0.25);
-    border-top: 0;
+    grid-auto-flow: column;
+    grid-auto-columns: 17%;
+    grid-template-columns: none;
+    justify-content: center;
+    margin-left: calc(-1 * min(var(--gutter), var(--gutter) + (1920px - 100vw) / 2));
+    margin-right: calc(-1 * min(var(--gutter), var(--gutter) + (1920px - 100vw) / 2));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
 }
 
-.team-hex .team-person {
-    position: relative;
-    isolation: isolate;
-    justify-self: center;
+.team-slider .team-list::-webkit-scrollbar { display: none; }
+
+.team-slider .team-person {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.15rem;
-    width: var(--hw);
-    height: var(--hh);
-    padding: 0 1.3rem;
+    gap: 0.3rem;
+    min-height: 21.6rem;
+    padding: 2rem 1.8rem 2.2rem;
+    background: var(--white);
     border-bottom: 0;
-    text-align: center;
-    color: rgba(0, 0, 0, 0.5);
-    background: #ccc;
-    clip-path: var(--hex);
-    transition: color 500ms ease, text-shadow 500ms ease, background-color 500ms ease;
+    border-right: 1px solid var(--ink);
+    scroll-snap-align: start;
 }
 
-.team-hex .team-person:nth-child(1) { grid-area: 1 / 1 / 2 / 3; }
-.team-hex .team-person:nth-child(2) { grid-area: 1 / 3 / 2 / 5; }
-.team-hex .team-person:nth-child(3) { grid-area: 1 / 5 / 2 / 7; }
-.team-hex .team-person:nth-child(4) { grid-area: 2 / 2 / 3 / 4; }
-.team-hex .team-person:nth-child(5) { grid-area: 2 / 4 / 3 / 6; }
+.team-slider .team-person:first-child { border-left: 1px solid var(--ink); }
 
-.team-icon {
-    flex: none;
-    margin-bottom: 0.4rem;
+.team-slider .team-who { margin-bottom: 1rem; }
+
+.team-slider .team-name {
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
 }
 
-.team-hex .team-who { margin-bottom: 0.4rem; }
+.team-slider .team-degree { margin-top: 0.35rem; }
 
-.team-hex .team-name {
-    font-size: 0.98rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+.team-slider .team-mail { font-size: 0.92rem; }
+
+/* Progress bar and arrow, shown only while the strip is wider than the screen. */
+.team-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.2rem;
+    margin-top: 1.8rem;
 }
 
-.team-hex .team-degree {
-    margin-top: 0.15rem;
-    color: inherit;
-    font-size: 0.8rem;
+.team-nav[hidden] { display: none; }
+
+.team-progress {
+    position: relative;
+    width: 10rem;
+    height: 5px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--mist);
 }
 
-.team-hex .team-phone,
-.team-hex .team-mail {
-    justify-self: auto;
-    color: inherit;
+.team-progress-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    border-radius: 3px;
+    background: var(--blue-deep);
+    transition: left 120ms linear;
 }
 
-.team-hex .team-mail {
-    font-size: 0.8rem;
-    line-height: 1.35;
+.team-next {
+    display: inline-flex;
+    padding: 0.4rem;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
 }
 
-.team-hex .team-phone:hover,
-.team-hex .team-mail:hover { color: inherit; }
+.team-next:hover { color: var(--blue); }
 
-/* On hover (or keyboard focus) the tile darkens and the text turns white with a soft glow. */
-@media (hover: hover) {
-    .team-hex .team-person:hover {
-        color: var(--white);
-        text-shadow: 0 0 10px var(--white);
-        background: #888;
+/* Below 1500 px five cards no longer fit with the e-mail readable: four show and the
+   rest scroll in. The strip then starts at the left edge (centring an overflowing strip
+   would hide its first card). */
+@media (max-width: 1499px) {
+    .team-slider .team-list {
+        grid-auto-columns: 25%;
+        justify-content: start;
     }
 }
 
-.team-hex .team-person:focus-within {
-    color: var(--white);
-    text-shadow: 0 0 10px var(--white);
-    background: #888;
+@media (max-width: 980px) {
+    .team-slider .team-list { grid-auto-columns: calc(100% / 2.8); }
+
+    .team-slider .team-person { min-height: 19.2rem; padding: 1.7rem 1.5rem 1.9rem; }
 }
 
-/* Tablets: 2 + 1 + 2. */
-@media (max-width: 920px) {
-    .team-hex { --hw: min(16rem, calc((100vw - 2 * var(--gutter)) / 2 - var(--g))); }
+@media (max-width: 760px) {
+    .team-slider .team-list { grid-auto-columns: 66%; }
 
-    .team-hex .team-list { grid-template-columns: repeat(4, calc((var(--hw) + var(--g)) / 2)); }
+    .team-slider .team-person { min-height: 16.8rem; padding: 1.5rem 1.3rem 1.7rem; }
 
-    .team-hex .team-person:nth-child(1) { grid-area: 1 / 1 / 2 / 3; }
-    .team-hex .team-person:nth-child(2) { grid-area: 1 / 3 / 2 / 5; }
-    .team-hex .team-person:nth-child(3) { grid-area: 2 / 2 / 3 / 4; }
-    .team-hex .team-person:nth-child(4) { grid-area: 3 / 1 / 4 / 3; }
-    .team-hex .team-person:nth-child(5) { grid-area: 3 / 3 / 4 / 5; }
+    .team-slider .team-name { font-size: 1.3rem; }
 }
 
-/* Phones: one column, each hexagon half a step to the side of the one above. */
-@media (max-width: 600px) {
-    .team-hex {
-        --hw: min(15rem, calc((100vw - 2 * var(--gutter)) / 1.5 - var(--g)));
-        --g: 0.6rem;
-    }
+@media (prefers-reduced-motion: reduce) {
+    .team-slider .team-list { scroll-behavior: auto; }
 
-    .team-hex .team-list { grid-template-columns: repeat(3, calc((var(--hw) + var(--g)) / 2)); }
-
-    .team-hex .team-person:nth-child(odd) { grid-column: 1 / 3; }
-    .team-hex .team-person:nth-child(even) { grid-column: 2 / 4; }
-    .team-hex .team-person:nth-child(1) { grid-row: 1; }
-    .team-hex .team-person:nth-child(2) { grid-row: 2; }
-    .team-hex .team-person:nth-child(3) { grid-row: 3; }
-    .team-hex .team-person:nth-child(4) { grid-row: 4; }
-    .team-hex .team-person:nth-child(5) { grid-row: 5; }
-
-    .team-hex .team-person { padding: 0 0.8rem; }
-
-    .team-icon { width: 22px; height: 22px; margin-bottom: 0.25rem; }
-
-    .team-hex .team-name { font-size: 0.88rem; }
-
-    .team-hex .team-degree,
-    .team-hex .team-phone { font-size: 0.78rem; }
-
-    .team-hex .team-mail { font-size: 0.72rem; }
+    .team-progress-bar { transition: none; }
 }
 
 /* Footer in the accent blue with white text, as in the reference design. */
