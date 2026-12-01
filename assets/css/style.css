@@ -1249,30 +1249,47 @@ html.reveal-ready .reveal.is-inview {
 }
 
 /* ==========================================================================
-   Home page (index.php): layout and card details first tried on pocetna2.php
+   Content width for all pages, then the home page (index.php) layout and card details
+   first tried on pocetna2.php
    ========================================================================== */
 
 /*
- * Content width capped at 1440 px and centred. Backgrounds (hero, stats band, footer,
- * logo strip) still run the full screen width; only what sits inside them stops growing.
- * --gutter is the side space: 6 % of the screen, or more once the screen is wider than
- * 1440 px plus that margin.
+ * Content width capped at 1440 px and centred, on every page. Backgrounds (hero, stats
+ * band, footer, logo strip, contact map) still run the full screen width; only what sits
+ * inside them stops growing. --gutter is the side space: 6 % of the screen, or more once
+ * the screen is wider than 1440 px plus that margin.
  */
 :root {
     --gutter: max(6vw, calc((100vw - 1440px) / 2));
     --nav-gutter: max(4vw, calc((100vw - 1440px) / 2));
 }
 
-.page-home .site-nav {
+.site-nav {
     padding-left: var(--nav-gutter);
     padding-right: var(--nav-gutter);
+}
+
+.site-footer,
+.page-main {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+}
+
+/* Contact page: the map still reaches both screen edges; its address card lines up with
+   the content edge. */
+.contact-map {
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+}
+
+.map-card {
+    left: var(--gutter);
 }
 
 .page-home .hero-copy,
 .page-home .work,
 .page-home .years,
-.page-home .clients-label,
-.page-home .site-footer {
+.page-home .clients-label {
     padding-left: var(--gutter);
     padding-right: var(--gutter);
 }
