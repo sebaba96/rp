@@ -1161,8 +1161,9 @@ textarea:focus-visible {
 }
 
 /*
- * Contact people on Kontakt: hexagons in a honeycomb. Each hexagon is a dark teal tile
- * with a lighter teal rim; on hover it turns orange. The honeycomb is a grid of
+ * Contact people on Kontakt: hexagons in a honeycomb. Each hexagon is a light grey tile
+ * with half-transparent black text; on hover it turns darker grey with white text.
+ * The honeycomb is a grid of
  * half-hexagon-wide columns: every hexagon spans two of them, so the next row can sit
  * half a hexagon to the side and a quarter of a hexagon higher.
  *   desktop: 3 + 2, tablet: 2 + 1 + 2, phone: one column in a zigzag.
@@ -1197,20 +1198,10 @@ textarea:focus-visible {
     padding: 0 1.3rem;
     border-bottom: 0;
     text-align: center;
-    color: var(--white);
-    background: var(--blue-deep);
+    color: rgba(0, 0, 0, 0.5);
+    background: #ccc;
     clip-path: var(--hex);
-}
-
-/* The tile inside the rim. */
-.team-hex .team-person::before {
-    content: "";
-    position: absolute;
-    inset: 3px;
-    z-index: -1;
-    background: #2f6f7e;
-    clip-path: var(--hex);
-    transition: background-color 200ms ease;
+    transition: color 500ms ease, text-shadow 500ms ease, background-color 500ms ease;
 }
 
 .team-hex .team-person:nth-child(1) { grid-area: 1 / 1 / 2 / 3; }
@@ -1234,7 +1225,7 @@ textarea:focus-visible {
 
 .team-hex .team-degree {
     margin-top: 0.15rem;
-    color: rgba(255, 255, 255, 0.75);
+    color: inherit;
     font-size: 0.8rem;
 }
 
@@ -1252,19 +1243,20 @@ textarea:focus-visible {
 .team-hex .team-phone:hover,
 .team-hex .team-mail:hover { color: inherit; }
 
+/* On hover (or keyboard focus) the tile darkens and the text turns white with a soft glow. */
 @media (hover: hover) {
-    .team-hex .team-person:hover::before { background: var(--orange); }
-
-    .team-hex .team-person:hover { color: var(--ink); }
-
-    .team-hex .team-person:hover .team-degree { color: var(--ink-soft); }
+    .team-hex .team-person:hover {
+        color: var(--white);
+        text-shadow: 0 0 10px var(--white);
+        background: #888;
+    }
 }
 
-.team-hex .team-person:focus-within::before { background: var(--orange); }
-
-.team-hex .team-person:focus-within { color: var(--ink); }
-
-.team-hex .team-person:focus-within .team-degree { color: var(--ink-soft); }
+.team-hex .team-person:focus-within {
+    color: var(--white);
+    text-shadow: 0 0 10px var(--white);
+    background: #888;
+}
 
 /* Tablets: 2 + 1 + 2. */
 @media (max-width: 920px) {
