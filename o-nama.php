@@ -45,7 +45,7 @@ render_header(
         </li>
         <li>
             <span>1991.</span>
-            <h2>Rijekaprojekt - Energetika d.o.o.</h2>
+            <h2>Rijekaprojekt - Energetika <span class="keep-case">d.o.o.</span></h2>
             <p>Registrirano je društvo specijalizirano za projektiranje i nadzor strojarskih instalacija.</p>
         </li>
         <li>
