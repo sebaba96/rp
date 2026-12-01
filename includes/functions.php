@@ -563,11 +563,12 @@ function render_nav(): void
 }
 
 /**
- * Prints the contact people from the config. The same markup serves both layouts:
- * a list of rows (style.css) and cards (kontakt2.css). The e-mail may break after "@"
- * when the space is narrow.
+ * Prints the contact people from the config. The same markup serves every layout:
+ * a list of rows (style.css), cards (kontakt2.css) and tall numbered cards in a strip
+ * that scrolls sideways (kontakt3.css, $slider = true, which adds the card numbers and
+ * the progress bar with the arrow). The e-mail may break after "@" when space is narrow.
  */
-function render_contact_people(): void
+function render_contact_people(bool $slider = false): void
 {
     $people = (array) site_config('team');
 
@@ -575,10 +576,10 @@ function render_contact_people(): void
         return;
     }
     ?>
-    <section class="team" aria-labelledby="kontakt-osobe">
+    <section class="team<?= $slider ? ' team-slider' : '' ?>" aria-labelledby="kontakt-osobe">
         <h2 id="kontakt-osobe" class="team-title">Kontakt osobe</h2>
-        <ul class="team-list">
-            <?php foreach ($people as $person): ?>
+        <ul class="team-list" id="kontakt-osobe-popis">
+            <?php foreach (array_values($people) as $i => $person): ?>
                 <?php [$user, $domain] = array_pad(explode('@', (string) $person['email'], 2), 2, ''); ?>
                 <li class="team-person">
                     <p class="team-who">
@@ -587,9 +588,20 @@ function render_contact_people(): void
                     </p>
                     <a class="team-phone" href="tel:<?= e((string) $person['mobile_href']) ?>"><?= e((string) $person['mobile']) ?></a>
                     <a class="team-mail" href="mailto:<?= e((string) $person['email']) ?>"><?= e($user) ?>@<wbr><?= e($domain) ?></a>
+                    <?php if ($slider): ?>
+                        <span class="team-index" aria-hidden="true"><?= $i + 1 ?></span>
+                    <?php endif; ?>
                 </li>
             <?php endforeach; ?>
         </ul>
+        <?php if ($slider): ?>
+            <div class="team-nav" hidden>
+                <span class="team-progress" aria-hidden="true"><span class="team-progress-bar"></span></span>
+                <button class="team-next" type="button" aria-controls="kontakt-osobe-popis" aria-label="Sljedeće kontakt osobe">
+                    <svg viewBox="0 0 44 24" width="44" height="24" aria-hidden="true" focusable="false"><path d="M1 12h41M31 1l11 11-11 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                </button>
+            </div>
+        <?php endif; ?>
     </section>
     <?php
 }

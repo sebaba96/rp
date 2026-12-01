@@ -1,0 +1,137 @@
+/*
+ * Adjustments for the trial contact page (kontakt3.php) only.
+ * Loaded after style.css: the contact people are tall cards in one strip, split by thin
+ * dark lines, with the name at the top and a large number at the bottom. When the cards
+ * do not all fit, the strip scrolls sideways and a progress bar with an arrow appears
+ * under it (assets/js/main.js).
+ */
+
+.team { max-width: none; }
+
+/* The strip runs edge to edge on screens up to 1920 px, like the service cards on the
+   home page; on wider screens it stops at 1920 px and stays centred. */
+.team-slider .team-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(100% / 5);
+    grid-template-columns: none;
+    margin-left: calc(-1 * min(var(--gutter), var(--gutter) + (1920px - 100vw) / 2));
+    margin-right: calc(-1 * min(var(--gutter), var(--gutter) + (1920px - 100vw) / 2));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+}
+
+.team-slider .team-list::-webkit-scrollbar { display: none; }
+
+.team-slider .team-person {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-height: 27rem;
+    padding: 2.2rem 2.2rem 2.4rem;
+    background: var(--white);
+    border-bottom: 0;
+    border-right: 1px solid var(--ink);
+    scroll-snap-align: start;
+}
+
+.team-slider .team-person:last-child { border-right: 0; }
+
+.team-slider .team-who { margin-bottom: 1rem; }
+
+.team-slider .team-name {
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+}
+
+.team-slider .team-degree { margin-top: 0.35rem; }
+
+.team-slider .team-mail { font-size: 0.92rem; }
+
+.team-index {
+    margin-top: auto;
+    padding-top: 2rem;
+    font-family: var(--display);
+    font-size: 7rem;
+    font-weight: 700;
+    line-height: 0.8;
+}
+
+/* Progress bar and arrow, shown only while the strip is wider than the screen. */
+.team-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.2rem;
+    margin-top: 1.8rem;
+}
+
+.team-nav[hidden] { display: none; }
+
+.team-progress {
+    position: relative;
+    width: 10rem;
+    height: 5px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--mist);
+}
+
+.team-progress-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    border-radius: 3px;
+    background: var(--blue-deep);
+    transition: left 120ms linear;
+}
+
+.team-next {
+    display: inline-flex;
+    padding: 0.4rem;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.team-next:hover { color: var(--blue); }
+
+/* Below 1500 px five cards no longer fit with the e-mail readable: about three and a
+   half show and the rest scroll in. */
+@media (max-width: 1499px) {
+    .team-slider .team-list { grid-auto-columns: calc(100% / 3.4); }
+}
+
+@media (max-width: 980px) {
+    .team-slider .team-list { grid-auto-columns: calc(100% / 2.4); }
+
+    .team-slider .team-person { min-height: 24rem; padding: 1.8rem 1.6rem 2rem; }
+
+    .team-index { font-size: 6rem; }
+}
+
+@media (max-width: 760px) {
+    .team-slider .team-list { grid-auto-columns: 78%; }
+
+    .team-slider .team-person { min-height: 21rem; padding: 1.6rem 1.4rem 1.8rem; }
+
+    .team-slider .team-name { font-size: 1.3rem; }
+
+    .team-index { font-size: 5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .team-slider .team-list { scroll-behavior: auto; }
+
+    .team-progress-bar { transition: none; }
+}
