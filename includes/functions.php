@@ -564,9 +564,8 @@ function render_nav(): void
 
 /**
  * Prints the contact people from the config. The same markup serves every layout:
- * a list of rows (style.css), cards (kontakt2.css) and tall numbered cards in a strip
- * that scrolls sideways (kontakt3.css, $slider = true, which adds the card numbers and
- * the progress bar with the arrow). The e-mail may break after "@" when space is narrow.
+ * a list of rows (style.css), cards (kontakt2.css) and tall cards in a strip that scrolls
+ * sideways (kontakt3.css, $slider = true, which adds the progress bar with the arrow). The e-mail may break after "@" when space is narrow.
  */
 function render_contact_people(bool $slider = false): void
 {
@@ -579,7 +578,7 @@ function render_contact_people(bool $slider = false): void
     <section class="team<?= $slider ? ' team-slider' : '' ?>" aria-labelledby="kontakt-osobe">
         <h2 id="kontakt-osobe" class="team-title">Kontakt osobe</h2>
         <ul class="team-list" id="kontakt-osobe-popis">
-            <?php foreach (array_values($people) as $i => $person): ?>
+            <?php foreach ($people as $person): ?>
                 <?php [$user, $domain] = array_pad(explode('@', (string) $person['email'], 2), 2, ''); ?>
                 <li class="team-person">
                     <p class="team-who">
@@ -588,9 +587,6 @@ function render_contact_people(bool $slider = false): void
                     </p>
                     <a class="team-phone" href="tel:<?= e((string) $person['mobile_href']) ?>"><?= e((string) $person['mobile']) ?></a>
                     <a class="team-mail" href="mailto:<?= e((string) $person['email']) ?>"><?= e($user) ?>@<wbr><?= e($domain) ?></a>
-                    <?php if ($slider): ?>
-                        <span class="team-index" aria-hidden="true"><?= $i + 1 ?></span>
-                    <?php endif; ?>
                 </li>
             <?php endforeach; ?>
         </ul>

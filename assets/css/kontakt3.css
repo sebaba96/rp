@@ -1,7 +1,7 @@
 /*
  * Adjustments for the trial contact page (kontakt3.php) only.
  * Loaded after style.css: the contact people are tall cards in one strip, split by thin
- * dark lines, with the name at the top and a large number at the bottom. When the cards
+ * dark lines, with the name and contact details at the top. When the cards
  * do not all fit, the strip scrolls sideways and a progress bar with an arrow appears
  * under it (assets/js/main.js).
  */
@@ -55,15 +55,6 @@
 
 .team-slider .team-mail { font-size: 0.92rem; }
 
-.team-index {
-    margin-top: auto;
-    padding-top: 2rem;
-    font-family: var(--display);
-    font-size: 7rem;
-    font-weight: 700;
-    line-height: 0.8;
-}
-
 /* Progress bar and arrow, shown only while the strip is wider than the screen. */
 .team-nav {
     display: flex;
@@ -116,8 +107,6 @@
     .team-slider .team-list { grid-auto-columns: calc(100% / 2.4); }
 
     .team-slider .team-person { min-height: 24rem; padding: 1.8rem 1.6rem 2rem; }
-
-    .team-index { font-size: 6rem; }
 }
 
 @media (max-width: 760px) {
@@ -126,8 +115,6 @@
     .team-slider .team-person { min-height: 21rem; padding: 1.6rem 1.4rem 1.8rem; }
 
     .team-slider .team-name { font-size: 1.3rem; }
-
-    .team-index { font-size: 5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
