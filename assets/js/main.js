@@ -3,6 +3,37 @@ initNavContrast();
 initServiceTabs();
 initContactEmail();
 initScrollFocus();
+shuffleClientLogos();
+
+/**
+ * Puts the client logos in a new random order on every page load.
+ * The strip holds the list twice for a seamless loop, so the second copy
+ * gets exactly the same order as the first.
+ */
+function shuffleClientLogos() {
+    const track = document.querySelector('.marquee-track');
+
+    if (!track) {
+        return;
+    }
+
+    const first = [...track.querySelectorAll('.logo-item[data-copy="1"]')];
+    const second = [...track.querySelectorAll('.logo-item[data-copy="2"]')];
+    if (first.length < 2 || second.length !== first.length) {
+        return;
+    }
+
+    const order = first.map((_, index) => index);
+
+    // Fisher-Yates shuffle of the positions.
+    for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+    }
+
+    order.forEach((index) => track.appendChild(first[index]));
+    order.forEach((index) => track.appendChild(second[index]));
+}
 
 /**
  * Brings page blocks into focus as they enter the viewport.
