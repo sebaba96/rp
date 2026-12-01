@@ -8,13 +8,15 @@
 
 .team { max-width: none; }
 
-/* The strip runs edge to edge on screens up to 1920 px, like the service cards on the
-   home page; on wider screens it stops at 1920 px and stays centred. */
+/* The strip's lines run edge to edge on screens up to 1920 px, like the service cards on
+   the home page; on wider screens it stops at 1920 px and stays centred. Each card is
+   17 % of that width, so the five sit centred with a little room on both sides. */
 .team-slider .team-list {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: calc(100% / 5);
+    grid-auto-columns: 17%;
     grid-template-columns: none;
+    justify-content: center;
     margin-left: calc(-1 * min(var(--gutter), var(--gutter) + (1920px - 100vw) / 2));
     margin-right: calc(-1 * min(var(--gutter), var(--gutter) + (1920px - 100vw) / 2));
     overflow-x: auto;
@@ -32,15 +34,15 @@
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
-    min-height: 27rem;
-    padding: 2.2rem 2.2rem 2.4rem;
+    min-height: 21.6rem;
+    padding: 2rem 1.8rem 2.2rem;
     background: var(--white);
     border-bottom: 0;
     border-right: 1px solid var(--ink);
     scroll-snap-align: start;
 }
 
-.team-slider .team-person:last-child { border-right: 0; }
+.team-slider .team-person:first-child { border-left: 1px solid var(--ink); }
 
 .team-slider .team-who { margin-bottom: 1rem; }
 
@@ -97,22 +99,26 @@
 
 .team-next:hover { color: var(--blue); }
 
-/* Below 1500 px five cards no longer fit with the e-mail readable: about three and a
-   half show and the rest scroll in. */
+/* Below 1500 px five cards no longer fit with the e-mail readable: four show and the
+   rest scroll in. The strip then starts at the left edge (centring an overflowing strip
+   would hide its first card). */
 @media (max-width: 1499px) {
-    .team-slider .team-list { grid-auto-columns: calc(100% / 3.4); }
+    .team-slider .team-list {
+        grid-auto-columns: 25%;
+        justify-content: start;
+    }
 }
 
 @media (max-width: 980px) {
-    .team-slider .team-list { grid-auto-columns: calc(100% / 2.4); }
+    .team-slider .team-list { grid-auto-columns: calc(100% / 2.8); }
 
-    .team-slider .team-person { min-height: 24rem; padding: 1.8rem 1.6rem 2rem; }
+    .team-slider .team-person { min-height: 19.2rem; padding: 1.7rem 1.5rem 1.9rem; }
 }
 
 @media (max-width: 760px) {
-    .team-slider .team-list { grid-auto-columns: 78%; }
+    .team-slider .team-list { grid-auto-columns: 66%; }
 
-    .team-slider .team-person { min-height: 21rem; padding: 1.6rem 1.4rem 1.8rem; }
+    .team-slider .team-person { min-height: 16.8rem; padding: 1.5rem 1.3rem 1.7rem; }
 
     .team-slider .team-name { font-size: 1.3rem; }
 }
