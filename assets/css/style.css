@@ -1083,9 +1083,14 @@ textarea:focus-visible {
     align-items: end;
 }
 
+/* The company name stays on one line on every screen: its size follows the width
+   of the footer column (the name is about 19.2em wide), up to 1.8rem. */
+.footer-brand { container-type: inline-size; }
+
 .footer-name {
     font-family: var(--display);
-    font-size: clamp(1.3rem, 2vw, 1.8rem);
+    font-size: min(1.8rem, 100cqi / 19.7);
+    white-space: nowrap;
     line-height: 1.1;
     letter-spacing: 0.06em;
     text-transform: uppercase;
