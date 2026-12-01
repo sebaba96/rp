@@ -8,6 +8,8 @@ require __DIR__ . '/includes/bootstrap.php';
 // Its own adjustments go in assets/css/pocetna2.css, so index.php stays as it is.
 // It shows result-opt-ploca.glb: the same model with a 20 cm grey concrete slab under it
 // (40 cm wider than the equipment on every side); the frame box includes the slab.
+// In that copy the white and light grey parts are also darker (red and blue parts stay as
+// they are), so the equipment stands out against the slab.
 
 $hero = site_config('hero');
 $logos = marquee_logos(get_client_logos());
