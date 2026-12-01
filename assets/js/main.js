@@ -6,7 +6,7 @@ initScrollFocus();
 shuffleClientLogos();
 
 /**
- * Puts the client logos in a new random order on every page load.
+ * Puts the client logos in a new random order and direction on every page load.
  * The strip holds the list twice for a seamless loop, so the second copy
  * gets exactly the same order as the first.
  */
@@ -33,6 +33,9 @@ function shuffleClientLogos() {
 
     order.forEach((index) => track.appendChild(first[index]));
     order.forEach((index) => track.appendChild(second[index]));
+
+    // The strip also runs left-to-right or right-to-left at random.
+    track.style.animationDirection = Math.random() < 0.5 ? 'normal' : 'reverse';
 }
 
 /**
