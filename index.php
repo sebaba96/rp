@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 require __DIR__ . '/includes/bootstrap.php';
 
-// The hero shows result-opt-ploca.glb: the model with a 20 cm grey concrete slab under it
-// (40 cm wider than the equipment on every side); the frame box includes the slab.
-// The white and light grey parts are darker, so the equipment stands out against the slab,
-// and the red parts are recoloured in shades of #fec274 and the blue parts in shades of
-// #8cb5c1 (the site's accent colours), all as matte paint.
+// The hero shows result-opt-ploca-pocetna.glb: the model on a 20 cm grey concrete slab,
+// with darker light parts and the red and blue parts recoloured in the site's accent
+// colours (#fec274, #8cb5c1), without the lone grey box that stood apart at the left edge
+// (the slab ends 40 cm beyond the equipment), and with every 90-degree pipe elbow grey like
+// the pipes. The frame box is centred on the model and is 9.04 m wide, so the model does
+// not load too large.
 
 $hero = site_config('hero');
 $logos = marquee_logos(get_client_logos());
@@ -26,8 +27,8 @@ render_header(
     <section class="hero" aria-label="Uvod">
         <model-viewer
             id="hero-model"
-            src="STR_kotlovnica_export/result-opt-ploca.glb"
-            data-frame-box="-0.07,-0.124,0.97,9.84,3.622,7.04"
+            src="STR_kotlovnica_export/result-opt-ploca-pocetna.glb"
+            data-frame-box="1.302,-0.124,0.97,9.0404,3.622,7.04"
             data-adaptive-quality
             data-pause-offscreen
             alt="Trodimenzionalni prikaz kotlovnice"
