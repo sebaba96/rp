@@ -12,3 +12,24 @@
 .team-slider .team-person { border-right-color: #c4d3d7; }
 
 .team-slider .team-person:first-child { border-left-color: #c4d3d7; }
+
+/* Phones: two whole cards on the screen from the start (the rest still scroll in), with
+   slightly smaller text so a card's details fit in half the screen width. */
+@media (max-width: 760px) {
+    .team-slider .team-list { grid-auto-columns: 50%; }
+
+    .team-slider .team-person {
+        min-height: 12rem;
+        padding: 1.2rem 0.85rem 1.3rem;
+    }
+
+    .team-slider .team-who { margin-bottom: 0.6rem; }
+
+    .team-slider .team-name { font-size: 1rem; }
+
+    .team-slider .team-degree { font-size: 0.8rem; }
+
+    .team-slider .team-phone { font-size: 0.85rem; }
+
+    .team-slider .team-mail { font-size: 0.7rem; }
+}
