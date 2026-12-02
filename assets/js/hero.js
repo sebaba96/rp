@@ -21,6 +21,10 @@ const SPIN_PAUSE_MS = 10000;
 // 1.69 = 30% and then another 30% on top).
 const PHONE_PORTRAIT_ZOOM = 1.69;
 
+// On wider screens (above 760 px) the camera steps back by this factor after the model
+// fits, so the model shows about 30% smaller (1 / 1.43 = 0.7).
+const DESKTOP_ZOOM_OUT = 1.43;
+
 // On phones the model starts already turned this many degrees, in the same direction it spins.
 const PHONE_START_TURN_DEG = 45;
 
@@ -166,15 +170,33 @@ function startSpin(viewer) {
     const scene = sceneSymbol ? viewer[sceneSymbol] : null;
     const model = scene?.target?.children?.[0];
 
-    if (!model?.rotation || typeof scene.queueRender !== 'function') {
+    if (!model?.rotation || !model.position || typeof scene.queueRender !== 'function') {
         return;
+    }
+
+    // Turn around the middle of the model (the frame box centre), not around the file's own
+    // origin: the model's middle lies away from the origin, and turning about the origin
+    // swings it from side to side, off the middle of the screen.
+    const box = contentBox(viewer);
+    const pivot = box ? box.center : { x: 0, z: 0 };
+    const base = { x: model.position.x, z: model.position.z };
+
+    function turnTo(deg) {
+        const a = (deg * Math.PI) / 180;
+        const cos = Math.cos(a);
+        const sin = Math.sin(a);
+        model.rotation.y = a;
+        // Rotating about the origin moves the pivot to (cos*x + sin*z, -sin*x + cos*z);
+        // shift the model back by that much so the pivot stays put.
+        model.position.x = base.x + pivot.x - (cos * pivot.x + sin * pivot.z);
+        model.position.z = base.z + pivot.z - (-sin * pivot.x + cos * pivot.z);
+        scene.queueRender();
     }
 
     // Phones (same 760 px breakpoint as the CSS) start a bit further into the turn.
     if (viewer.clientWidth <= 760) {
         angle = -PHONE_START_TURN_DEG;
-        model.rotation.y = (angle * Math.PI) / 180;
-        scene.queueRender();
+        turnTo(angle);
     }
 
     viewer.addEventListener('camera-change', (event) => {
@@ -201,8 +223,7 @@ function startSpin(viewer) {
         if (now >= pausedUntil && !document.hidden && onScreen) {
             // Negative angle: clockwise when seen from above.
             angle = (angle - (SPIN_DEG_PER_SECOND * elapsed) / 1000) % 360;
-            model.rotation.y = (angle * Math.PI) / 180;
-            scene.queueRender();
+            turnTo(angle);
         }
 
         requestAnimationFrame(step);
@@ -300,6 +321,10 @@ function frameModel(viewer) {
         ) {
             distance *= 1.05;
         }
+    }
+
+    if (!phone) {
+        distance *= DESKTOP_ZOOM_OUT;
     }
 
     // Phones held upright: show the model 30% larger on first load (camera 1.3x closer),
