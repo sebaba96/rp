@@ -1192,6 +1192,8 @@ textarea:focus-visible {
 .team-slider .team-person {
     display: flex;
     flex-direction: column;
+    /* Everything starts at the card's left edge (the row layout centres it vertically). */
+    align-items: flex-start;
     gap: 0.3rem;
     min-height: 17.28rem;
     padding: 1.7rem 1.4rem 1.8rem;
