@@ -35,9 +35,11 @@ const PHONE_START_TURN_DEG = 45;
 const PHONE_MODEL_TOP = 1.15;
 
 // On phones an up-down drag tilts the camera only this share of the usual amount (0.3 = 70%
-// less), so the model does not swing as far up and down the screen; left-right turning and
-// zoom stay as they are.
+// less), so the model does not swing as far up and down the screen.
 const PHONE_TILT_SENSITIVITY = 0.3;
+// Same for a left-right drag on phones, which turns the camera around the model. Zoom stays
+// as it is.
+const PHONE_TURN_SENSITIVITY = 0.3;
 
 // Colours of the loading strips: mostly the page's pale greys, now and then a site accent.
 const SCRAMBLE_SHADES = ['#ffffff', '#f4f7f9', '#eef3f6', '#e4ebf0', '#d9e2e9', '#cbd7df'];
@@ -159,9 +161,10 @@ function revealScramble(layer) {
 }
 
 /**
- * On phones, scales down the up-down part of a drag by PHONE_TILT_SENSITIVITY. The camera
- * tilts around a point well below the model (that is what lifts the model into the upper
- * part of the screen), so a full tilt swings the model far up and down.
+ * On phones, scales down the up-down part of a drag by PHONE_TILT_SENSITIVITY and the
+ * left-right part by PHONE_TURN_SENSITIVITY. The camera tilts around a point well below the
+ * model (that is what lifts the model into the upper part of the screen), so a full tilt
+ * swings the model far up and down.
  */
 function softenPhoneTilt(viewer) {
     const controlsSymbol = Object.getOwnPropertySymbols(viewer)
@@ -174,11 +177,14 @@ function softenPhoneTilt(viewer) {
 
     const adjust = controls.userAdjustOrbit.bind(controls);
     // Checked on every move, so turning the phone or resizing the window still applies.
-    controls.userAdjustOrbit = (deltaTheta, deltaPhi, deltaZoom) => adjust(
-        deltaTheta,
-        viewer.clientWidth <= 760 ? deltaPhi * PHONE_TILT_SENSITIVITY : deltaPhi,
-        deltaZoom
-    );
+    controls.userAdjustOrbit = (deltaTheta, deltaPhi, deltaZoom) => {
+        const phone = viewer.clientWidth <= 760;
+        adjust(
+            phone ? deltaTheta * PHONE_TURN_SENSITIVITY : deltaTheta,
+            phone ? deltaPhi * PHONE_TILT_SENSITIVITY : deltaPhi,
+            deltaZoom
+        );
+    };
 }
 
 /**
