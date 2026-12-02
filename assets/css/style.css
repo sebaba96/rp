@@ -1410,10 +1410,10 @@ textarea:focus-visible {
  * Same screens as PHONE_LAYOUT_QUERY in hero.js.
  */
 @media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
-    /* Keep the top part clear for the model and fade to white only behind the headline
-       and text below it. */
+    /* The model sits above the headline here and no longer runs into the text, so it is
+       shown without the white fade that wider screens use to keep the text readable. */
     .hero-scrim {
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.85) 56%, rgba(255, 255, 255, 0.94) 70%);
+        display: none;
     }
 
     /* A touch more contrast so the light-grey boiler room reads better on small screens. */
