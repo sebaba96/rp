@@ -34,10 +34,10 @@ const PHONE_START_TURN_DEG = 45;
 // visible pipes, so a value above 1 is what puts the visible model near the top bar.
 const PHONE_MODEL_TOP = 1.15;
 
-// On phones an up-down drag tilts the camera only this share of the usual amount (0.6 = 40%
+// On phones an up-down drag tilts the camera only this share of the usual amount (0.3 = 70%
 // less), so the model does not swing as far up and down the screen; left-right turning and
 // zoom stay as they are.
-const PHONE_TILT_SENSITIVITY = 0.6;
+const PHONE_TILT_SENSITIVITY = 0.3;
 
 // Colours of the loading strips: mostly the page's pale greys, now and then a site accent.
 const SCRAMBLE_SHADES = ['#ffffff', '#f4f7f9', '#eef3f6', '#e4ebf0', '#d9e2e9', '#cbd7df'];
