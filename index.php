@@ -4,6 +4,13 @@ declare(strict_types=1);
 
 require __DIR__ . '/includes/bootstrap.php';
 
+// The hero shows result-opt-ploca-pocetna.glb: the pocetna2 model (grey concrete slab,
+// darker light parts, accent-coloured red and blue parts) without the lone grey box that
+// stood apart at the left edge; the slab's left edge is moved in to 40 cm beyond the equipment.
+// In this copy every 90-degree pipe elbow that was yellow or blue is grey like the pipes.
+// The frame box is centred on what is left but keeps the earlier width (9.04 m), so the
+// model loads at the same size as before rather than larger.
+
 $hero = site_config('hero');
 $logos = marquee_logos(get_client_logos());
 $marqueeSeconds = marquee_duration((int) ceil(count($logos) / 2));
@@ -20,8 +27,8 @@ render_header(
     <section class="hero" aria-label="Uvod">
         <model-viewer
             id="hero-model"
-            src="STR_kotlovnica_export/result-opt.glb"
-            data-frame-box="-0.0708,-0.0231,1.0194,9.0404,3.4214,6.1387"
+            src="STR_kotlovnica_export/result-opt-ploca-pocetna.glb"
+            data-frame-box="1.302,-0.124,0.97,9.0404,3.622,7.04"
             data-adaptive-quality
             data-pause-offscreen
             alt="Trodimenzionalni prikaz kotlovnice"
