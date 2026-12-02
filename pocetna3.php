@@ -6,7 +6,7 @@ require __DIR__ . '/includes/bootstrap.php';
 
 // Trial copy of the home page (index.php) for comparing the slab with a raised company logo.
 // It shows result-opt-ploca-logo-izbocen.glb: the home page model with the logo mark (as in
-// the top bar) standing out of the underside of the slab, 3 cm (15% of the 20 cm slab), about
+// the top bar) standing out of the underside of the slab, 6 cm (30% of the 20 cm slab), about
 // 70% of the slab's size. pocetna2 has the same logo engraved instead. The slab is unlit, so
 // the raised faces are drawn in darker greys to show; it is seen when the model is turned by
 // hand to look from below.

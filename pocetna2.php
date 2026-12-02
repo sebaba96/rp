@@ -6,7 +6,7 @@ require __DIR__ . '/includes/bootstrap.php';
 
 // Trial copy of the home page (index.php) for comparing the slab with the company logo.
 // It shows result-opt-ploca-logo.glb: the home page model with the logo mark (as in the
-// top bar) engraved into the underside of the slab, 2 cm deep (10% of the 20 cm slab),
+// top bar) engraved into the underside of the slab, 6 cm deep (30% of the 20 cm slab),
 // about 70% of the slab's size. The slab is unlit, so the recess is drawn in darker
 // greys to show; it is seen when the model is turned by hand to look from below.
 
