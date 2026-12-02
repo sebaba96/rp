@@ -1055,9 +1055,6 @@ textarea:focus-visible {
 
     .office-map-frame { height: 20rem; }
 
-    /* On a phone the name keeps its full size and may break onto two lines. */
-    .contact-name { font-size: 1.35rem; white-space: normal; }
-
     /* On a phone the card sits under the map instead of covering it. */
     .map-card {
         position: static;
