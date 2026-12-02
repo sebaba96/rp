@@ -1291,6 +1291,77 @@ textarea:focus-visible {
     .team-progress-bar { transition: none; }
 }
 
+/*
+ * Contact people on Kontakt: cards in rows of three (five people and the office card make
+ * two full rows), centred, with thin light lines only between the cards. Two per row on
+ * tablets, one per row on phones.
+ */
+.team-grid { max-width: none; }
+
+.team-grid .team-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 17.2rem));
+    justify-content: center;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.team-grid .team-person {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-height: 17.28rem;
+    padding: 1.7rem 1.4rem 1.8rem;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+}
+
+/* No line after the last card of a row or under the last row. */
+.team-grid .team-person:nth-child(3n) { border-right: 0; }
+
+.team-grid .team-person:nth-last-child(-n + 3) { border-bottom: 0; }
+
+.team-grid .team-who { margin-bottom: 0.8rem; }
+
+.team-grid .team-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+}
+
+.team-grid .team-degree { margin-top: 0.35rem; }
+
+.team-grid .team-phone,
+.team-grid .team-fax { font-size: 0.92rem; }
+
+.team-grid .team-mail { font-size: 0.82rem; }
+
+@media (max-width: 760px) {
+    .team-grid .team-list { grid-template-columns: repeat(2, minmax(0, 17.2rem)); }
+
+    .team-grid .team-person:nth-child(n) { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+    .team-grid .team-person:nth-child(2n) { border-right: 0; }
+
+    .team-grid .team-person:nth-last-child(-n + 2) { border-bottom: 0; }
+
+    .team-grid .team-person { min-height: 13.44rem; padding: 1.3rem 1.1rem 1.4rem; }
+
+    .team-grid .team-name { font-size: 1.15rem; }
+}
+
+@media (max-width: 479px) {
+    .team-grid .team-list { grid-template-columns: minmax(0, 1fr); }
+
+    .team-grid .team-person:nth-child(n) { border-right: 0; border-bottom: 1px solid var(--line); }
+
+    .team-grid .team-person:last-child { border-bottom: 0; }
+
+    .team-grid .team-person { min-height: 0; }
+}
+
 /* Footer in the accent blue with white text, as in the reference design. */
 .site-footer {
     background: var(--blue-deep);

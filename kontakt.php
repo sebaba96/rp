@@ -84,16 +84,14 @@ render_header(
                 <?= e((string) site_config('address')) ?><br>
                 <?= e((string) site_config('city')) ?>
             </address>
+            <!-- The office phone, fax and e-mail are in the "Ured" card under Kontakt osobe. -->
             <ul class="contact-lines">
-                <li><a href="tel:<?= e((string) site_config('phone_href')) ?>"><?= e((string) site_config('phone')) ?></a></li>
-                <li>Faks <?= e((string) site_config('fax')) ?></li>
-                <li><a href="mailto:<?= e((string) site_config('email')) ?>"><?= e((string) site_config('email')) ?></a></li>
                 <li><?= e((string) site_config('hours')) ?></li>
             </ul>
         </aside>
     </div>
 
-    <?php render_contact_people('slider'); ?>
+    <?php render_contact_people('grid'); ?>
 
     <section class="contact-map" aria-label="Karta">
         <div class="office-map-frame">
