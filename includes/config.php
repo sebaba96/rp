@@ -105,7 +105,7 @@ return [
             'slug' => 'dimnjaci',
             'title' => 'Dimnjaci',
             'image' => 'assets/images/services/dimnjaci.jpg',
-            'image_alt' => 'Nehrđajući dimnjaci na krovu zidane kotlovnice',
+            'image_alt' => 'Pogled odozdo na nehrđajuće dimnjake i ventilacijski kanal uz zid zgrade, pored penjalica sa zaštitnom košarom',
             'lead' => 'Izračun uzgona dimnjaka omogućuje pravilno dimenzioniranje i planiranje dimnjaka kako bi se osigurao učinkovit izlaz dimnih plinova, čime se jamči optimalan rad i sprječava povrat dima u prostorije. Osim projektiranja novih, važna je i provjera postojećih dimnjaka radi sigurnosti, ispravnog rada sustava grijanja i zaštite zdravlja korisnika.',
             'paragraphs' => [],
         ],
