@@ -34,6 +34,12 @@ const PHONE_START_TURN_DEG = 45;
 // visible pipes, so a value above 1 is what puts the visible model near the top bar.
 const PHONE_MODEL_TOP = 1.15;
 
+// On phones the camera turns around a point this many metres above the bottom of the frame
+// box, which is the middle of the concrete slab. The picture is then shifted up on screen so
+// the model stays where PHONE_MODEL_TOP puts it, instead of aiming the camera at a point far
+// below the slab (which made a hand tilt swing the model around that low point).
+const PHONE_PIVOT_HEIGHT = 0.1;
+
 // On phones an up-down drag tilts the camera only this share of the usual amount (0.3 = 70%
 // less), so the model does not swing as far up and down the screen.
 const PHONE_TILT_SENSITIVITY = 0.3;
@@ -162,9 +168,7 @@ function revealScramble(layer) {
 
 /**
  * On phones, scales down the up-down part of a drag by PHONE_TILT_SENSITIVITY and the
- * left-right part by PHONE_TURN_SENSITIVITY. The camera tilts around a point well below the
- * model (that is what lifts the model into the upper part of the screen), so a full tilt
- * swings the model far up and down.
+ * left-right part by PHONE_TURN_SENSITIVITY, so the model turns more calmly under a finger.
  */
 function softenPhoneTilt(viewer) {
     const controlsSymbol = Object.getOwnPropertySymbols(viewer)
@@ -393,8 +397,23 @@ function frameModel(viewer) {
         }
     }
 
-    const target = targetFor(distance, lift);
-    const { orbitRadius, theta, phi } = orbitFor(distance);
+    let target = targetFor(distance, lift);
+    let { orbitRadius, theta, phi } = orbitFor(distance);
+
+    // Phones: move the turning point up into the slab. The camera moves up with it, in its
+    // own picture plane (so the model keeps its size and place in the view), and the
+    // picture is shifted up by that same amount, so the model stays where it was on screen.
+    let rise = 0;
+    const depth = orbitRadius;
+    if (phone && box) {
+        const pivotY = box.center.y - box.size.y / 2 + PHONE_PIVOT_HEIGHT;
+        const up = pivotY - target.y;
+        if (up > 0) {
+            rise = up * Math.sin(phi);
+            orbitRadius -= up * Math.cos(phi);
+            target = { x: target.x, y: pivotY, z: target.z };
+        }
+    }
 
     viewer.minCameraOrbit = `auto auto ${distance * 0.45}m`;
     viewer.maxCameraOrbit = `auto auto ${distance * 2.8}m`;
@@ -402,7 +421,44 @@ function frameModel(viewer) {
     viewer.cameraOrbit = `${(theta * 180) / Math.PI}deg ${(phi * 180) / Math.PI}deg ${orbitRadius}m`;
     viewer.fieldOfView = '32deg';
     viewer.jumpCameraToGoal();
-    requestAnimationFrame(() => viewer.jumpCameraToGoal());
+    shiftPicture(viewer, rise, depth);
+    // Again once model-viewer has settled the camera's angle for this screen shape.
+    requestAnimationFrame(() => {
+        viewer.jumpCameraToGoal();
+        shiftPicture(viewer, rise, depth);
+    });
+}
+
+/**
+ * Shifts the drawn picture up by as much as `rise` metres measures at `depth` metres from
+ * the camera, without moving the camera or the point it turns around. A rise of 0 puts the
+ * picture back in the middle.
+ */
+function shiftPicture(viewer, rise, depth) {
+    const sceneSymbol = Object.getOwnPropertySymbols(viewer)
+        .find((symbol) => String(symbol) === 'Symbol(scene)');
+    const scene = sceneSymbol ? viewer[sceneSymbol] : null;
+    const camera = scene?.getCamera?.() ?? scene?.camera;
+
+    if (typeof camera?.setViewOffset !== 'function') {
+        return;
+    }
+
+    // Use the camera's own vertical angle: on upright phones model-viewer widens it well
+    // past the 32deg asked for, so the width still fits.
+    const tanHalf = Math.tan(((camera.fov || 32) * Math.PI) / 360);
+    const amount = rise > 0 && depth > 0 ? rise / (depth * tanHalf) : 0;
+
+    if (amount) {
+        // A window the size of the element, slid down by half the shift: the picture moves
+        // up. setViewOffset also sets the camera's aspect, so pass the element's real size.
+        const width = Math.max(1, viewer.clientWidth);
+        const height = Math.max(1, viewer.clientHeight);
+        camera.setViewOffset(width, height, 0, (amount / 2) * height, width, height);
+    } else {
+        camera.clearViewOffset();
+    }
+    scene.queueRender?.();
 }
 
 /**
