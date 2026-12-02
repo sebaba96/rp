@@ -57,11 +57,11 @@ render_header(
                 <span class="facts-name">Stručnjaka</span>
             </li>
             <li>
-                <span class="facts-value">400+</span>
+                <span class="facts-value">2000+</span>
                 <span class="facts-name">Projekata</span>
             </li>
             <li>
-                <span class="facts-value">100+</span>
+                <span class="facts-value">500+</span>
                 <span class="facts-name">Klijenata</span>
             </li>
         </ul>
