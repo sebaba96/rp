@@ -1,0 +1,14 @@
+/*
+ * Adjustments for the trial contact page (kontakt3.php) only.
+ * Loaded after style.css: the lines around the contact people cards are in #c4d3d7
+ * (the site's light line colour) instead of near-black.
+ */
+
+.team-slider .team-list {
+    border-top-color: #c4d3d7;
+    border-bottom-color: #c4d3d7;
+}
+
+.team-slider .team-person { border-right-color: #c4d3d7; }
+
+.team-slider .team-person:first-child { border-left-color: #c4d3d7; }
