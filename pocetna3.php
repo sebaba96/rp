@@ -5,7 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/includes/bootstrap.php';
 
 // Trial copy of the home page (index.php) for making the model easier on the eye.
-// It shows result-opt-ploca-p3.glb, built from the pocetna2 model (no lone grey box at the
+// It shows result-opt-ploca-p3.glb, built from result-opt-ploca-pocetna.glb (no lone grey box at the
 // left edge, grey pipe elbows, same frame box), with a soft contact shadow baked
 // into the slab's vertex colours (darkest right under the equipment, fading outwards) and
 // the see-through pipe insulation made solid light grey matte, so the pipework reads
