@@ -22,8 +22,9 @@ const SPIN_PAUSE_MS = 10000;
 const PHONE_PORTRAIT_ZOOM = 1.69;
 
 // On wider screens (above 760 px) the camera steps back by this factor after the model
-// fits, so the model shows about 30% smaller (1 / 1.43 = 0.7).
-const DESKTOP_ZOOM_OUT = 1.43;
+// fits, so the model shows about 20% smaller (1 / 1.24 = 0.8): first 30% smaller, then
+// 15% larger again.
+const DESKTOP_ZOOM_OUT = 1.24;
 
 // On phones the model starts already turned this many degrees, in the same direction it spins.
 const PHONE_START_TURN_DEG = 45;
