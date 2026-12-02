@@ -1163,139 +1163,6 @@ textarea:focus-visible {
 }
 
 /*
- * Contact people on Kontakt: tall cards in one strip, split by thin light lines, with the
- * name and contact details at the top. When the cards do not all fit, the strip scrolls
- * sideways and a progress bar with an arrow appears under it (assets/js/main.js).
- */
-.team-slider { max-width: none; }
-
-/* The strip's lines run edge to edge on screens up to 1920 px, like the service cards on
-   the home page; on wider screens it stops at 1920 px and stays centred. Each card is
-   14.45 % of that width, so the five sit centred with room on both sides. */
-.team-slider .team-list {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 14.45%;
-    grid-template-columns: none;
-    justify-content: center;
-    margin-left: calc(-1 * min(var(--gutter), var(--gutter) + (1920px - 100vw) / 2));
-    margin-right: calc(-1 * min(var(--gutter), var(--gutter) + (1920px - 100vw) / 2));
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-}
-
-.team-slider .team-list::-webkit-scrollbar { display: none; }
-
-.team-slider .team-person {
-    display: flex;
-    flex-direction: column;
-    /* Everything starts at the card's left edge (the row layout centres it vertically). */
-    align-items: flex-start;
-    gap: 0.3rem;
-    min-height: 17.28rem;
-    padding: 1.7rem 1.4rem 1.8rem;
-    background: var(--white);
-    border-bottom: 0;
-    border-right: 1px solid var(--line);
-    scroll-snap-align: start;
-}
-
-/* Lines only between the cards: none before the first card or after the last one. */
-.team-slider .team-person:last-child { border-right: 0; }
-
-.team-slider .team-who { margin-bottom: 0.8rem; }
-
-.team-slider .team-name {
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: 0.02em;
-}
-
-.team-slider .team-degree { margin-top: 0.35rem; }
-
-.team-slider .team-phone { font-size: 0.92rem; }
-
-.team-slider .team-mail { font-size: 0.82rem; }
-
-/* Progress bar and arrow, shown only while the strip is wider than the screen. */
-.team-nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1.2rem;
-    margin-top: 1.8rem;
-}
-
-.team-nav[hidden] { display: none; }
-
-.team-progress {
-    position: relative;
-    width: 10rem;
-    height: 5px;
-    overflow: hidden;
-    border-radius: 3px;
-    background: var(--mist);
-}
-
-.team-progress-bar {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 40%;
-    border-radius: 3px;
-    background: var(--blue-deep);
-    transition: left 120ms linear;
-}
-
-.team-next {
-    display: inline-flex;
-    padding: 0.4rem;
-    border: 0;
-    background: none;
-    color: var(--ink);
-    cursor: pointer;
-}
-
-.team-next:hover { color: var(--blue); }
-
-/* Below 1600 px five cards no longer fit with the e-mail readable: the rest scroll in.
-   The strip then starts at the left edge (centring an overflowing strip would hide its
-   first card). */
-@media (max-width: 1599px) {
-    .team-slider .team-list {
-        grid-auto-columns: 21.25%;
-        justify-content: start;
-    }
-}
-
-@media (max-width: 980px) {
-    .team-slider .team-list { grid-auto-columns: 30.36%; }
-
-    .team-slider .team-person { min-height: 15.36rem; padding: 1.5rem 1.2rem 1.6rem; }
-}
-
-@media (max-width: 760px) {
-    .team-slider .team-list { grid-auto-columns: 56.1%; }
-
-    .team-slider .team-person { min-height: 13.44rem; padding: 1.3rem 1.1rem 1.4rem; }
-
-    .team-slider .team-name { font-size: 1.15rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .team-slider .team-list { scroll-behavior: auto; }
-
-    .team-progress-bar { transition: none; }
-}
-
-/*
  * Contact people on Kontakt: cards in rows of three (five people and the office card make
  * two full rows), centred, with thin light lines only between the cards. Two per row on
  * tablets, one per row on phones.
@@ -1313,6 +1180,9 @@ textarea:focus-visible {
 .team-grid .team-person {
     display: flex;
     flex-direction: column;
+    /* Every line (name, degree, phone, e-mail) is centred in its card. */
+    align-items: center;
+    text-align: center;
     gap: 0.3rem;
     min-height: 17.28rem;
     padding: 1.7rem 1.4rem 1.8rem;
