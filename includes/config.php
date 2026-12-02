@@ -57,7 +57,7 @@ return [
             'slug' => 'fizika-zgrade',
             'title' => 'Fizika zgrade',
             'image' => 'assets/images/services/fizika-zgrade.jpg',
-            'image_alt' => 'Presjek suvremenog pročelja s toplinskom izolacijom i tihim unutarnjim prostorom',
+            'image_alt' => 'Zvučna barijera od perforiranih metalnih panela na čeličnoj konstrukciji oko strojarske opreme na krovu',
             'lead' => '',
             'paragraphs' => [],
             'sections' => [
