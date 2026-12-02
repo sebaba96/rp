@@ -1161,7 +1161,7 @@ textarea:focus-visible {
 }
 
 /*
- * Contact people on Kontakt: tall cards in one strip, split by thin dark lines, with the
+ * Contact people on Kontakt: tall cards in one strip, split by thin light lines, with the
  * name and contact details at the top. When the cards do not all fit, the strip scrolls
  * sideways and a progress bar with an arrow appears under it (assets/js/main.js).
  */
@@ -1183,8 +1183,8 @@ textarea:focus-visible {
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     scrollbar-width: none;
-    border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
 }
 
 .team-slider .team-list::-webkit-scrollbar { display: none; }
@@ -1197,11 +1197,12 @@ textarea:focus-visible {
     padding: 1.7rem 1.4rem 1.8rem;
     background: var(--white);
     border-bottom: 0;
-    border-right: 1px solid var(--ink);
+    border-right: 1px solid var(--line);
     scroll-snap-align: start;
 }
 
-.team-slider .team-person:first-child { border-left: 1px solid var(--ink); }
+/* Lines only between the cards: none before the first card or after the last one. */
+.team-slider .team-person:last-child { border-right: 0; }
 
 .team-slider .team-who { margin-bottom: 0.8rem; }
 
