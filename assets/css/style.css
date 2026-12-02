@@ -1404,6 +1404,32 @@ textarea:focus-visible {
     .tab-panel img { height: 18rem; }
 }
 
+/*
+ * Phone layout of the hero, also used on tablets held upright up to 1100 px wide (e.g. an
+ * iPad at 810 px): the model sits in the top part and the headline is pushed to the bottom.
+ * Same screens as PHONE_LAYOUT_QUERY in hero.js.
+ */
+@media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
+    /* Keep the top part clear for the model and fade to white only behind the headline
+       and text below it. */
+    .hero-scrim {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.85) 56%, rgba(255, 255, 255, 0.94) 70%);
+    }
+
+    /* A touch more contrast so the light-grey boiler room reads better on small screens. */
+    #hero-model {
+        filter: contrast(1.15) saturate(1.15);
+    }
+
+    .hero-copy { align-items: flex-end; }
+
+    .hero-scroll {
+        top: auto;
+        width: 100%;
+        height: 42%;
+    }
+}
+
 @media (max-width: 760px) {
     .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
 
@@ -1430,25 +1456,6 @@ textarea:focus-visible {
         text-decoration-color: var(--blue-deep);
         text-decoration-thickness: 2px;
         text-underline-offset: 0.35em;
-    }
-
-    /* The model sits in the top part on phones, so keep that part clear and fade to white
-       only behind the headline and text below it. */
-    .hero-scrim {
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.85) 56%, rgba(255, 255, 255, 0.94) 70%);
-    }
-
-    /* A touch more contrast so the light-grey boiler room reads better on small screens. */
-    #hero-model {
-        filter: contrast(1.15) saturate(1.15);
-    }
-
-    .hero-copy { align-items: flex-end; }
-
-    .hero-scroll {
-        top: auto;
-        width: 100%;
-        height: 42%;
     }
 
     .hero h1 { font-size: 2.5rem; }
