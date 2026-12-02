@@ -4,13 +4,12 @@ declare(strict_types=1);
 
 require __DIR__ . '/includes/bootstrap.php';
 
-// Trial copy of the home page (index.php) for making the model easier on the eye.
-// It shows result-opt-ploca-p3.glb, built from result-opt-ploca-pocetna.glb (no lone grey box at the
-// left edge, grey pipe elbows, same frame box), with a soft contact shadow baked
-// into the slab's vertex colours (darkest right under the equipment, fading outwards) and
-// the see-through pipe insulation made solid light grey matte, so the pipework reads
-// cleanly instead of as doubled outlines. Neutral tone mapping keeps the model's colours
-// (#fec274, #8cb5c1) as they are on the rest of the site, where ACES darkened them.
+// Trial copy of the home page (index.php) for comparing the slab with a raised company logo.
+// It shows result-opt-ploca-logo-izbocen.glb: the home page model with the logo mark (as in
+// the top bar) standing out of the underside of the slab, 3 cm (15% of the 20 cm slab), about
+// 70% of the slab's size. pocetna2 has the same logo engraved instead. The slab is unlit, so
+// the raised faces are drawn in darker greys to show; it is seen when the model is turned by
+// hand to look from below.
 
 $hero = site_config('hero');
 $logos = marquee_logos(get_client_logos());
@@ -28,7 +27,7 @@ render_header(
     <section class="hero" aria-label="Uvod">
         <model-viewer
             id="hero-model"
-            src="STR_kotlovnica_export/result-opt-ploca-p3.glb"
+            src="STR_kotlovnica_export/result-opt-ploca-logo-izbocen.glb"
             data-frame-box="1.302,-0.124,0.97,9.0404,3.622,7.04"
             data-adaptive-quality
             data-pause-offscreen
