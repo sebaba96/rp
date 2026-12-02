@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 require __DIR__ . '/includes/bootstrap.php';
 
-// The hero shows result-opt-ploca-pocetna.glb: the model on a 20 cm grey concrete slab,
-// with darker light parts and the red and blue parts recoloured in the site's accent
-// colours (#fec274, #8cb5c1), without the lone grey box that stood apart at the left edge
-// (the slab ends 40 cm beyond the equipment), and with every 90-degree pipe elbow grey like
-// the pipes. The frame box is centred on the model and is 9.04 m wide, so the model does
-// not load too large.
+// The hero shows result-opt-ploca-p3.glb (first tried on pocetna3): the model on a 20 cm
+// grey concrete slab without the lone grey box at the left edge, with darker light parts,
+// the red and blue parts in the site's accent colours (#fec274, #8cb5c1) and grey pipe
+// elbows. On top of that: a soft contact shadow baked into the slab's vertex colours,
+// solid light grey matte pipe insulation instead of see-through, and the boiler casings
+// stretched down to stand on the slab. Neutral tone mapping keeps the colours as they are
+// on the rest of the site. The frame box is centred on the model and is 9.04 m wide.
 
 $hero = site_config('hero');
 $logos = marquee_logos(get_client_logos());
@@ -27,14 +28,14 @@ render_header(
     <section class="hero" aria-label="Uvod">
         <model-viewer
             id="hero-model"
-            src="STR_kotlovnica_export/result-opt-ploca-pocetna.glb"
+            src="STR_kotlovnica_export/result-opt-ploca-p3.glb"
             data-frame-box="1.302,-0.124,0.97,9.0404,3.622,7.04"
             data-adaptive-quality
             data-pause-offscreen
             alt="Trodimenzionalni prikaz kotlovnice"
             camera-controls
             interaction-prompt="none"
-            tone-mapping="aces"
+            tone-mapping="neutral"
             exposure="1.02"
             shadow-intensity="0"
             environment-image="neutral"
