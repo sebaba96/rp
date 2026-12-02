@@ -79,7 +79,7 @@ return [
             'slug' => 'energetsko-certificiranje',
             'title' => 'Energetsko certificiranje',
             'image' => 'assets/images/services/energetsko-certificiranje.jpg',
-            'image_alt' => 'Pročelje stambene zgrade u termovizijskim bojama koje pokazuju gubitak topline',
+            'image_alt' => 'Energetski certifikati zgrada i izvješća o provedenom energetskom pregledu na stolu',
             'lead' => 'Pružamo stručne usluge energetskog certificiranja i energetskih pregleda zgrada s jednostavnim i složenim tehničkim sustavom, analizu potrošnje energenata, savjetovanja o poboljšanju energetske učinkovitosti zgrada te pripremu i izdavanje zakonski propisane dokumentacije.',
             'paragraphs' => [],
         ],
