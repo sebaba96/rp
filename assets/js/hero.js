@@ -8,9 +8,19 @@ if (ModelViewer) {
     ModelViewer.minimumRenderScale = heroModel?.hasAttribute('data-adaptive-quality') ? 0.75 : 1;
 }
 
+// Screens that get the phone layout of the hero (model above, headline pushed to the
+// bottom): phones, and tablets held upright up to 1100 px wide (e.g. an iPad at 810 px).
+// Keep in step with the matching media queries in style.css. In the notes below, "phones"
+// means this layout.
+const PHONE_LAYOUT_QUERY = '(max-width: 760px), (max-width: 1100px) and (orientation: portrait)';
+
+function phoneLayout() {
+    return window.matchMedia(PHONE_LAYOUT_QUERY).matches;
+}
+
 // How many degrees the camera looks down onto the model (0 = straight on).
 const CAMERA_TILT_DEG = 15;
-// Same, but on phones (screens up to 760 px wide).
+// Same, but in the phone layout (see PHONE_LAYOUT_QUERY).
 const CAMERA_TILT_PHONE_DEG = 30;
 
 // Slow spin of the model on its own axis, and how long it waits after the visitor moves it.
@@ -21,7 +31,7 @@ const SPIN_PAUSE_MS = 10000;
 // 1.69 = 30% and then another 30% on top).
 const PHONE_PORTRAIT_ZOOM = 1.69;
 
-// On wider screens (above 760 px) the camera steps back by this factor after the model
+// Outside the phone layout the camera steps back by this factor after the model
 // fits, so the model shows about 20% smaller (1 / 1.24 = 0.8): first 30% smaller, then
 // 15% larger again.
 const DESKTOP_ZOOM_OUT = 1.24;
@@ -107,7 +117,7 @@ function buildScramble(layer) {
     }
 
     const pick = (list) => list[Math.floor(Math.random() * list.length)];
-    const count = window.innerWidth <= 760 ? 11 : 22;
+    const count = phoneLayout() ? 11 : 22;
     const accentEvery = 7;
 
     for (let i = 0; i < count; i += 1) {
@@ -182,7 +192,7 @@ function softenPhoneTilt(viewer) {
     const adjust = controls.userAdjustOrbit.bind(controls);
     // Checked on every move, so turning the phone or resizing the window still applies.
     controls.userAdjustOrbit = (deltaTheta, deltaPhi, deltaZoom) => {
-        const phone = viewer.clientWidth <= 760;
+        const phone = phoneLayout();
         adjust(
             phone ? deltaTheta * PHONE_TURN_SENSITIVITY : deltaTheta,
             phone ? deltaPhi * PHONE_TILT_SENSITIVITY : deltaPhi,
@@ -233,8 +243,8 @@ function startSpin(viewer) {
         scene.queueRender();
     }
 
-    // Phones (same 760 px breakpoint as the CSS) start a bit further into the turn.
-    if (viewer.clientWidth <= 760) {
+    // The phone layout starts a bit further into the turn.
+    if (phoneLayout()) {
         angle = -PHONE_START_TURN_DEG;
         turnTo(angle);
     }
@@ -307,9 +317,9 @@ function frameModel(viewer) {
     const fovDeg = Math.min(32, viewer.getFieldOfView?.() || 30);
     const tanHalfFov = Math.tan((fovDeg * Math.PI) / 360);
 
-    // Phones (same breakpoint as the CSS) stack the headline at the bottom of the hero,
+    // The phone layout (see PHONE_LAYOUT_QUERY) stacks the headline at the bottom of the hero,
     // so there the model is centred in the empty space above the text.
-    const phone = viewer.clientWidth <= 760;
+    const phone = phoneLayout();
     const screenArea = phone
         ? { left: -0.92, right: 0.92, bottom: 0.12, top: 0.9 }
         : { left: -0.94, right: 0.94, bottom: -0.9, top: 0.9 };
