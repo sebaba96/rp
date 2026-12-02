@@ -99,7 +99,7 @@ return [
             // nadzor.jpg stays in the folder: the "70 godina" badge on the home page uses it.
             'image' => 'assets/images/services/nadzor-instalacija.jpg',
             'image_alt' => 'Strojarnica s izoliranim cijevima, razdjelnicima, zapornim ventilima i crpkom',
-            'lead' => 'Nudimo profesionalne usluge stručnog nadzora nad izvođenjem strojarskih instalacija,s naglaskom na usklađenost izvedenih radova s glavnim i izvedbenim projektima i trenutno važećim tehničkim propisima. Kroz sustavan nadzor osiguravamo kvalitetu, funkcionalnost i pouzdanost sustava, uz pravovremeno otkrivanje i otklanjanje mogućih nepravilnosti tijekom izvođenja radova. Specijalizirani smo za planiranje, praćenje i kontrolu radova kako bismo osigurali vrhunsku kvalitetu, sigurnost i energetsku učinkovitost svakog projekta.',
+            'lead' => 'Nudimo profesionalne usluge stručnog nadzora nad izvođenjem strojarskih instalacija, s naglaskom na usklađenost izvedenih radova s glavnim i izvedbenim projektima i trenutno važećim tehničkim propisima. Kroz sustavan nadzor osiguravamo kvalitetu, funkcionalnost i pouzdanost sustava, uz pravovremeno otkrivanje i otklanjanje mogućih nepravilnosti tijekom izvođenja radova. Specijalizirani smo za planiranje, praćenje i kontrolu radova kako bismo osigurali vrhunsku kvalitetu, sigurnost i energetsku učinkovitost svakog projekta.',
             'paragraphs' => [],
         ],
         [
