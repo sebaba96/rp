@@ -4,45 +4,6 @@ initServiceTabs();
 initContactEmail();
 initScrollFocus();
 shuffleClientLogos();
-initTeamSlider();
-
-/**
- * Contact people shown as a strip that scrolls sideways (kontakt.php): while the cards do
- * not all fit, a progress bar shows where the strip is and the arrow moves it on by one
- * card, back to the start after the last one.
- */
-function initTeamSlider() {
-    const section = document.querySelector('.team-slider');
-    const list = section?.querySelector('.team-list');
-    const nav = section?.querySelector('.team-nav');
-    const bar = section?.querySelector('.team-progress-bar');
-    const next = section?.querySelector('.team-next');
-
-    if (!list || !nav || !bar || !next) {
-        return;
-    }
-
-    const update = () => {
-        const overflow = list.scrollWidth - list.clientWidth;
-        nav.hidden = overflow <= 1;
-        if (nav.hidden) {
-            return;
-        }
-        const visible = list.clientWidth / list.scrollWidth;
-        bar.style.width = `${visible * 100}%`;
-        bar.style.left = `${(list.scrollLeft / overflow) * (1 - visible) * 100}%`;
-    };
-
-    next.addEventListener('click', () => {
-        const atEnd = list.scrollLeft >= list.scrollWidth - list.clientWidth - 2;
-        const card = list.querySelector('.team-person');
-        list.scrollTo({ left: atEnd ? 0 : list.scrollLeft + (card ? card.offsetWidth : list.clientWidth) });
-    });
-
-    list.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-}
 
 /**
  * Puts the client logos in a new random order and direction on every page load.

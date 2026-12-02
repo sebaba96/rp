@@ -563,15 +563,11 @@ function render_nav(): void
 }
 
 /**
- * Prints the contact people from the config. The same markup serves every layout:
- * - 'rows': a list of rows (style.css), restyled as cards on kontakt2 (kontakt2.css);
- * - 'slider': tall cards in a strip that scrolls sideways (style.css, kontakt3), with a
- *   progress bar and an arrow;
- * - 'grid': cards in rows of three (style.css, Kontakt), with a sixth card for the office
- *   (its phone, fax and e-mail), so the five people and the office make two full rows.
- * The e-mail may break after "@" when space is narrow.
+ * Prints the contact people from the config on Kontakt: cards in rows of three, with a
+ * sixth card for the office (its phone, fax and e-mail), so the five people and the office
+ * make two full rows. The e-mail may break after "@" when space is narrow.
  */
-function render_contact_people(string $layout = 'rows'): void
+function render_contact_people(): void
 {
     $people = (array) site_config('team');
 
@@ -579,11 +575,9 @@ function render_contact_people(string $layout = 'rows'): void
         return;
     }
 
-    $slider = $layout === 'slider';
-    $grid = $layout === 'grid';
     [$officeUser, $officeDomain] = array_pad(explode('@', (string) site_config('email'), 2), 2, '');
     ?>
-    <section class="team<?= $slider ? ' team-slider' : '' ?><?= $grid ? ' team-grid' : '' ?>" aria-labelledby="kontakt-osobe">
+    <section class="team team-grid" aria-labelledby="kontakt-osobe">
         <h2 id="kontakt-osobe" class="team-title">Kontakt osobe</h2>
         <ul class="team-list" id="kontakt-osobe-popis">
             <?php foreach ($people as $person): ?>
@@ -597,25 +591,15 @@ function render_contact_people(string $layout = 'rows'): void
                     <a class="team-mail" href="mailto:<?= e((string) $person['email']) ?>"><?= e($user) ?>@<wbr><?= e($domain) ?></a>
                 </li>
             <?php endforeach; ?>
-            <?php if ($grid): ?>
-                <li class="team-person team-office">
-                    <p class="team-who">
-                        <span class="team-name">Ured</span>
-                    </p>
-                    <a class="team-phone" href="tel:<?= e((string) site_config('phone_href')) ?>"><?= e((string) site_config('phone')) ?></a>
-                    <span class="team-fax">Faks <?= e((string) site_config('fax')) ?></span>
-                    <a class="team-mail" href="mailto:<?= e((string) site_config('email')) ?>"><?= e($officeUser) ?>@<wbr><?= e($officeDomain) ?></a>
-                </li>
-            <?php endif; ?>
+            <li class="team-person team-office">
+                <p class="team-who">
+                    <span class="team-name">Ured</span>
+                </p>
+                <a class="team-phone" href="tel:<?= e((string) site_config('phone_href')) ?>"><?= e((string) site_config('phone')) ?></a>
+                <span class="team-fax">Faks <?= e((string) site_config('fax')) ?></span>
+                <a class="team-mail" href="mailto:<?= e((string) site_config('email')) ?>"><?= e($officeUser) ?>@<wbr><?= e($officeDomain) ?></a>
+            </li>
         </ul>
-        <?php if ($slider): ?>
-            <div class="team-nav" hidden>
-                <span class="team-progress" aria-hidden="true"><span class="team-progress-bar"></span></span>
-                <button class="team-next" type="button" aria-controls="kontakt-osobe-popis" aria-label="Sljedeće kontakt osobe">
-                    <svg viewBox="0 0 44 24" width="44" height="24" aria-hidden="true" focusable="false"><path d="M1 12h41M31 1l11 11-11 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                </button>
-            </div>
-        <?php endif; ?>
     </section>
     <?php
 }
