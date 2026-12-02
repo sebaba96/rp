@@ -841,8 +841,10 @@ textarea:focus-visible {
     font-size: clamp(1.8rem, 3vw, 2.6rem);
 }
 
+/* Sub-headings inside a service text use the body font (Exo 2), like the text under them. */
 .tab-copy h3 {
     margin: 1.15rem 0 0.35rem;
+    font-family: var(--sans);
     font-size: 1.05rem;
     letter-spacing: 0.04em;
 }
