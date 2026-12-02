@@ -46,7 +46,7 @@ return [
             'slug' => 'strojarski-projekt',
             'title' => 'Strojarski projekt',
             'image' => 'assets/images/services/strojarski-projekt.jpg',
-            'image_alt' => 'Kotlovnica s bojlerima, bakrenim cijevima, crpkama i razvodnim ormarom',
+            'image_alt' => 'Ispisane sheme strojarskih instalacija podnog grijanja na stolu, uz trobridno ravnalo, kemijsku olovku i olovku',
             'lead' => 'Pružamo cjelovite usluge projektiranja i stručnog nadzora u području instalacija grijanja, hlađenja, ventilacije i klimatizacije, osiguravajući pouzdana, učinkovita i kvalitetno projektirana rješenja za svaki objekt.',
             'paragraphs' => [
                 'Bavimo se projektiranjem strojarskih instalacija, s naglaskom na izradu glavnih i izvedbenih projekata usklađenih s važećim tehničkim propisima, standardima i normama struke.',
