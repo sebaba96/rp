@@ -347,10 +347,11 @@ function initContactEmail() {
         const value = input.value.trim();
         let message = '';
 
+        // The messages come from the page, in its language (data-required, data-invalid).
         if (value === '') {
-            message = 'Upišite adresu e-pošte.';
+            message = error.dataset.required || '';
         } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
-            message = 'Upišite ispravnu adresu e-pošte.';
+            message = error.dataset.invalid || '';
         }
 
         error.textContent = message;

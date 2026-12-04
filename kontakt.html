@@ -8,7 +8,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
         <link rel="preload" href="assets/fonts/Exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/fonts.css?v=1796154970">
-    <link rel="stylesheet" href="assets/css/style.css?v=1796418392">
+    <link rel="stylesheet" href="assets/css/style.css?v=1796419349">
         </head>
 <body class="page-contact">
 <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
@@ -39,6 +39,14 @@
                 href="kontakt.html"
                 aria-current="page"            >Kontakt</a>
             </nav>
+    <a
+        class="nav-lang"
+        href="kontakt-en.html"
+        hreflang="en"
+        lang="en"
+        aria-label="English version"
+        title="English version"
+    >EN</a>
 </header>
         <main id="sadrzaj" class="page-main">
     <header class="page-intro">
@@ -62,17 +70,17 @@
                 <label for="usluga">Područje upita (nije obavezno)</label>
                 <select id="usluga" name="usluga">
                     <option value="">Područje upita (nije obavezno)</option>
-                                            <option value="Strojarski projekt">Strojarski projekt</option>
-                                            <option value="Fizika zgrade">Fizika zgrade</option>
-                                            <option value="Energetski certifikat">Energetski certifikat</option>
-                                            <option value="Blower door ispitivanje">Blower door ispitivanje</option>
-                                            <option value="Nadzor">Nadzor</option>
-                                            <option value="Projekt dimnjaka">Projekt dimnjaka</option>
+                                            <option value="strojarski-projekt">Strojarski projekt</option>
+                                            <option value="fizika-zgrade">Fizika zgrade</option>
+                                            <option value="energetski-certifikat">Energetski certifikat</option>
+                                            <option value="blower-door">Blower door ispitivanje</option>
+                                            <option value="nadzor">Nadzor</option>
+                                            <option value="projekt-dimnjaka">Projekt dimnjaka</option>
                                     </select>
 
                 <label for="email">E-pošta</label>
                 <input id="email" name="email" type="email" required maxlength="254" value="" autocomplete="email" inputmode="email" aria-describedby="email-error" placeholder="E-pošta">
-                <p id="email-error" class="field-error" hidden></p>
+                <p id="email-error" class="field-error" data-required="Upišite adresu e-pošte." data-invalid="Upišite ispravnu adresu e-pošte." hidden></p>
 
                 <label for="telefon">Broj telefona</label>
                 <input id="telefon" name="telefon" type="tel" required maxlength="30" value="" autocomplete="tel" placeholder="Broj telefona">
@@ -206,7 +214,7 @@
         <a class="footer-policy" href="izjava-o-privatnosti.html">Izjava o privatnosti</a>
     </div>
 </footer>
-<script src="assets/js/main.js?v=1796202466"></script>
+<script src="assets/js/main.js?v=1796419186"></script>
 </body>
 </html>
     

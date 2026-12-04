@@ -82,7 +82,7 @@ function initHero(viewer) {
         startSpin(viewer);
         loaderBox?.classList.add('is-done');
         if (loaderLabel) {
-            loaderLabel.textContent = '3D model kotlovnice je učitan.';
+            loaderLabel.textContent = loaderLabel.dataset.loaded || '';
         }
         revealScramble(scramble);
     });
@@ -101,7 +101,7 @@ function initHero(viewer) {
     viewer.addEventListener('error', () => {
         loaderBox?.classList.add('is-error');
         if (loaderLabel) {
-            loaderLabel.textContent = 'Model kotlovnice nije moguće prikazati.';
+            loaderLabel.textContent = loaderLabel.dataset.failed || '';
         }
         revealScramble(scramble);
     });
