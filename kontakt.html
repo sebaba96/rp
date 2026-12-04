@@ -8,7 +8,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
         <link rel="preload" href="assets/fonts/Exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/fonts.css?v=1796154970">
-    <link rel="stylesheet" href="assets/css/style.css?v=1796417930">
+    <link rel="stylesheet" href="assets/css/style.css?v=1796418392">
         </head>
 <body class="page-contact">
 <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
@@ -52,12 +52,12 @@
             
             <form id="kontakt-obrazac" class="contact-form" method="post" action="kontakt.html" novalidate>
                 <div class="hp" aria-hidden="true">
-                    <label for="website">Web stranica</label>
-                    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                    <label for="web_stranica">Web stranica</label>
+                    <input id="web_stranica" name="web_stranica" type="text" tabindex="-1" autocomplete="off">
                 </div>
 
                 <label for="ime">Ime i prezime / Tvrtka</label>
-                <input id="ime" name="ime" type="text" required maxlength="120" value="" autocomplete="name" placeholder="Ime i prezime / Tvrtka">
+                <input id="ime" name="ime" type="text" required minlength="2" maxlength="80" value="" autocomplete="name" placeholder="Ime i prezime / Tvrtka">
 
                 <label for="usluga">Područje upita (nije obavezno)</label>
                 <select id="usluga" name="usluga">
@@ -71,11 +71,11 @@
                                     </select>
 
                 <label for="email">E-pošta</label>
-                <input id="email" name="email" type="email" required maxlength="160" value="" autocomplete="email" inputmode="email" aria-describedby="email-error" placeholder="E-pošta">
+                <input id="email" name="email" type="email" required maxlength="254" value="" autocomplete="email" inputmode="email" aria-describedby="email-error" placeholder="E-pošta">
                 <p id="email-error" class="field-error" hidden></p>
 
-                <label for="telefon">Broj telefona (nije obavezno)</label>
-                <input id="telefon" name="telefon" type="tel" maxlength="40" value="" autocomplete="tel" placeholder="Broj telefona (nije obavezno)">
+                <label for="telefon">Broj telefona</label>
+                <input id="telefon" name="telefon" type="tel" required maxlength="30" value="" autocomplete="tel" placeholder="Broj telefona">
 
                 <label for="poruka">Vaš upit</label>
                 <textarea id="poruka" name="poruka" required rows="8" maxlength="4000" placeholder="Vaš upit"></textarea>
