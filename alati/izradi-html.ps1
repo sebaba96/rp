@@ -36,20 +36,30 @@ $server = Start-Process -FilePath $php -ArgumentList '-S', "localhost:$Port", 'r
 try {
     Start-Sleep -Seconds 1
 
-    foreach ($ime in $stranice) {
-        $url = "http://localhost:$Port/$ime.php"
-        $odgovor = Invoke-WebRequest -UseBasicParsing $url
-        # Citaj sirove bajtove kao UTF-8, da se hrvatski znakovi ne pokvare.
-        $html = [System.Text.Encoding]::UTF8.GetString($odgovor.RawContentStream.ToArray())
+    # Svaka stranica dvaput: hrvatski (nesto.html) i engleski (nesto-en.html).
+    foreach ($jezik in @('', 'en')) {
+        foreach ($ime in $stranice) {
+            $url = "http://localhost:$Port/$ime.php"
+            $datoteka = "$ime.html"
+            if ($jezik -ne '') {
+                $url = "$url" + "?lang=$jezik"
+                $datoteka = "$ime-$jezik.html"
+            }
+            $odgovor = Invoke-WebRequest -UseBasicParsing $url
+            # Citaj sirove bajtove kao UTF-8, da se hrvatski znakovi ne pokvare.
+            $html = [System.Text.Encoding]::UTF8.GetString($odgovor.RawContentStream.ToArray())
 
-        # Linkovi izmedu stranica: nesto.php -> nesto.html (i sa #sidrom).
-        $html = [regex]::Replace($html, '((?:href|action)=")([a-z0-9-]+)\.php', '$1$2.html')
-        # Sigurnosni token obrasca ima smisla samo uz PHP.
-        $html = [regex]::Replace($html, '\s*<input type="hidden" name="csrf"[^>]*>', '')
+            # Linkovi izmedu stranica: nesto.php?lang=en -> nesto-en.html,
+            # nesto.php -> nesto.html (i sa #sidrom).
+            $html = [regex]::Replace($html, '((?:href|action)=")([a-z0-9-]+)\.php\?lang=([a-z]+)', '$1$2-$3.html')
+            $html = [regex]::Replace($html, '((?:href|action)=")([a-z0-9-]+)\.php', '$1$2.html')
+            # Sigurnosni token obrasca ima smisla samo uz PHP.
+            $html = [regex]::Replace($html, '\s*<input type="hidden" name="csrf"[^>]*>', '')
 
-        $put = Join-Path $Izlaz "$ime.html"
-        [System.IO.File]::WriteAllText($put, $html, (New-Object System.Text.UTF8Encoding $false))
-        Write-Host "Izradeno: $ime.html"
+            $put = Join-Path $Izlaz $datoteka
+            [System.IO.File]::WriteAllText($put, $html, (New-Object System.Text.UTF8Encoding $false))
+            Write-Host "Izradeno: $datoteka"
+        }
     }
 }
 finally {

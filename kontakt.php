@@ -23,30 +23,36 @@ $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox='
     . rawurlencode($mapLat . ',' . $mapLon);
 $mapLink = 'https://www.google.com/maps/search/?api=1&query='
     . rawurlencode('Ulica Moše Albaharija 10a, 51000 Rijeka');
+$company = company_vars();
 
 render_header(
-    'Kontakt',
-    'RIJEKAPROJEKT - ENERGETIKA d.o.o., Moše Albaharija 10a, 51000 Rijeka. Telefon 051 344 262.',
+    (string) t('contact.title'),
+    (string) t('contact.description', [
+        '{legal_name}' => $company['legal_name'],
+        '{address}' => $company['address'],
+        '{city}' => $company['city'],
+        '{phone}' => $company['phone'],
+    ]),
     'contact'
 );
 ?>
 <main id="sadrzaj" class="page-main">
     <header class="page-intro">
-        <p class="eyebrow">Kontakt</p>
-        <h1>Za sve upite i dodatne informacije ispunite obrazac u nastavku</h1>
+        <p class="eyebrow"><?= e(t('contact.eyebrow')) ?></p>
+        <h1><?= e(t('contact.heading')) ?></h1>
     </header>
 
     <div class="contact-layout">
         <div class="contact-form-wrap">
             <?php if ($status === 'sent'): ?>
-                <p class="form-success" role="status">Poruka je poslana. Javit ćemo se u radnom vremenu.</p>
+                <p class="form-success" role="status"><?= e(t('contact.sent')) ?></p>
             <?php elseif ($status === 'call'): ?>
-                <p class="form-errors" role="alert">Poruku trenutačno nije moguće poslati e-poštom. Nazovite nas na <a href="tel:<?= e((string) site_config('phone_href')) ?>"><?= e((string) site_config('phone')) ?></a> ili pišite na <a href="mailto:<?= e((string) site_config('email')) ?>"><?= e((string) site_config('email')) ?></a>.</p>
+                <p class="form-errors" role="alert"><?= t_html('contact.call', ['phone_link' => $company['phone_link'], 'email_link' => $company['email_link']]) ?></p>
             <?php endif; ?>
 
             <?php if ($errors !== []): ?>
                 <div class="form-errors" role="alert">
-                    <p>Provjerite obrazac.</p>
+                    <p><?= e(t('contact.check_form')) ?></p>
                     <ul>
                         <?php foreach ($errors as $error): ?>
                             <li><?= e($error) ?></li>
@@ -55,61 +61,61 @@ render_header(
                 </div>
             <?php endif; ?>
 
-            <form id="kontakt-obrazac" class="contact-form" method="post" action="kontakt.php" novalidate>
+            <form id="kontakt-obrazac" class="contact-form" method="post" action="<?= e(url('kontakt.php')) ?>" novalidate>
                 <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
                 <div class="hp" aria-hidden="true">
-                    <label for="web_stranica">Web stranica</label>
+                    <label for="web_stranica"><?= e(t('contact.honeypot')) ?></label>
                     <input id="web_stranica" name="web_stranica" type="text" tabindex="-1" autocomplete="off">
                 </div>
 
-                <label for="ime">Ime i prezime / Tvrtka</label>
-                <input id="ime" name="ime" type="text" required minlength="2" maxlength="80" value="<?= old('ime') ?>" autocomplete="name" placeholder="Ime i prezime / Tvrtka"<?= $invalid('ime') ?>>
+                <label for="ime"><?= e(t('contact.name')) ?></label>
+                <input id="ime" name="ime" type="text" required minlength="2" maxlength="80" value="<?= old('ime') ?>" autocomplete="name" placeholder="<?= e(t('contact.name')) ?>"<?= $invalid('ime') ?>>
 
-                <label for="usluga">Područje upita (nije obavezno)</label>
+                <label for="usluga"><?= e(t('contact.topic')) ?></label>
                 <select id="usluga" name="usluga">
-                    <option value="">Područje upita (nije obavezno)</option>
-                    <?php foreach (contact_topics() as $topic): ?>
-                        <option value="<?= e($topic) ?>"<?= old('usluga') === e($topic) ? ' selected' : '' ?>><?= e($topic) ?></option>
+                    <option value=""><?= e(t('contact.topic')) ?></option>
+                    <?php foreach (contact_topics() as $topicKey => $topic): ?>
+                        <option value="<?= e((string) $topicKey) ?>"<?= old('usluga') === e((string) $topicKey) ? ' selected' : '' ?>><?= e((string) $topic) ?></option>
                     <?php endforeach; ?>
                 </select>
 
-                <label for="email">E-pošta</label>
-                <input id="email" name="email" type="email" required maxlength="254" value="<?= old('email') ?>" autocomplete="email" inputmode="email" aria-describedby="email-error" placeholder="E-pošta"<?= $invalid('email') ?>>
-                <p id="email-error" class="field-error" hidden></p>
+                <label for="email"><?= e(t('contact.email')) ?></label>
+                <input id="email" name="email" type="email" required maxlength="254" value="<?= old('email') ?>" autocomplete="email" inputmode="email" aria-describedby="email-error" placeholder="<?= e(t('contact.email')) ?>"<?= $invalid('email') ?>>
+                <p id="email-error" class="field-error" data-required="<?= e(t('contact.email_required')) ?>" data-invalid="<?= e(t('contact.email_invalid')) ?>" hidden></p>
 
-                <label for="telefon">Broj telefona</label>
-                <input id="telefon" name="telefon" type="tel" required maxlength="30" value="<?= old('telefon') ?>" autocomplete="tel" placeholder="Broj telefona"<?= $invalid('telefon') ?>>
+                <label for="telefon"><?= e(t('contact.phone')) ?></label>
+                <input id="telefon" name="telefon" type="tel" required maxlength="30" value="<?= old('telefon') ?>" autocomplete="tel" placeholder="<?= e(t('contact.phone')) ?>"<?= $invalid('telefon') ?>>
 
-                <label for="poruka">Vaš upit</label>
-                <textarea id="poruka" name="poruka" required rows="8" maxlength="4000" placeholder="Vaš upit"<?= $invalid('poruka') ?>><?= old('poruka') ?></textarea>
+                <label for="poruka"><?= e(t('contact.message')) ?></label>
+                <textarea id="poruka" name="poruka" required rows="8" maxlength="4000" placeholder="<?= e(t('contact.message')) ?>"<?= $invalid('poruka') ?>><?= old('poruka') ?></textarea>
 
-                <p class="form-privacy">Podatke iz obrasca koristimo samo za odgovor na vaš upit. Više o tome pročitajte u <a href="izjava-o-privatnosti.php">Izjavi o privatnosti</a>.</p>
+                <p class="form-privacy"><?= t_html('contact.privacy_note', ['privacy_url' => url('izjava-o-privatnosti.php')]) ?></p>
 
-                <button class="button" type="submit">Pošaljite poruku</button>
+                <button class="button" type="submit"><?= e(t('contact.submit')) ?></button>
             </form>
         </div>
 
         <aside class="contact-aside">
             <p class="contact-name"><?= e((string) site_config('legal_name')) ?></p>
-            <p class="contact-note"><?= e((string) site_config('legal_note')) ?></p>
+            <p class="contact-note"><?= e(t('site.legal_note')) ?></p>
             <address>
                 <?= e((string) site_config('address')) ?><br>
                 <?= e((string) site_config('city')) ?>
             </address>
             <!-- The office phone, fax and e-mail are in the "Ured" card under Kontakt osobe. -->
             <ul class="contact-lines">
-                <li><?= e((string) site_config('hours')) ?></li>
+                <li><?= e(t('site.hours')) ?></li>
             </ul>
         </aside>
     </div>
 
     <?php render_contact_people(); ?>
 
-    <section class="contact-map" aria-label="Karta">
+    <section class="contact-map" aria-label="<?= e(t('contact.map_label')) ?>">
         <div class="office-map-frame">
             <iframe
                 class="office-map"
-                title="Karta ureda, Moše Albaharija 10a, Rijeka"
+                title="<?= e(t('contact.map_title', ['{address}' => $company['address']])) ?>"
                 src="<?= e($mapEmbed) ?>"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
@@ -122,7 +128,7 @@ render_header(
         <div class="map-card">
             <p class="map-card-name"><?= e((string) site_config('legal_name')) ?></p>
             <p><?= e((string) site_config('address')) ?>, <?= e((string) site_config('city')) ?></p>
-            <a class="button map-card-link" href="<?= e($mapLink) ?>" target="_blank" rel="noopener noreferrer">Otvorite u Google kartama</a>
+            <a class="button map-card-link" href="<?= e($mapLink) ?>" target="_blank" rel="noopener noreferrer"><?= e(t('contact.map_open')) ?></a>
         </div>
     </section>
 </main>

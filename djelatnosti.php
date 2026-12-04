@@ -7,19 +7,19 @@ require __DIR__ . '/includes/bootstrap.php';
 $services = get_services();
 
 render_header(
-    'Djelatnosti',
-    'Strojarski projekt, fizika zgrade, energetsko certificiranje, blower door ispitivanje, nadzor i dimnjaci.',
+    (string) t('services_page.title'),
+    (string) t('services_page.description'),
     'services'
 );
 ?>
 <main id="sadrzaj" class="page-main">
     <header class="page-intro">
-        <p class="eyebrow">Djelatnosti</p>
-        <h1>Šest djelatnosti, od idejnog rješenja do mjerenja na završenoj zgradi</h1>
+        <p class="eyebrow"><?= e(t('services_page.eyebrow')) ?></p>
+        <h1><?= e(t('services_page.heading')) ?></h1>
     </header>
 
     <div class="service-tabs" data-tabs>
-        <div class="tablist" role="tablist" aria-label="Djelatnosti">
+        <div class="tablist" role="tablist" aria-label="<?= e(t('services_page.tabs_label')) ?>">
             <?php foreach ($services as $service): ?>
                 <?php $slug = slug_id((string) $service['slug']); ?>
                 <button
@@ -60,7 +60,7 @@ render_header(
                             <p><?= e((string) $paragraph) ?></p>
                         <?php endforeach; ?>
                     <?php endif; ?>
-                    <a class="button" href="kontakt.php">Pošaljite upit</a>
+                    <a class="button" href="<?= e(url('kontakt.php')) ?>"><?= e(t('services_page.enquiry')) ?></a>
                 </div>
             </section>
         <?php endforeach; ?>

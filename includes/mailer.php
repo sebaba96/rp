@@ -41,6 +41,7 @@ function send_contact_message(string $name, string $email, string $phone, string
         . "E-pošta: {$email}\n"
         . "Telefon: {$phone}\n"
         . 'Područje upita: ' . ($topic !== '' ? $topic : '—') . "\n"
+        . 'Jezik stranice: ' . (current_lang() === 'en' ? 'engleski' : 'hrvatski') . "\n"
         . 'Poslano: ' . date('d.m.Y. H:i') . "\n\n"
         . $message . "\n";
 

@@ -1,0 +1,451 @@
+{
+    "hr": {
+        "site": {
+            "skip": "Preskoči na sadržaj",
+            "menu": "Izbornik",
+            "main_menu": "Glavni izbornik",
+            "lang_switch": "EN",
+            "lang_switch_label": "English version",
+            "lang_switch_code": "en",
+            "legal_note": "za projektiranje, nadzor i izvođenje",
+            "hours": "Radnim danom 8–16 h"
+        },
+        "nav": {
+            "home": "Početna",
+            "about": "O nama",
+            "services": "Djelatnosti",
+            "contact": "Kontakt"
+        },
+        "footer": {
+            "send": "Pošaljite poruku",
+            "privacy": "Izjava o privatnosti"
+        },
+        "home": {
+            "title": "Početna",
+            "hero_label": "Uvod",
+            "hero_title_lead": "Tradicija i",
+            "hero_title_mark": "Inovacija",
+            "hero_text": "S tradicijom duljom od 70 godina, specijalizirani smo za strojarske projekte, projektiranje toplinske zaštite zgrada, zaštite od buke i prostorne akustike, energetske certifikate, blower door ispitivanja i nadzor nad izvođenjem strojarskih instalacija. Naša tradicija i iskustvo garantiraju kvalitetu, uštedu energije i zaštitu okoliša.",
+            "model_alt": "Trodimenzionalni prikaz kotlovnice",
+            "model_loading": "Učitavanje 3D modela kotlovnice",
+            "model_loaded": "3D model kotlovnice je učitan.",
+            "model_failed": "Model kotlovnice nije moguće prikazati.",
+            "facts_label": "U brojkama",
+            "facts": ["Stručnjaka", "Projekata", "Klijenata", "Energetskih certifikata"],
+            "work_eyebrow": "Djelatnosti",
+            "work_title": "Osnovna područja rada",
+            "work_link": "Otvorite djelatnosti",
+            "years_title": "70 godina uspješnog rada i tradicije",
+            "years_label": "godina",
+            "years_line1": "uspješnog rada",
+            "years_line2": "i tradicije",
+            "clients_title": "Klijenti i suradnici"
+        },
+        "services": {
+            "strojarski-projekt": {
+                "title": "Strojarski projekt",
+                "image_alt": "Ispisane sheme strojarskih instalacija podnog grijanja na stolu, uz trobridno ravnalo, kemijsku olovku i olovku",
+                "lead": "Pružamo cjelovite usluge projektiranja i stručnog nadzora u području instalacija grijanja, hlađenja, ventilacije i klimatizacije, osiguravajući pouzdana, učinkovita i kvalitetno projektirana rješenja za svaki objekt.",
+                "paragraphs": [
+                    "Bavimo se projektiranjem strojarskih instalacija, s naglaskom na izradu glavnih i izvedbenih projekata usklađenih s važećim tehničkim propisima, standardima i normama struke.",
+                    "Naši projekti osiguravaju optimalnu funkcionalnost, energetsku učinkovitost i pouzdanost sustava, uz precizno planiranje i tehničku kvalitetu svakog rješenja."
+                ]
+            },
+            "fizika-zgrade": {
+                "title": "Fizika zgrade",
+                "image_alt": "Zvučna barijera od perforiranih metalnih panela na čeličnoj konstrukciji oko strojarske opreme na krovu",
+                "sections": [
+                    {
+                        "title": "Projektiranje toplinske zaštite",
+                        "text": "Projektiramo toplinsku zaštitu zgrada kako bi se smanjili gubici energije, troškovi grijanja i hlađenja te osigurala stabilna unutarnja temperatura tijekom cijele godine."
+                    },
+                    {
+                        "title": "Projektiranje zaštite od buke i prostorne akustike",
+                        "text": "Projektiramo rješenja koja smanjuju prodor buke izvana i između prostorija, čime se povećava privatnost i osigurava mirniji i ugodniji boravak. Prostornom akustikom osiguravamo dobru razumljivost govora i ugodan zvuk u prostorijama."
+                    },
+                    {
+                        "title": "Kombinirano projektiranje toplinske zaštite, zaštite od buke i prostorne akustike",
+                        "text": "Kombiniranim pristupom toplinskoj zaštiti, zaštiti od buke i prostornoj akustici osiguravamo energetsku učinkovitost, akustičku udobnost i usklađenost sa zakonskim propisima."
+                    }
+                ]
+            },
+            "energetsko-certificiranje": {
+                "title": "Energetsko certificiranje",
+                "image_alt": "Energetski certifikati zgrada, tlocrt i presjeci kuće te elaborat s proračunom toplinskih gubitaka na stolu, uz rokovnik, ravnalo i olovku",
+                "lead": "Pružamo stručne usluge energetskog certificiranja i energetskih pregleda zgrada s jednostavnim i složenim tehničkim sustavom, analizu potrošnje energenata, savjetovanja o poboljšanju energetske učinkovitosti zgrada te pripremu i izdavanje zakonski propisane dokumentacije."
+            },
+            "blower-door-ispitivanje": {
+                "title": "Blower door ispitivanje",
+                "image_alt": "Ventilator za ispitivanje zrakopropusnosti ugrađen u vrata kuće",
+                "lead": "Blower door test je precizna dijagnostička metoda kojom mjerimo zrakopropusnost zgrada. Omogućuje otkrivanje svih mjesta kroz koja zrak može neplanirano ulaziti ili izlaziti iz prostora — spojeva zidova, vrata i prozora, prodora instalacija i pukotina.",
+                "paragraphs": [
+                    "Ispitivanjem se provjerava kvaliteta brtvljenja zgrade, a zadovoljavanjem propisanih standarda utječe se na povećanje energetske učinkovitosti, smanjenje troškova grijanja i hlađenja te poboljšanje udobnosti unutarnjeg prostora."
+                ]
+            },
+            "nadzor": {
+                "title": "Nadzor",
+                "image_alt": "Strojarnica s izoliranim cijevima, razdjelnicima, zapornim ventilima i crpkom",
+                "lead": "Nudimo profesionalne usluge stručnog nadzora nad izvođenjem strojarskih instalacija, s naglaskom na usklađenost izvedenih radova s glavnim i izvedbenim projektima i trenutno važećim tehničkim propisima. Kroz sustavan nadzor osiguravamo kvalitetu, funkcionalnost i pouzdanost sustava, uz pravovremeno otkrivanje i otklanjanje mogućih nepravilnosti tijekom izvođenja radova. Specijalizirani smo za planiranje, praćenje i kontrolu radova kako bismo osigurali vrhunsku kvalitetu, sigurnost i energetsku učinkovitost svakog projekta."
+            },
+            "dimnjaci": {
+                "title": "Dimnjaci",
+                "image_alt": "Pogled odozdo na nehrđajuće dimnjake i ventilacijski kanal uz zid zgrade, pored penjalica sa zaštitnom košarom",
+                "lead": "Izračun uzgona dimnjaka omogućuje pravilno dimenzioniranje i planiranje dimnjaka kako bi se osigurao učinkovit izlaz dimnih plinova, čime se jamči optimalan rad i sprječava povrat dima u prostorije. Osim projektiranja novih, važna je i provjera postojećih dimnjaka radi sigurnosti, ispravnog rada sustava grijanja i zaštite zdravlja korisnika."
+            }
+        },
+        "about": {
+            "title": "O nama",
+            "description": "Ured za strojarske projekte, fiziku zgrade i energetsko certificiranje u Rijeci, s tradicijom duljom od 70 godina.",
+            "eyebrow": "O nama",
+            "heading": "Inženjerski ured za projektiranje strojarskih instalacija, fiziku zgrade i energetsku učinkovitost",
+            "intro": "S dugogodišnjim iskustvom, RIJEKAPROJEKT - ENERGETIKA d.o.o. razvila se u pouzdanog partnera u području strojarstva, energetske učinkovitosti i kontrole kvalitete objekata.",
+            "list_intro": "Naše ključne djelatnosti obuhvaćaju:",
+            "list": [
+                "izradu strojarskih projekata,",
+                "projektiranje toplinske zaštite zgrada, zaštite od buke i prostorne akustike,",
+                "stručni nadzor izvođenja strojarskih instalacija,",
+                "izradu energetskih certifikata,",
+                "blower door – ispitivanje zrakopropusnosti,",
+                "projektiranje dimovodnih instalacija."
+            ],
+            "outro": "Kombiniramo znanje, iskustvo i suvremene tehnologije kako bismo našim klijentima pružili učinkovita, održiva i usklađena rješenja prema važećim tehničkim i zakonskim standardima. Naš cilj je visoka kvaliteta izvedbe, energetska učinkovitost i dugotrajna vrijednost svakog projekta.",
+            "timeline": [
+                {"year": "1947.", "title": "Centralni biro za projektiranje", "text": "Osnovan je Centralni biro za projektiranje (CBP). Prvi veliki poslovi bili su obnova i projektiranje brodogradilišta te prateće industrije."},
+                {"year": "1954.", "title": "Rijekaprojekt", "text": "Preoblikovanjem CBP-a nastaje Rijekaprojekt, zavod za projektiranje zgrada, industrijskih objekata, mostova, prometnica, luka i energetskih postrojenja."},
+                {"year": "1991.", "title": "Rijekaprojekt - Energetika <span class=\"keep-case\">d.o.o.</span>", "text": "Registrirano je društvo specijalizirano za projektiranje i nadzor strojarskih instalacija."},
+                {"year": "1999.", "title": "Ovlašteni inženjeri", "text": "Naši projektanti upisani su u Imenik ovlaštenih inženjera strojarstva Hrvatske komore."},
+                {"year": "2010.", "title": "Energetsko certificiranje", "text": "Djelatnost proširujemo na energetske preglede i certificiranje zgrada s jednostavnim i složenim tehničkim sustavom."},
+                {"year": "2018.", "title": "BIM projektiranje", "text": "Uvođenjem Autodesk Revita prelazimo na BIM projektiranje i modernizaciju cijelog procesa, čime klijentima pružamo precizniju i pregledniju dokumentaciju."},
+                {"year": "Danas", "title": "Od projekta do certifikata", "text": "Uz projektiranje i nadzor radimo fiziku zgrade, energetske certifikate, blower door ispitivanja i projektiranje dimovodnih instalacija."}
+            ],
+            "practice_title": "Što radimo u praksi",
+            "practice_text": "Projektiramo i nadziremo instalacije grijanja, hlađenja, ventilacije, klimatizacije, plina te medicinskih i tehničkih plinova, kao i kotlovnice i industrijska postrojenja. Uz projekt izrađujemo proračun toplinske zaštite ovojnice, a po završetku gradnje provodimo ispitivanje zrakopropusnosti (blower door test) i izdajemo energetski certifikat.",
+            "practice_link": "Pogledajte djelatnosti"
+        },
+        "services_page": {
+            "title": "Djelatnosti",
+            "description": "Strojarski projekt, fizika zgrade, energetsko certificiranje, blower door ispitivanje, nadzor i dimnjaci.",
+            "eyebrow": "Djelatnosti",
+            "heading": "Šest djelatnosti, od idejnog rješenja do mjerenja na završenoj zgradi",
+            "tabs_label": "Djelatnosti",
+            "enquiry": "Pošaljite upit"
+        },
+        "contact": {
+            "title": "Kontakt",
+            "description": "{legal_name}, {address}, {city}. Telefon {phone}.",
+            "eyebrow": "Kontakt",
+            "heading": "Za sve upite i dodatne informacije ispunite obrazac u nastavku",
+            "sent": "Poruka je poslana. Javit ćemo se u radnom vremenu.",
+            "call": "Poruku trenutačno nije moguće poslati e-poštom. Nazovite nas na {phone_link} ili pišite na {email_link}.",
+            "check_form": "Provjerite obrazac.",
+            "honeypot": "Web stranica",
+            "name": "Ime i prezime / Tvrtka",
+            "topic": "Područje upita (nije obavezno)",
+            "email": "E-pošta",
+            "phone": "Broj telefona",
+            "message": "Vaš upit",
+            "privacy_note": "Podatke iz obrasca koristimo samo za odgovor na vaš upit. Više o tome pročitajte u <a href=\"{privacy_url}\">Izjavi o privatnosti</a>.",
+            "submit": "Pošaljite poruku",
+            "email_required": "Upišite adresu e-pošte.",
+            "email_invalid": "Upišite ispravnu adresu e-pošte.",
+            "topics": {
+                "strojarski-projekt": "Strojarski projekt",
+                "fizika-zgrade": "Fizika zgrade",
+                "energetski-certifikat": "Energetski certifikat",
+                "blower-door": "Blower door ispitivanje",
+                "nadzor": "Nadzor",
+                "projekt-dimnjaka": "Projekt dimnjaka"
+            },
+            "team_title": "Kontakt osobe",
+            "office": "Ured",
+            "fax": "Faks",
+            "map_label": "Karta",
+            "map_title": "Karta ureda, {address}, Rijeka",
+            "map_open": "Otvorite u Google kartama"
+        },
+        "validation": {
+            "expired": "Obrazac je istekao. Osvježite stranicu i pokušajte ponovno.",
+            "wait": "Pričekajte trenutak prije slanja nove poruke.",
+            "ime": "Upišite ime i prezime.",
+            "email": "Upišite ispravnu adresu e-pošte.",
+            "telefon": "Upišite broj telefona.",
+            "poruka": "Napišite kratak opis što trebate."
+        },
+        "privacy": {
+            "title": "Izjava o privatnosti",
+            "description": "Kako {legal_name} obrađuje osobne podatke posjetitelja web stranice i pošiljatelja upita.",
+            "eyebrow": "Izjava o privatnosti",
+            "heading": "Zaštita osobnih podataka",
+            "date": "Vrijedi od 1. prosinca 2026.",
+            "blocks": [
+                {"p": "Ovom izjavom obavještavamo posjetitelje web stranice i osobe koje nam se obrate upitom o tome koje osobne podatke prikupljamo, u koju svrhu, koliko ih dugo čuvamo i koja prava imate, u skladu s Općom uredbom o zaštiti podataka (Uredba (EU) 2016/679, „GDPR”) i Zakonom o provedbi Opće uredbe o zaštiti podataka."},
+                {"h2": "Voditelj obrade"},
+                {"p": "{legal_name}<br>{address}<br>OIB: {oib}<br>Telefon: {phone_link}<br>E-pošta: {email_link}"},
+                {"p": "Za sva pitanja o obradi osobnih podataka i za ostvarivanje svojih prava možete nam se obratiti na navedenu adresu e-pošte ili poštom na adresu sjedišta. Službenika za zaštitu osobnih podataka nismo imenovali jer s obzirom na vrstu i opseg obrade za to ne postoji zakonska obveza."},
+                {"h2": "Kontaktni obrazac i upiti e-poštom"},
+                {"p": "Kada nam pošaljete upit putem obrasca na stranici Kontakt, e-poštom ili telefonom, obrađujemo podatke koje nam sami date: ime i prezime ili naziv tvrtke, adresu e-pošte, broj telefona, područje upita (nije obavezno) i sadržaj poruke, uz datum i vrijeme slanja."},
+                {"p": "Te podatke koristimo isključivo kako bismo odgovorili na vaš upit i, ako to zatražite, pripremili ponudu."},
+                {"p": "Pravna osnova obrade ovisi o prirodi upita. Kada nam se fizička osoba obraća radi poduzimanja radnji na njezin zahtjev prije sklapanja ugovora, primjerice radi ponude, obrada se temelji na članku 6. stavku 1. točki (b) GDPR-a. U ostalim slučajevima, osobito kada nam se obraćaju zaposlenici ili predstavnici pravnih osoba te kod općih informativnih upita, obrada se temelji na našem legitimnom interesu da zaprimimo poslovne upite i odgovorimo na njih (članak 6. stavak 1. točka (f) GDPR-a)."},
+                {"p": "Dostava osobnih podataka nije zakonska obveza. Međutim, za slanje upita putem kontaktnog obrasca potrebno je ispuniti obvezna polja: ime i prezime ili naziv tvrtke, adresu e-pošte, broj telefona i sadržaj upita. Bez tih podataka upit putem obrasca ne možemo zaprimiti ni obraditi. Područje upita nije obvezno."},
+                {"p": "Upiti poslani putem kontaktnog obrasca prosljeđuju se e-poštom na naš poslovni poštanski sandučić, a kopija se pohranjuje na poslužitelju na kojem se nalazi stranica. Kopiju na poslužitelju čuvamo onoliko dugo koliko je potrebno za rješavanje upita, a najdulje dvije godine od zaprimanja, nakon čega se automatski briše."},
+                {"note": "PRIJE OBJAVE: potvrditi kako tvrtka čuva i briše poruke u poslovnom sandučiću; ako postoji fiksni rok (npr. dvije godine), upisati ga ovdje (u obje jezične verzije)."},
+                {"p": "Poruke u poslovnom poštanskom sandučiću, bilo da su stigle putem obrasca ili izravno e-poštom, čuvaju se onoliko dugo koliko je potrebno za rješavanje upita, nakon čega se brišu. Ako iz upita nastane ugovorni odnos, podaci koji su dio ugovorne, računovodstvene ili druge poslovne dokumentacije čuvaju se u rokovima propisanima za pojedinu vrstu dokumentacije."},
+                {"p": "Za obradu upita ne koristimo automatizirano donošenje odluka ni izradu profila."},
+                {"h2": "Posjet web stranici"},
+                {"p": "Pri svakom posjetu poslužitelj na kojem se stranica nalazi automatski bilježi tehničke podatke koje šalje vaš preglednik: IP adresu, datum i vrijeme pristupa, otvorenu stranicu, vrstu preglednika i operacijskog sustava. Ti podaci služe za siguran i ispravan rad stranice te za otkrivanje i sprječavanje zlouporabe. Ne koristimo ih za oglašavanje, izradu korisničkih profila ni praćenje ponašanja posjetitelja. Pravna osnova je naš legitimni interes za siguran rad stranice (članak 6. stavak 1. točka (f) GDPR-a)."},
+                {"note": "PRIJE OBJAVE: upisati stvarni rok čuvanja zapisnika kod odabranog pružatelja usluge smještaja (hostinga), u obje jezične verzije."},
+                {"p": "Zapisnici web-poslužitelja automatski se brišu po isteku roka čuvanja koji je postavljen kod pružatelja usluge smještaja stranice. U slučaju sigurnosnog incidenta zapisi potrebni za njegovo razjašnjenje mogu se čuvati dulje, do završetka postupka."},
+                {"p": "Stranica ne koristi kolačiće za analitiku, oglašavanje ni praćenje posjetitelja. Samo na stranici Kontakt postavlja se jedan tehnički nužan sesijski kolačić, koji uz sigurnosni token štiti kontaktni obrazac od zlouporabe i omogućuje prikaz poruke o uspješnom slanju. Riječ je o privremenom kolačiću čije je trajanje ograničeno na trajanje sesije preglednika. Za takav kolačić nije potrebna vaša privola. Odabrani jezik stranice prenosi se u adresi stranice, a ne u kolačiću."},
+                {"h2": "Vanjski sadržaji"},
+                {"p": "Fontovi, slike, biblioteka za prikaz 3D sadržaja i sam 3D model na naslovnoj stranici učitavaju se s web-poslužitelja na kojem se nalazi i sama stranica. Pri učitavanju tih sadržaja preglednik ne uspostavlja zasebnu vezu s Googleovim poslužiteljima ni s drugim vanjskim pružateljima sadržaja."},
+                {"ul": [
+                    "<strong>Karta na stranici Kontakt</strong> učitava se putem usluge zaklade OpenStreetMap Foundation (OSMF). Prilikom učitavanja karte vaš preglednik izravno komunicira s poslužiteljima koji isporučuju kartografski sadržaj te im pritom šalje IP adresu i tehničke podatke o zahtjevu. OSMF djeluje kao samostalan voditelj obrade podataka koje prikuplja putem svojih usluga, a ne kao naš izvršitelj obrade. OSMF navodi da se osobni podaci koji nisu povezani s pojedinačnim zahtjevima za kartografske pločice pohranjuju u Ujedinjenoj Kraljevini i Nizozemskoj, dok se same kartografske pločice isporučuju putem globalne mreže poslužitelja, pa lokacija poslužitelja koji odgovara na pojedini zahtjev može varirati. Ugrađena karta u vašem pregledniku ne postavlja kolačiće. Više o tome: <a href=\"https://osmfoundation.org/wiki/Privacy_Policy\" target=\"_blank\" rel=\"noopener noreferrer\">pravila privatnosti OpenStreetMap Foundation</a>.",
+                    "<strong>Gumb „Otvorite u Google kartama”</strong> otvara stranicu Google Maps u novoj kartici. Podaci se Googleu šalju tek kada kliknete na gumb, a za tu stranicu vrijede Googleova pravila privatnosti."
+                ]},
+                {"p": "Pravna osnova za prikaz karte je naš legitimni interes da vam pokažemo gdje se nalazi naš ured (članak 6. stavak 1. točka (f) GDPR-a)."},
+                {"h2": "Primatelji podataka"},
+                {"note": "PRIJE OBJAVE: po mogućnosti navesti konkretne pružatelje usluge smještaja (hostinga) i poslovne e-pošte, u obje jezične verzije."},
+                {"p": "Vaše podatke ne prodajemo i ne ustupamo trećim stranama u marketinške svrhe. Podaci mogu biti dostupni pružatelju usluge smještaja stranice (hostinga), na čijem se poslužitelju stranica i upiti iz obrasca nalaze, te pružatelju usluge poslovne e-pošte, i to samo u mjeri potrebnoj za pružanje tih usluga i na temelju ugovora o obradi podataka. Podaci mogu biti dostupni i tijelima javne vlasti kada to propisuje zakon."},
+                {"h2": "Sigurnost podataka"},
+                {"p": "Primjenjujemo odgovarajuće tehničke i organizacijske mjere kako bismo osobne podatke zaštitili od neovlaštenog pristupa, gubitka ili zlouporabe. Stranica se prenosi šifriranom vezom (HTTPS), a podacima iz upita pristupaju samo zaposlenici kojima su potrebni za odgovor."},
+                {"h2": "Vaša prava"},
+                {"p": "U vezi sa svojim osobnim podacima imate pravo:"},
+                {"ul": [
+                    "na pristup podacima i dobivanje njihove kopije,",
+                    "na ispravak netočnih ili nepotpunih podataka,",
+                    "na brisanje podataka („pravo na zaborav”),",
+                    "na ograničenje obrade,",
+                    "na prenosivost podataka, u slučajevima i pod uvjetima propisanima GDPR-om,",
+                    "na prigovor obradi koja se temelji na legitimnom interesu."
+                ]},
+                {"p": "Zahtjev nam možete poslati na {email_link}. Na zahtjev ćemo odgovoriti bez nepotrebnog odgađanja, a najkasnije u roku od mjesec dana od njegova zaprimanja. Taj se rok u složenijim slučajevima može produljiti za dodatna dva mjeseca, o čemu ćemo vas obavijestiti u roku od prvog mjeseca, uz obrazloženje razloga produljenja. Ostvarivanje prava u pravilu je besplatno, osim u iznimnim slučajevima predviđenima GDPR-om."},
+                {"p": "Ako smatrate da obrada vaših podataka nije zakonita, imate pravo podnijeti pritužbu nadzornom tijelu, Agenciji za zaštitu osobnih podataka (Ulica Metela Ožegovića 16, 10000 Zagreb, <a href=\"mailto:azop@azop.hr\">azop@azop.hr</a>, <a href=\"https://azop.hr\" target=\"_blank\" rel=\"noopener noreferrer\">azop.hr</a>)."},
+                {"h2": "Izmjene izjave"},
+                {"p": "Ovu izjavu možemo povremeno izmijeniti, primjerice kada se promijene usluge na stranici ili propisi. Važeća inačica uvijek je objavljena na ovoj stranici, s datumom od kojega vrijedi."}
+            ]
+        }
+    },
+    "en": {
+        "site": {
+            "skip": "Skip to content",
+            "menu": "Menu",
+            "main_menu": "Main menu",
+            "lang_switch": "HR",
+            "lang_switch_label": "Hrvatska inačica",
+            "lang_switch_code": "hr",
+            "legal_note": "for design, supervision and construction",
+            "hours": "Weekdays 8 am – 4 pm"
+        },
+        "nav": {
+            "home": "Home",
+            "about": "About us",
+            "services": "Services",
+            "contact": "Contact"
+        },
+        "footer": {
+            "send": "Send a message",
+            "privacy": "Privacy Statement"
+        },
+        "home": {
+            "title": "Home",
+            "hero_label": "Introduction",
+            "hero_title_lead": "Tradition and",
+            "hero_title_mark": "Innovation",
+            "hero_text": "With a tradition of more than 70 years, we specialise in mechanical engineering design, thermal protection design for buildings, noise protection and room acoustics, energy performance certificates, blower door testing and supervision of mechanical installation works. Our tradition and experience guarantee quality, energy savings and environmental protection.",
+            "model_alt": "Three-dimensional view of a boiler room",
+            "model_loading": "Loading the 3D model of the boiler room",
+            "model_loaded": "The 3D model of the boiler room has loaded.",
+            "model_failed": "The boiler room model cannot be shown.",
+            "facts_label": "In numbers",
+            "facts": ["Experts", "Projects", "Clients", "Energy certificates"],
+            "work_eyebrow": "Services",
+            "work_title": "Main areas of work",
+            "work_link": "View our services",
+            "years_title": "70 years of successful work and tradition",
+            "years_label": "years",
+            "years_line1": "of successful work",
+            "years_line2": "and tradition",
+            "clients_title": "Clients and partners"
+        },
+        "services": {
+            "strojarski-projekt": {
+                "title": "Mechanical design",
+                "image_alt": "Printed underfloor heating installation drawings on a desk, with a scale ruler, a ballpoint pen and a pencil",
+                "lead": "We provide complete design and professional supervision services for heating, cooling, ventilation and air-conditioning installations, delivering reliable, efficient and well-designed solutions for every building.",
+                "paragraphs": [
+                    "We design mechanical installations, focusing on main and detailed designs that comply with current technical regulations, standards and codes of practice.",
+                    "Our designs ensure optimal functionality, energy efficiency and system reliability, with precise planning and technical quality in every solution."
+                ]
+            },
+            "fizika-zgrade": {
+                "title": "Building physics",
+                "image_alt": "Noise barrier of perforated metal panels on a steel frame around rooftop mechanical equipment",
+                "sections": [
+                    {
+                        "title": "Thermal protection design",
+                        "text": "We design the thermal protection of buildings to reduce energy losses and heating and cooling costs and to keep the indoor temperature stable all year round."
+                    },
+                    {
+                        "title": "Noise protection and room acoustics design",
+                        "text": "We design solutions that reduce noise coming in from outside and between rooms, increasing privacy and making spaces quieter and more comfortable. With room acoustics we ensure good speech intelligibility and pleasant sound in every room."
+                    },
+                    {
+                        "title": "Combined design of thermal protection, noise protection and room acoustics",
+                        "text": "By combining thermal protection, noise protection and room acoustics, we ensure energy efficiency, acoustic comfort and compliance with legal requirements."
+                    }
+                ]
+            },
+            "energetsko-certificiranje": {
+                "title": "Energy certification",
+                "image_alt": "Energy performance certificates, a floor plan and sections of a house and a heat loss calculation report on a desk, with a notebook, a ruler and a pencil",
+                "lead": "We provide professional energy certification and energy audits of buildings with simple and complex technical systems, analysis of energy consumption, advice on improving the energy efficiency of buildings, and preparation and issue of the legally required documentation."
+            },
+            "blower-door-ispitivanje": {
+                "title": "Blower door test",
+                "image_alt": "Air tightness test fan fitted in the door of a house",
+                "lead": "The blower door test is a precise diagnostic method for measuring the air tightness of buildings. It reveals every point where air can unintentionally enter or leave a space — joints of walls, doors and windows, service penetrations and cracks.",
+                "paragraphs": [
+                    "The test checks how well a building is sealed, and meeting the required standards increases energy efficiency, lowers heating and cooling costs and improves indoor comfort."
+                ]
+            },
+            "nadzor": {
+                "title": "Supervision",
+                "image_alt": "Plant room with insulated pipes, manifolds, shut-off valves and a pump",
+                "lead": "We offer professional supervision of mechanical installation works, focusing on compliance of the works with the main and detailed designs and current technical regulations. Through systematic supervision we ensure the quality, functionality and reliability of the systems, with possible irregularities detected and corrected in good time during construction. We specialise in planning, monitoring and inspecting works to ensure top quality, safety and energy efficiency in every project."
+            },
+            "dimnjaci": {
+                "title": "Chimneys",
+                "image_alt": "View from below of stainless steel chimneys and a ventilation duct along a building wall, next to a ladder with a safety cage",
+                "lead": "A chimney draught calculation allows chimneys to be sized and planned correctly so that flue gases are removed efficiently, ensuring optimal operation and preventing smoke from flowing back into rooms. Besides designing new chimneys, it is important to check existing ones for safety, correct operation of the heating system and the health of the occupants."
+            }
+        },
+        "about": {
+            "title": "About us",
+            "description": "Engineering office for mechanical design, building physics and energy certification in Rijeka, with a tradition of more than 70 years.",
+            "eyebrow": "About us",
+            "heading": "Engineering office for mechanical installation design, building physics and energy efficiency",
+            "intro": "With many years of experience, RIJEKAPROJEKT - ENERGETIKA d.o.o. has grown into a reliable partner in mechanical engineering, energy efficiency and building quality control.",
+            "list_intro": "Our key activities include:",
+            "list": [
+                "mechanical installation design,",
+                "design of thermal protection, noise protection and room acoustics for buildings,",
+                "professional supervision of mechanical installation works,",
+                "energy performance certificates,",
+                "blower door air tightness testing,",
+                "flue system design."
+            ],
+            "outro": "We combine knowledge, experience and modern technology to give our clients efficient, sustainable solutions that comply with current technical and legal standards. Our goal is high-quality work, energy efficiency and lasting value in every project.",
+            "timeline": [
+                {"year": "1947", "title": "Central Design Bureau", "text": "The Central Design Bureau (CBP) was founded. Its first major projects were the reconstruction and design of shipyards and their supporting industry."},
+                {"year": "1954", "title": "Rijekaprojekt", "text": "CBP was reorganised into Rijekaprojekt, an institute for the design of buildings, industrial facilities, bridges, roads, ports and power plants."},
+                {"year": "1991", "title": "Rijekaprojekt - Energetika <span class=\"keep-case\">d.o.o.</span>", "text": "A company specialising in the design and supervision of mechanical installations was registered."},
+                {"year": "1999", "title": "Chartered engineers", "text": "Our designers were entered in the Register of Chartered Mechanical Engineers of the Croatian Chamber."},
+                {"year": "2010", "title": "Energy certification", "text": "We extended our work to energy audits and certification of buildings with simple and complex technical systems."},
+                {"year": "2018", "title": "BIM design", "text": "With the introduction of Autodesk Revit we moved to BIM design and modernised the whole process, giving clients more precise and clearer documentation."},
+                {"year": "Today", "title": "From design to certificate", "text": "Besides design and supervision, we work on building physics, energy certificates, blower door tests and flue system design."}
+            ],
+            "practice_title": "What we do in practice",
+            "practice_text": "We design and supervise heating, cooling, ventilation, air-conditioning and gas installations, medical and technical gas systems, boiler rooms and industrial plants. Alongside the design we calculate the thermal protection of the building envelope, and when construction is complete we carry out the air tightness test (blower door test) and issue the energy performance certificate.",
+            "practice_link": "See our services"
+        },
+        "services_page": {
+            "title": "Services",
+            "description": "Mechanical design, building physics, energy certification, blower door testing, supervision and chimneys.",
+            "eyebrow": "Services",
+            "heading": "Six services, from the conceptual design to measurements on the finished building",
+            "tabs_label": "Services",
+            "enquiry": "Send an enquiry"
+        },
+        "contact": {
+            "title": "Contact",
+            "description": "{legal_name}, {address}, {city}, Croatia. Telephone +385 {phone}.",
+            "eyebrow": "Contact",
+            "heading": "For all enquiries and further information, please fill in the form below",
+            "sent": "Your message has been sent. We will get back to you during office hours.",
+            "call": "The message cannot be sent by email at the moment. Please call us on {phone_link} or write to {email_link}.",
+            "check_form": "Please check the form.",
+            "honeypot": "Website",
+            "name": "Name and surname / Company",
+            "topic": "Subject (optional)",
+            "email": "Email",
+            "phone": "Phone number",
+            "message": "Your enquiry",
+            "privacy_note": "We use the data from this form only to reply to your enquiry. Read more in our <a href=\"{privacy_url}\">Privacy Statement</a>.",
+            "submit": "Send message",
+            "email_required": "Enter your email address.",
+            "email_invalid": "Enter a valid email address.",
+            "topics": {
+                "strojarski-projekt": "Mechanical design",
+                "fizika-zgrade": "Building physics",
+                "energetski-certifikat": "Energy performance certificate",
+                "blower-door": "Blower door test",
+                "nadzor": "Supervision",
+                "projekt-dimnjaka": "Chimney design"
+            },
+            "team_title": "Contact persons",
+            "office": "Office",
+            "fax": "Fax",
+            "map_label": "Map",
+            "map_title": "Map of the office, {address}, Rijeka",
+            "map_open": "Open in Google Maps"
+        },
+        "validation": {
+            "expired": "The form has expired. Refresh the page and try again.",
+            "wait": "Please wait a moment before sending another message.",
+            "ime": "Enter your name and surname.",
+            "email": "Enter a valid email address.",
+            "telefon": "Enter your phone number.",
+            "poruka": "Write a short description of what you need."
+        },
+        "privacy": {
+            "title": "Privacy Statement",
+            "description": "How {legal_name} processes the personal data of website visitors and people who send enquiries.",
+            "eyebrow": "Privacy Statement",
+            "heading": "Personal data protection",
+            "date": "Effective from 1 December 2026.",
+            "blocks": [
+                {"p": "This statement informs visitors to the website and people who contact us with an enquiry about which personal data we collect, for what purpose, how long we keep it and what rights you have, in accordance with the General Data Protection Regulation (Regulation (EU) 2016/679, “GDPR”) and the Croatian Act on the Implementation of the General Data Protection Regulation."},
+                {"h2": "Controller"},
+                {"p": "{legal_name}<br>{address}<br>OIB (personal identification number): {oib}<br>Telephone: {phone_link}<br>Email: {email_link}"},
+                {"p": "For any questions about the processing of personal data and to exercise your rights, you can contact us at the email address above or by post at our registered office. We have not appointed a data protection officer because, given the type and scope of the processing, there is no legal obligation to do so."},
+                {"h2": "Contact form and email enquiries"},
+                {"p": "When you send us an enquiry through the form on the Contact page, by email or by telephone, we process the data you give us: your name and surname or company name, email address, telephone number, subject (optional) and the content of your message, together with the date and time it was sent."},
+                {"p": "We use this data solely to reply to your enquiry and, if you ask for it, to prepare an offer."},
+                {"p": "The legal basis for processing depends on the nature of the enquiry. When a natural person contacts us to take steps at their request before entering into a contract, for example to obtain an offer, the processing is based on Article 6(1)(b) GDPR. In other cases, in particular when employees or representatives of legal entities contact us and for general information requests, the processing is based on our legitimate interest in receiving and replying to business enquiries (Article 6(1)(f) GDPR)."},
+                {"p": "Providing personal data is not a statutory requirement. However, to send an enquiry through the contact form, the required fields must be completed: name and surname or company name, email address, telephone number and the content of the enquiry. Without this data we cannot receive or process an enquiry sent through the form. The subject is optional."},
+                {"p": "Enquiries sent through the contact form are forwarded by email to our business mailbox, and a copy is stored on the server that hosts the website. We keep the copy on the server for as long as needed to deal with the enquiry, and for no more than two years from receipt, after which it is deleted automatically."},
+                {"p": "Messages in our business mailbox, whether they arrived through the form or directly by email, are kept for as long as needed to deal with the enquiry and are then deleted. If the enquiry leads to a contractual relationship, data that forms part of contractual, accounting or other business records is kept for the periods prescribed for each type of record."},
+                {"p": "We do not use automated decision-making or profiling to process enquiries."},
+                {"h2": "Visiting the website"},
+                {"p": "On every visit, the server that hosts the website automatically records technical data sent by your browser: IP address, date and time of access, the page opened, and the type of browser and operating system. This data is used for the secure and correct operation of the website and to detect and prevent misuse. We do not use it for advertising, user profiling or tracking visitor behaviour. The legal basis is our legitimate interest in the secure operation of the website (Article 6(1)(f) GDPR)."},
+                {"p": "Web server logs are deleted automatically when the retention period set by the website hosting provider expires. In the event of a security incident, records needed to investigate it may be kept longer, until the matter is closed."},
+                {"p": "The website does not use cookies for analytics, advertising or tracking visitors. Only on the Contact page is a single strictly necessary session cookie set, which together with a security token protects the contact form from misuse and allows a confirmation to be shown after sending. It is a temporary cookie that lasts only until the browser session ends. Your consent is not required for such a cookie. The chosen language of the website is carried in the page address, not in a cookie."},
+                {"h2": "External content"},
+                {"p": "Fonts, images, the library for displaying 3D content and the 3D model on the home page itself are loaded from the same web server that hosts the website. When this content is loaded, your browser does not make a separate connection to Google's servers or to any other external content provider."},
+                {"ul": [
+                    "<strong>The map on the Contact page</strong> is loaded from a service of the OpenStreetMap Foundation (OSMF). When the map loads, your browser communicates directly with the servers that deliver the map content and sends them your IP address and technical data about the request. OSMF acts as an independent controller of the data it collects through its services, not as our processor. OSMF states that personal data not related to individual map tile requests is stored in the United Kingdom and the Netherlands, while the map tiles themselves are delivered through a global network of servers, so the location of the server answering a given request may vary. The embedded map does not set cookies in your browser. More information: <a href=\"https://osmfoundation.org/wiki/Privacy_Policy\" target=\"_blank\" rel=\"noopener noreferrer\">OpenStreetMap Foundation privacy policy</a>.",
+                    "<strong>The “Open in Google Maps” button</strong> opens the Google Maps page in a new tab. Data is sent to Google only when you click the button, and Google's privacy policy applies to that page."
+                ]},
+                {"p": "The legal basis for showing the map is our legitimate interest in showing you where our office is (Article 6(1)(f) GDPR)."},
+                {"h2": "Recipients of data"},
+                {"p": "We do not sell your data or pass it on to third parties for marketing purposes. Data may be accessible to the website hosting provider, on whose server the website and form enquiries are stored, and to the business email provider, only to the extent needed to provide those services and on the basis of a data processing agreement. Data may also be accessible to public authorities where required by law."},
+                {"h2": "Data security"},
+                {"p": "We apply appropriate technical and organisational measures to protect personal data from unauthorised access, loss or misuse. The website is served over an encrypted connection (HTTPS), and data from enquiries is accessed only by employees who need it to reply."},
+                {"h2": "Your rights"},
+                {"p": "With regard to your personal data, you have the right:"},
+                {"ul": [
+                    "of access to the data and to obtain a copy of it,",
+                    "to rectification of inaccurate or incomplete data,",
+                    "to erasure of the data (“right to be forgotten”),",
+                    "to restriction of processing,",
+                    "to data portability, in the cases and under the conditions laid down in the GDPR,",
+                    "to object to processing based on legitimate interest."
+                ]},
+                {"p": "You can send us your request at {email_link}. We will reply without undue delay and at the latest within one month of receiving it. In more complex cases this period may be extended by a further two months, in which case we will inform you within the first month and explain the reasons for the extension. Exercising your rights is generally free of charge, except in the exceptional cases provided for in the GDPR."},
+                {"p": "If you believe that the processing of your data is unlawful, you have the right to lodge a complaint with the supervisory authority, the Croatian Personal Data Protection Agency (Agencija za zaštitu osobnih podataka, Ulica Metela Ožegovića 16, 10000 Zagreb, <a href=\"mailto:azop@azop.hr\">azop@azop.hr</a>, <a href=\"https://azop.hr\" target=\"_blank\" rel=\"noopener noreferrer\">azop.hr</a>)."},
+                {"h2": "Changes to this statement"},
+                {"p": "We may change this statement from time to time, for example when the services on the website or the regulations change. The current version is always published on this page, together with the date from which it applies."}
+            ]
+        }
+    }
+}

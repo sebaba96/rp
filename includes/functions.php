@@ -41,6 +41,121 @@ function text_length(string $value): int
 }
 
 /**
+ * Languages the site is written in; the first one is the default.
+ */
+const LANGUAGES = ['hr', 'en'];
+
+/**
+ * Returns the language of this request: the ?lang= value when it is a known language,
+ * otherwise Croatian. The language travels in the page address, so no cookie is needed.
+ */
+function current_lang(): string
+{
+    static $lang = null;
+
+    if ($lang === null) {
+        $asked = $_GET['lang'] ?? '';
+        $lang = is_string($asked) && in_array($asked, LANGUAGES, true) ? $asked : LANGUAGES[0];
+    }
+
+    return $lang;
+}
+
+/**
+ * Returns all text of one language from lang/tekstovi.json.
+ */
+function lang_texts(string $lang): array
+{
+    static $all = null;
+
+    if ($all === null) {
+        $json = file_get_contents(dirname(__DIR__) . '/lang/tekstovi.json');
+        $all = is_string($json) ? json_decode($json, true) : null;
+
+        if (!is_array($all)) {
+            throw new RuntimeException('lang/tekstovi.json nije moguće pročitati.');
+        }
+    }
+
+    return is_array($all[$lang] ?? null) ? $all[$lang] : [];
+}
+
+/**
+ * Looks up a text by a dotted key such as "contact.heading", in the current language
+ * unless $lang is given. Falls back to Croatian, then to the key itself, so a missing
+ * translation shows up on the page instead of breaking it. {name} placeholders in a
+ * string are replaced from $vars as they are; escape them first when the text is HTML.
+ */
+function t(string $key, array $vars = [], ?string $lang = null): mixed
+{
+    foreach ([$lang ?? current_lang(), LANGUAGES[0]] as $language) {
+        $value = lang_texts($language);
+
+        foreach (explode('.', $key) as $part) {
+            $value = is_array($value) && array_key_exists($part, $value) ? $value[$part] : null;
+        }
+
+        if ($value !== null) {
+            return is_string($value) && $vars !== [] ? strtr($value, $vars) : $value;
+        }
+    }
+
+    return $key;
+}
+
+/**
+ * Like t(), but for text that may hold HTML from tekstovi.json: the values put into the
+ * {name} placeholders are escaped, except those whose name ends in "_link": those are
+ * links the page builds (and escapes) itself.
+ */
+function t_html(string $key, array $vars = []): string
+{
+    $safe = [];
+
+    foreach ($vars as $name => $value) {
+        $safe['{' . $name . '}'] = str_ends_with((string) $name, '_link') ? $value : e($value);
+    }
+
+    return strtr((string) t($key), $safe);
+}
+
+/**
+ * Adds the current language to a link inside the site, e.g. "kontakt.php#obrazac"
+ * becomes "kontakt.php?lang=en#obrazac" on the English pages. Croatian links stay bare.
+ */
+function url(string $href, ?string $lang = null): string
+{
+    $lang ??= current_lang();
+
+    if ($lang === LANGUAGES[0]) {
+        return $href;
+    }
+
+    [$path, $anchor] = array_pad(explode('#', $href, 2), 2, null);
+
+    return $path . '?lang=' . $lang . ($anchor !== null ? '#' . $anchor : '');
+}
+
+/**
+ * Builds the company values that the texts use as placeholders.
+ */
+function company_vars(): array
+{
+    $phone = (string) site_config('phone');
+    $email = (string) site_config('email');
+
+    return [
+        'legal_name' => (string) site_config('legal_name'),
+        'address' => (string) site_config('address'),
+        'city' => (string) site_config('city'),
+        'oib' => (string) site_config('oib'),
+        'phone' => $phone,
+        'phone_link' => '<a href="tel:' . e((string) site_config('phone_href')) . '">' . e($phone) . '</a>',
+        'email_link' => '<a href="mailto:' . e($email) . '">' . e($email) . '</a>',
+    ];
+}
+
+/**
  * Remembers which navigation item belongs to the page currently being rendered.
  */
 function page_key(?string $key = null): string
@@ -55,13 +170,25 @@ function page_key(?string $key = null): string
 }
 
 /**
- * Returns every service shown on the home cards and the Djelatnosti page.
+ * Returns every service shown on the home cards and the Djelatnosti page: the slug and
+ * image from the config, with the title and text in the current language.
  */
 function get_services(): array
 {
-    $services = site_config('services');
+    $services = [];
 
-    return is_array($services) ? $services : [];
+    foreach ((array) site_config('services') as $service) {
+        $text = t('services.' . $service['slug']);
+        $services[] = $service + (is_array($text) ? $text : []) + [
+            'title' => '',
+            'image_alt' => '',
+            'lead' => '',
+            'paragraphs' => [],
+            'sections' => [],
+        ];
+    }
+
+    return $services;
 }
 
 /**
@@ -288,28 +415,32 @@ function old(string $key): string
 }
 
 /**
- * The services a visitor can pick as the subject of a contact message.
+ * The services a visitor can pick as the subject of a contact message, as key => label
+ * in the given language (the current one by default).
  */
-function contact_topics(): array
+function contact_topics(?string $lang = null): array
 {
-    return [
-        'Strojarski projekt',
-        'Fizika zgrade',
-        'Energetski certifikat',
-        'Blower door ispitivanje',
-        'Nadzor',
-        'Projekt dimnjaka',
-    ];
+    $topics = t('contact.topics', [], $lang);
+
+    return is_array($topics) ? $topics : [];
 }
 
 /**
- * Returns the picked service, or '' when none or an unknown one was sent.
+ * Returns the key of the picked service, or '' when none or an unknown one was sent.
  */
 function contact_topic(array $input): string
 {
     $topic = trim((string) ($input['usluga'] ?? ''));
 
-    return in_array($topic, contact_topics(), true) ? $topic : '';
+    return array_key_exists($topic, contact_topics()) ? $topic : '';
+}
+
+/**
+ * Returns the Croatian name of a picked service for the office, or '' for none.
+ */
+function contact_topic_label(string $key): string
+{
+    return $key !== '' ? (string) (contact_topics(LANGUAGES[0])[$key] ?? '') : '';
 }
 
 /**
@@ -320,7 +451,7 @@ function validate_contact(array $old): array
     $errors = [];
 
     if ($old['ime'] === '' || text_length($old['ime']) < 2 || text_length($old['ime']) > 80) {
-        $errors['ime'] = 'Upišite ime i prezime.';
+        $errors['ime'] = t('validation.ime');
     }
 
     if (
@@ -328,15 +459,15 @@ function validate_contact(array $old): array
         || text_length($old['email']) > 254
         || !preg_match('/^[a-zA-Z0-9.!#$%&\'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/', $old['email'])
     ) {
-        $errors['email'] = 'Upišite ispravnu adresu e-pošte.';
+        $errors['email'] = t('validation.email');
     }
 
     if ($old['telefon'] === '' || text_length($old['telefon']) > 30 || !preg_match('/^[0-9+\s().\/-]+$/u', $old['telefon'])) {
-        $errors['telefon'] = 'Upišite broj telefona.';
+        $errors['telefon'] = t('validation.telefon');
     }
 
     if (text_length($old['poruka']) < 10 || text_length($old['poruka']) > 4000) {
-        $errors['poruka'] = 'Napišite kratak opis što trebate.';
+        $errors['poruka'] = t('validation.poruka');
     }
 
     return $errors;
@@ -440,7 +571,8 @@ function contact_record(array $input): array
 {
     return [
         'ime' => trim(strip_tags((string) ($input['ime'] ?? ''))),
-        'usluga' => contact_topic($input),
+        'usluga' => contact_topic_label(contact_topic($input)),
+        'jezik' => current_lang(),
         'email' => trim((string) ($input['email'] ?? '')),
         'telefon' => trim(strip_tags((string) ($input['telefon'] ?? ''))),
         'poruka' => trim(strip_tags((string) ($input['poruka'] ?? ''))),
@@ -475,18 +607,18 @@ function handle_contact_post(): array
     $honeypot = trim((string) ($_POST['web_stranica'] ?? ''));
 
     if (!verify_csrf()) {
-        $errors['obrazac'] = 'Obrazac je istekao. Osvježite stranicu i pokušajte ponovno.';
+        $errors['obrazac'] = t('validation.expired');
     }
 
     if ($honeypot !== '') {
         $_SESSION['kontakt_status'] = 'sent';
-        header('Location: kontakt.php');
+        header('Location: ' . url('kontakt.php'));
         exit;
     }
 
     $lastSent = (int) ($_SESSION['kontakt_vrijeme'] ?? 0);
     if ($lastSent > 0 && (time() - $lastSent) < 20) {
-        $errors['obrazac'] = 'Pričekajte trenutak prije slanja nove poruke.';
+        $errors['obrazac'] = t('validation.wait');
     }
 
     $errors += validate_contact($old);
@@ -505,10 +637,10 @@ function handle_contact_post(): array
     save_contact_message(contact_record($old));
 
     $sent = contact_recipient() !== ''
-        && send_contact_message($old['ime'], $old['email'], $old['telefon'], $old['poruka'], $old['usluga']);
+        && send_contact_message($old['ime'], $old['email'], $old['telefon'], $old['poruka'], contact_topic_label($old['usluga']));
 
     $_SESSION['kontakt_status'] = $sent ? 'sent' : 'call';
-    header('Location: kontakt.php');
+    header('Location: ' . url('kontakt.php'));
     exit;
 }
 
@@ -535,7 +667,7 @@ function render_header(string $title, string $description, string $page, bool $w
     $documentTitle = $page === 'home' ? $siteName : $title . ' · ' . $siteName;
     ?>
 <!DOCTYPE html>
-<html lang="hr">
+<html lang="<?= e(current_lang()) ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -556,7 +688,7 @@ function render_header(string $title, string $description, string $page, bool $w
     <?php endif; ?>
 </head>
 <body class="page-<?= e($page) ?>">
-<a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
+<a class="skip-link" href="#sadrzaj"><?= e(t('site.skip')) ?></a>
 <?php render_nav(); ?>
     <?php
 }
@@ -568,9 +700,13 @@ function render_nav(): void
 {
     $links = site_config('nav');
     $current = page_key();
+    // The same page in the other language; on the static copy the build script turns
+    // "page.php?lang=en" into "page-en.html".
+    $otherLang = (string) t('site.lang_switch_code');
+    $thisPage = basename((string) ($_SERVER['SCRIPT_NAME'] ?? 'index.php'));
     ?>
 <header class="site-nav">
-    <a class="brand" href="index.php">
+    <a class="brand" href="<?= e(url('index.php')) ?>">
         <img class="brand-logo" src="assets/images/logo-znak.png" width="188" height="192" alt="">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">
@@ -580,16 +716,24 @@ function render_nav(): void
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="glavni-izbornik">
         <span class="nav-toggle-lines" aria-hidden="true"></span>
-        <span class="visually-hidden">Izbornik</span>
+        <span class="visually-hidden"><?= e(t('site.menu')) ?></span>
     </button>
-    <nav id="glavni-izbornik" class="nav-links" aria-label="Glavni izbornik">
+    <nav id="glavni-izbornik" class="nav-links" aria-label="<?= e(t('site.main_menu')) ?>">
         <?php foreach ($links as $link): ?>
             <a
-                href="<?= e($link['href']) ?>"
+                href="<?= e(url($link['href'])) ?>"
                 <?= $current === $link['page'] ? 'aria-current="page"' : '' ?>
-            ><?= e($link['label']) ?></a>
+            ><?= e(t('nav.' . $link['page'])) ?></a>
         <?php endforeach; ?>
     </nav>
+    <a
+        class="nav-lang"
+        href="<?= e(url($thisPage, $otherLang)) ?>"
+        hreflang="<?= e($otherLang) ?>"
+        lang="<?= e($otherLang) ?>"
+        aria-label="<?= e(t('site.lang_switch_label')) ?>"
+        title="<?= e(t('site.lang_switch_label')) ?>"
+    ><?= e(t('site.lang_switch')) ?></a>
 </header>
     <?php
 }
@@ -610,7 +754,7 @@ function render_contact_people(): void
     [$officeUser, $officeDomain] = array_pad(explode('@', (string) site_config('email'), 2), 2, '');
     ?>
     <section class="team team-grid" aria-labelledby="kontakt-osobe">
-        <h2 id="kontakt-osobe" class="team-title">Kontakt osobe</h2>
+        <h2 id="kontakt-osobe" class="team-title"><?= e(t('contact.team_title')) ?></h2>
         <ul class="team-list" id="kontakt-osobe-popis">
             <?php foreach ($people as $person): ?>
                 <?php [$user, $domain] = array_pad(explode('@', (string) $person['email'], 2), 2, ''); ?>
@@ -625,10 +769,10 @@ function render_contact_people(): void
             <?php endforeach; ?>
             <li class="team-person team-office">
                 <p class="team-who">
-                    <span class="team-name">Ured</span>
+                    <span class="team-name"><?= e(t('contact.office')) ?></span>
                 </p>
                 <a class="team-phone" href="tel:<?= e((string) site_config('phone_href')) ?>"><?= e((string) site_config('phone')) ?></a>
-                <span class="team-fax">Faks <?= e((string) site_config('fax')) ?></span>
+                <span class="team-fax"><?= e(t('contact.fax')) ?> <?= e((string) site_config('fax')) ?></span>
                 <a class="team-mail" href="mailto:<?= e((string) site_config('email')) ?>"><?= e($officeUser) ?>@<wbr><?= e($officeDomain) ?></a>
             </li>
         </ul>
@@ -642,7 +786,7 @@ function render_contact_people(): void
 function render_footer(): void
 {
     $name = (string) site_config('legal_name');
-    $note = (string) site_config('legal_note');
+    $note = (string) t('site.legal_note');
     $address = (string) site_config('address');
     $city = (string) site_config('city');
     $phone = (string) site_config('phone');
@@ -659,7 +803,7 @@ function render_footer(): void
                 <a href="tel:<?= e($phoneHref) ?>"><?= e($phone) ?></a>
                 · <a href="mailto:<?= e($email) ?>"><?= e($email) ?></a>
             </p>
-            <p class="footer-contact"><a href="kontakt.php#kontakt-obrazac">Pošaljite poruku</a></p>
+            <p class="footer-contact"><a href="<?= e(url('kontakt.php#kontakt-obrazac')) ?>"><?= e(t('footer.send')) ?></a></p>
         </div>
         <dl class="legal">
             <div>
@@ -678,7 +822,7 @@ function render_footer(): void
     </div>
     <div class="footer-bottom">
         <p class="footer-copy">© <?= e(date('Y')) ?> <?= e($name) ?></p>
-        <a class="footer-policy" href="izjava-o-privatnosti.php"<?= page_key() === 'privacy' ? ' aria-current="page"' : '' ?>>Izjava o privatnosti</a>
+        <a class="footer-policy" href="<?= e(url('izjava-o-privatnosti.php')) ?>"<?= page_key() === 'privacy' ? ' aria-current="page"' : '' ?>><?= e(t('footer.privacy')) ?></a>
     </div>
 </footer>
 <script src="assets/js/main.js?v=<?= e((string) filemtime(dirname(__DIR__) . '/assets/js/main.js')) ?>"></script>
