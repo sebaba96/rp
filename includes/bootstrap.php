@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 require __DIR__ . '/functions.php';
 
+// Times in contact e-mails and stored messages follow Croatian time, whatever the server uses.
+date_default_timezone_set('Europe/Zagreb');
+
 /**
  * Starts the session that keeps the contact form's security token and messages.
  * Only the contact page calls it, so other pages set no cookie at all. The cookie

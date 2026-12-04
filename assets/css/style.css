@@ -958,7 +958,8 @@ textarea:focus-visible {
     margin-top: 0.3rem;
 }
 
-.contact-form input.is-invalid {
+.contact-form input.is-invalid,
+.contact-form textarea.is-invalid {
     border-color: #b3261e;
     box-shadow: inset 3px 0 0 #b3261e;
 }
@@ -991,6 +992,8 @@ textarea:focus-visible {
 .form-success {
     border-left: 3px solid var(--blue);
 }
+
+.form-errors a { color: inherit; }
 
 .form-errors ul {
     margin: 0.4rem 0 0;

@@ -3,11 +3,12 @@
 declare(strict_types=1);
 
 /**
- * Returns true when a request tries to read stored contact messages directly.
+ * Returns true when a request tries to open stored contact messages or the PHP includes
+ * (among them the mail settings with the SMTP password) directly.
  */
 function is_blocked_path(string $path): bool
 {
-    return str_starts_with($path, '/data/');
+    return str_starts_with($path, '/data/') || str_starts_with($path, '/includes/');
 }
 
 $requestedPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '/';

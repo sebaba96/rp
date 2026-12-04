@@ -262,25 +262,6 @@ function verify_csrf(): bool
 }
 
 /**
- * Stores a one-time message to show after a redirect.
- */
-function set_flash(string $key, string $message): void
-{
-    $_SESSION['flash'][$key] = $message;
-}
-
-/**
- * Reads and removes a one-time message.
- */
-function take_flash(string $key): string
-{
-    $message = (string) ($_SESSION['flash'][$key] ?? '');
-    unset($_SESSION['flash'][$key]);
-
-    return $message;
-}
-
-/**
  * Remembers the contact fields so a failed submit can refill the form.
  */
 function set_old(array $input): void
@@ -332,32 +313,30 @@ function contact_topic(array $input): string
 }
 
 /**
- * Checks the contact form and returns a list of messages the visitor needs to fix.
+ * Checks the contact fields and returns the messages to fix, keyed by field name.
  */
-function validate_contact(array $input): array
+function validate_contact(array $old): array
 {
     $errors = [];
-    $name = trim((string) ($input['ime'] ?? ''));
-    $email = trim((string) ($input['email'] ?? ''));
-    $phone = trim((string) ($input['telefon'] ?? ''));
-    $message = trim((string) ($input['poruka'] ?? ''));
 
-    if ($name === '' || text_length($name) > 120) {
-        $errors[] = 'Upišite ime i prezime, najviše 120 znakova.';
+    if ($old['ime'] === '' || text_length($old['ime']) < 2 || text_length($old['ime']) > 80) {
+        $errors['ime'] = 'Upišite ime i prezime.';
     }
 
-    if ($email === '' || text_length($email) > 160) {
-        $errors[] = 'Upišite adresu e-pošte.';
-    } elseif (filter_var($email, FILTER_VALIDATE_EMAIL) === false || preg_match('/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u', $email) !== 1) {
-        $errors[] = 'Upišite ispravnu adresu e-pošte.';
+    if (
+        $old['email'] === ''
+        || text_length($old['email']) > 254
+        || !preg_match('/^[a-zA-Z0-9.!#$%&\'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/', $old['email'])
+    ) {
+        $errors['email'] = 'Upišite ispravnu adresu e-pošte.';
     }
 
-    if ($phone !== '' && !preg_match('/^[0-9+().\/\s-]{6,40}$/', $phone)) {
-        $errors[] = 'Telefon smije sadržavati znamenke, razmake i znakove + ( ) / -';
+    if ($old['telefon'] === '' || text_length($old['telefon']) > 30 || !preg_match('/^[0-9+\s().\/-]+$/u', $old['telefon'])) {
+        $errors['telefon'] = 'Upišite broj telefona.';
     }
 
-    if (text_length($message) < 10 || text_length($message) > 4000) {
-        $errors[] = 'Poruka treba imati između 10 i 4000 znakova.';
+    if (text_length($old['poruka']) < 10 || text_length($old['poruka']) > 4000) {
+        $errors['poruka'] = 'Napišite kratak opis što trebate.';
     }
 
     return $errors;
@@ -470,9 +449,11 @@ function contact_record(array $input): array
 }
 
 /**
- * Handles a contact POST: validates, stores the message, then redirects.
- * Returns validation messages when the form needs to be shown again.
- * A normal visit forgets any previously typed values so the form starts empty.
+ * Handles a contact POST: validates it, stores the message, e-mails it to the office
+ * and redirects. Returns the messages to fix, keyed by field, when the form must be shown
+ * again. A normal visit forgets any previously typed values so the form starts empty.
+ * After the redirect, $_SESSION['kontakt_status'] is 'sent', or 'call' when the e-mail
+ * could not go out.
  */
 function handle_contact_post(): array
 {
@@ -483,39 +464,63 @@ function handle_contact_post(): array
         return [];
     }
 
+    require_once __DIR__ . '/mailer.php';
+
+    $errors = [];
+    $old['ime'] = trim((string) ($_POST['ime'] ?? ''));
+    $old['usluga'] = contact_topic($_POST);
+    $old['email'] = trim((string) ($_POST['email'] ?? ''));
+    $old['telefon'] = trim((string) ($_POST['telefon'] ?? ''));
+    $old['poruka'] = trim((string) ($_POST['poruka'] ?? ''));
+    $honeypot = trim((string) ($_POST['web_stranica'] ?? ''));
+
     if (!verify_csrf()) {
-        return ['Obrada obrasca nije uspjela. Osvježite stranicu i pokušajte ponovno.'];
+        $errors['obrazac'] = 'Obrazac je istekao. Osvježite stranicu i pokušajte ponovno.';
     }
 
-    if (trim((string) ($_POST['website'] ?? '')) !== '') {
-        set_flash('contact', 'Poruka je zaprimljena. Javit ćemo se u radnom vremenu.');
+    if ($honeypot !== '') {
+        $_SESSION['kontakt_status'] = 'sent';
         header('Location: kontakt.php');
         exit;
     }
 
-    $errors = validate_contact($_POST);
+    $lastSent = (int) ($_SESSION['kontakt_vrijeme'] ?? 0);
+    if ($lastSent > 0 && (time() - $lastSent) < 20) {
+        $errors['obrazac'] = 'Pričekajte trenutak prije slanja nove poruke.';
+    }
+
+    $errors += validate_contact($old);
 
     if ($errors !== []) {
-        set_old([
-            'ime' => trim((string) ($_POST['ime'] ?? '')),
-            'usluga' => contact_topic($_POST),
-            'email' => trim((string) ($_POST['email'] ?? '')),
-            'telefon' => trim((string) ($_POST['telefon'] ?? '')),
-            'poruka' => trim((string) ($_POST['poruka'] ?? '')),
-        ]);
+        set_old($old);
 
         return $errors;
     }
 
-    if (!save_contact_message(contact_record($_POST))) {
-        return ['Poruku trenutačno nije moguće spremiti. Nazovite ured ili pišite izravno na e-poštu.'];
-    }
-
+    $_SESSION['kontakt_vrijeme'] = time();
+    $_SESSION['csrf'] = bin2hex(random_bytes(32));
     clear_old();
-    unset($_SESSION['csrf']);
-    set_flash('contact', 'Poruka je zaprimljena. Javit ćemo se u radnom vremenu.');
+
+    // The stored copy stays as a backup, so a message is not lost when e-mail fails.
+    save_contact_message(contact_record($old));
+
+    $sent = contact_recipient() !== ''
+        && send_contact_message($old['ime'], $old['email'], $old['telefon'], $old['poruka'], $old['usluga']);
+
+    $_SESSION['kontakt_status'] = $sent ? 'sent' : 'call';
     header('Location: kontakt.php');
     exit;
+}
+
+/**
+ * Reads and removes the result of the last send: 'sent', 'call' or ''.
+ */
+function take_contact_status(): string
+{
+    $status = (string) ($_SESSION['kontakt_status'] ?? '');
+    unset($_SESSION['kontakt_status']);
+
+    return $status;
 }
 
 /**
