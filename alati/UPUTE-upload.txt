@@ -1,0 +1,63 @@
+RIJEKAPROJEKT - ENERGETIKA d.o.o. – web stranica, upute za upload
+====================================================================
+
+Sadržaj
+-------
+public_html/                   sve datoteke stranice, za web-mapu hostinga
+rijekaprojekt-energetika.zip   isti sadržaj u jednom zipu (za upload kroz cPanel / Plesk)
+
+
+Što hosting treba imati
+-----------------------
+- PHP 8.0 ili noviji (preporučeno 8.2+)
+- Apache s uključenim .htaccess datotekama (to ima većina dijeljenih hostinga)
+- SSL certifikat (HTTPS) – izjava o privatnosti kaže da se stranica prenosi šifrirano
+
+
+Koraci
+------
+1. Prenesi SADRŽAJ mape public_html (ne samu mapu) u web-mapu hostinga
+   (obično public_html, www ili httpdocs). Ili prenesi zip i raspakiraj ga ondje.
+   Pazi da se prenesu i skrivene datoteke .htaccess (u korijenu, includes/, data/, lang/).
+
+2. Mapa data/ mora biti zapisiva za PHP (dozvole 755, a ako ne radi 775).
+   U nju se spremaju kopije poruka iz kontaktnog obrasca (data/poruke.jsonl).
+
+3. Otvori includes/mail-config.php na hostingu i upiši podatke za slanje pošte
+   (dobiješ ih od pružatelja e-pošte):
+     MAIL_SMTP_HOST, MAIL_SMTP_PORT, MAIL_SMTP_SECURE, MAIL_SMTP_USER, MAIL_SMTP_PASSWORD
+   MAIL_FROM mora biti postojeća adresa na domeni (npr. web@rijekaprojekt-energetika.hr),
+   inače poruke mogu završiti u spamu.
+   Ako SMTP_HOST ostane prazan, koristi se PHP mail() hostinga.
+   Ako mail-config.php nedostaje, napravi ga kopiranjem mail-config.example.php.
+
+4. Kad HTTPS radi, u .htaccess u korijenu ukloni # ispred blokova
+   "RewriteEngine ..." da se svi posjeti preusmjere na https://.
+
+5. Provjera nakon uploada:
+   - otvori naslovnu, O nama, Djelatnosti, Kontakt i Izjavu o privatnosti, na HR i EN (gumb EN/HR gore desno)
+   - pošalji probnu poruku iz obrasca i provjeri je li stigla na info@ adresu
+   - adrese /includes/mail-config.php, /data/ i /lang/tekstovi.json moraju vratiti "403 Forbidden"
+
+
+Prije objave
+------------
+- U lang/tekstovi.json, u izjavi o privatnosti ("privacy" -> "blocks"), stavke "note"
+  ("PRIJE OBJAVE: ...") opisuju što treba upisati: rok čuvanja zapisnika kod hostinga,
+  rok čuvanja poruka u poslovnom sandučiću i, po želji, nazive pružatelja hostinga i e-pošte.
+  Te se stavke na stranici ne prikazuju; tekst se upisuje u susjedne "p" stavke,
+  u obje jezične verzije ("hr" i "en").
+- Engleski prijevod (osobito izjavu o privatnosti) neka pregleda netko tko dobro zna engleski.
+
+
+Izmjene teksta kasnije
+----------------------
+Sav tekst stranice, na hrvatskom i engleskom, nalazi se u lang/tekstovi.json.
+Podaci o tvrtki (adresa, telefoni, OIB, IBAN, kontakt osobe) su u includes/config.php.
+Logotipi klijenata: dodaj ili obriši sliku u mapi "1_logo klijenata".
+
+
+Ako hosting koristi Nginx umjesto Apachea
+-----------------------------------------
+.htaccess datoteke tada ne rade. Zamoli podršku hostinga da zabrani pristup mapama
+/includes/, /data/ i /lang/ te da za .glb datoteke postavi tip model/gltf-binary.

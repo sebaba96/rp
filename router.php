@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 function is_blocked_path(string $path): bool
 {
-    return str_starts_with($path, '/data/') || str_starts_with($path, '/includes/');
+    return str_starts_with($path, '/data/') || str_starts_with($path, '/includes/') || str_starts_with($path, '/lang/');
 }
 
 $requestedPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '/';

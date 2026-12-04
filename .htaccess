@@ -1,0 +1,41 @@
+# Settings for Apache hosting. includes/, data/ and lang/ have their own .htaccess
+# files that block direct access (mail settings, stored messages, editors' notes).
+
+DirectoryIndex index.php
+Options -Indexes
+
+# The 3D model on the home page.
+AddType model/gltf-binary .glb
+
+# Files that belong to local development, not to the site.
+<FilesMatch "^(router\.php|\.gitignore)$">
+    Require all denied
+</FilesMatch>
+
+# Compress text and the 3D model on the way to the browser.
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml model/gltf-binary
+</IfModule>
+
+# Let browsers keep files: CSS and JS carry a ?v= version in their links, so they can be
+# kept long; images, fonts and the model a month.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType model/gltf-binary "access plus 1 month"
+</IfModule>
+
+# Send every visit to the encrypted address. Turn this on once the hosting has an SSL
+# certificate (the privacy statement says the site is served over HTTPS).
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTPS} !=on
+#     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
