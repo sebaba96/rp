@@ -307,6 +307,31 @@ function old(string $key): string
 }
 
 /**
+ * The services a visitor can pick as the subject of a contact message.
+ */
+function contact_topics(): array
+{
+    return [
+        'Strojarski projekt',
+        'Fizika zgrade',
+        'Energetski certifikat',
+        'Blower door ispitivanje',
+        'Nadzor',
+        'Projekt dimnjaka',
+    ];
+}
+
+/**
+ * Returns the picked service, or '' when none or an unknown one was sent.
+ */
+function contact_topic(array $input): string
+{
+    $topic = trim((string) ($input['usluga'] ?? ''));
+
+    return in_array($topic, contact_topics(), true) ? $topic : '';
+}
+
+/**
  * Checks the contact form and returns a list of messages the visitor needs to fix.
  */
 function validate_contact(array $input): array
@@ -436,6 +461,7 @@ function contact_record(array $input): array
 {
     return [
         'ime' => trim(strip_tags((string) ($input['ime'] ?? ''))),
+        'usluga' => contact_topic($input),
         'email' => trim((string) ($input['email'] ?? '')),
         'telefon' => trim(strip_tags((string) ($input['telefon'] ?? ''))),
         'poruka' => trim(strip_tags((string) ($input['poruka'] ?? ''))),
@@ -472,6 +498,7 @@ function handle_contact_post(): array
     if ($errors !== []) {
         set_old([
             'ime' => trim((string) ($_POST['ime'] ?? '')),
+            'usluga' => contact_topic($_POST),
             'email' => trim((string) ($_POST['email'] ?? '')),
             'telefon' => trim((string) ($_POST['telefon'] ?? '')),
             'poruka' => trim((string) ($_POST['poruka'] ?? '')),

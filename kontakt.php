@@ -61,6 +61,14 @@ render_header(
                 <label for="ime">Ime i prezime / Tvrtka</label>
                 <input id="ime" name="ime" type="text" required maxlength="120" value="<?= old('ime') ?>" autocomplete="name" placeholder="Ime i prezime / Tvrtka">
 
+                <label for="usluga">Područje upita (nije obavezno)</label>
+                <select id="usluga" name="usluga">
+                    <option value="">Područje upita (nije obavezno)</option>
+                    <?php foreach (contact_topics() as $topic): ?>
+                        <option value="<?= e($topic) ?>"<?= old('usluga') === e($topic) ? ' selected' : '' ?>><?= e($topic) ?></option>
+                    <?php endforeach; ?>
+                </select>
+
                 <label for="email">E-pošta</label>
                 <input id="email" name="email" type="email" required maxlength="160" value="<?= old('email') ?>" autocomplete="email" inputmode="email" aria-describedby="email-error" placeholder="E-pošta">
                 <p id="email-error" class="field-error" hidden></p>
