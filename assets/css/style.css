@@ -512,13 +512,11 @@ p { margin: 0; }
     transition: transform 0.95s cubic-bezier(0.45, 0.05, 0.25, 1);
 }
 
-.flip-card:focus-visible .flip-inner,
-.flip-card.is-flipped .flip-inner {
+.flip-card:focus-visible .flip-inner {
     transform: rotateY(180deg);
 }
 
-.flip-card:focus-visible .flip-back img,
-.flip-card.is-flipped .flip-back img {
+.flip-card:focus-visible .flip-back img {
     transform: scale(1);
     filter: none;
 }
@@ -696,14 +694,6 @@ p { margin: 0; }
 .about-grid {
     display: block;
     max-width: 46rem;
-}
-
-.about-lead {
-    font-family: var(--display);
-    font-size: clamp(1.25rem, 1.8vw, 1.55rem);
-    line-height: 1.3;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
 }
 
 .about-copy p + p,
@@ -1555,7 +1545,6 @@ html.reveal-ready .reveal.is-inview {
     /* No turning motion: the photo fades in softly over the title instead. */
     .flip-inner,
     .flip-card:focus-visible .flip-inner,
-    .flip-card.is-flipped .flip-inner,
     .flip-card:hover .flip-inner { transition: none; transform: none; }
 
     .flip-back {
@@ -1564,8 +1553,7 @@ html.reveal-ready .reveal.is-inview {
         transition: opacity 1.1s ease;
     }
 
-    .flip-card:focus-visible .flip-back,
-    .flip-card.is-flipped .flip-back { opacity: 1; }
+    .flip-card:focus-visible .flip-back { opacity: 1; }
 
     @media (hover: hover) and (pointer: fine) {
         .flip-card:hover .flip-back { opacity: 1; }
