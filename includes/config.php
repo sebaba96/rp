@@ -24,10 +24,10 @@ return [
     // Contact people on the Kontakt page.
     'team' => [
         ['name' => 'Luka Raspor', 'degree' => 'mag. ing. mech.', 'mobile' => '091 563 5588', 'mobile_href' => '+385915635588', 'email' => 'luka@rijekaprojekt-energetika.hr'],
-        ['name' => 'Maik Tolić', 'degree' => 'mag. ing. mech.', 'mobile' => '091 344 2629', 'mobile_href' => '+385913442629', 'email' => 'maik@rijekaprojekt-energetika.hr'],
+        ['name' => 'Olgica Vuković', 'degree' => 'dipl. ing. stroj.', 'mobile' => '091 344 2623', 'mobile_href' => '+385913442623', 'email' => 'olgica@rijekaprojekt-energetika.hr'],
         ['name' => 'Matija Pandur', 'degree' => 'mag. ing. mech.', 'mobile' => '099 344 3448', 'mobile_href' => '+385993443448', 'email' => 'matija@rijekaprojekt-energetika.hr'],
         ['name' => 'Patrik Kozlovič', 'degree' => 'mag. ing. mech.', 'mobile' => '099 344 2640', 'mobile_href' => '+385993442640', 'email' => 'patrik@rijekaprojekt-energetika.hr'],
-        ['name' => 'Olgica Vuković', 'degree' => 'dipl. ing. stroj.', 'mobile' => '091 344 2623', 'mobile_href' => '+385913442623', 'email' => 'olgica@rijekaprojekt-energetika.hr'],
+        ['name' => 'Maik Tolić', 'degree' => 'mag. ing. mech.', 'mobile' => '091 344 2629', 'mobile_href' => '+385913442629', 'email' => 'maik@rijekaprojekt-energetika.hr'],
     ],
     // Page menu; the labels are in lang/tekstovi.json under "nav".
     'nav' => [
